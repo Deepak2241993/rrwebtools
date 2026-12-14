@@ -1,0 +1,394 @@
+{% extends "master.html" %}
+{% block content %}
+
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='frontend/css/metatag.css') }}">
+
+<section class="contact section">
+
+    <div class="container">
+
+        <h2>Meta Tag Checker</h2>
+
+        <p class="meta-description">
+
+            Analyze website meta tags, title,
+            description, canonical URL, Open Graph,
+            Twitter Cards and SEO recommendations.
+
+        </p>
+
+        <form id="metaForm"
+              method="POST"
+              class="contact-form padd-15"
+              action="{{ url_for('seotool.metatag') }}">
+
+            <div class="row form-item form-control col-md-8">
+
+                <label for="websiteUrl">
+                    Enter Website URL
+                </label>
+
+                <input type="text"
+                       id="websiteUrl"
+                       name="url"
+                       class="form-control"
+                       placeholder="https://example.com"
+                       required>
+
+            </div>
+
+            <div class="row contact contact-form form-item form-control col-md-8">
+
+                <button type="submit"
+                        id="submitBtn"
+                        class="btn btn-primary mt-4">
+
+                    Check Meta Tags
+
+                </button>
+
+            </div>
+
+        </form>
+
+
+        <!-- Loading -->
+
+        <div id="loading"
+             class="meta-alert meta-alert-info"
+             style="display:none;">
+
+            Analyzing website meta tags.
+            Please wait...
+
+        </div>
+
+
+        <!-- Error -->
+
+        <div id="errorMessage"
+             class="meta-alert meta-alert-danger"
+             style="display:none;">
+        </div>
+
+
+        <!-- Result -->
+
+        <div id="metaResult"
+             style="display:none;">
+
+            <h4 class="meta-section-title">
+
+                Analyzed Website:
+                <span id="analyzedUrl"></span>
+
+            </h4>
+
+
+            <!-- Summary Cards -->
+
+            <div class="meta-summary-grid">
+
+                <div class="meta-summary-card">
+
+                    <h2 id="seoScore">0</h2>
+
+                    <span>Meta SEO Score</span>
+
+                </div>
+
+                <div class="meta-summary-card">
+
+                    <h2 id="totalTags">0</h2>
+
+                    <span>Total Tags</span>
+
+                </div>
+
+                <div class="meta-summary-card">
+
+                    <h2 id="presentCount"
+                        class="meta-success">0</h2>
+
+                    <span>Present Tags</span>
+
+                </div>
+
+                <div class="meta-summary-card">
+
+                    <h2 id="missingCount"
+                        class="meta-danger">0</h2>
+
+                    <span>Missing Tags</span>
+
+                </div>
+
+            </div>
+
+
+            <!-- Search Result Preview -->
+
+            <h4 class="meta-section-title">
+
+                Google Search Preview
+
+            </h4>
+
+            <div class="search-preview">
+
+                <div id="previewUrl"
+                     class="preview-url"></div>
+
+                <div id="previewTitle"
+                     class="preview-title"></div>
+
+                <div id="previewDescription"
+                     class="preview-description"></div>
+
+            </div>
+
+            <small>
+                Illustrative preview. Actual search results
+                may display different titles or descriptions.
+            </small>
+
+
+            <!-- Title and Description -->
+
+            <h4 class="meta-section-title">
+
+                Title and Description Analysis
+
+            </h4>
+
+            <div class="table-responsive">
+
+                <table class="meta-table">
+
+                    <thead>
+
+                        <tr>
+                            <th>Tag</th>
+                            <th>Value</th>
+                            <th>Length</th>
+                            <th>Recommended</th>
+                            <th>Status</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="lengthTableBody"></tbody>
+
+                </table>
+
+            </div>
+
+
+            <!-- Basic Meta Tags -->
+
+            <h4 class="meta-section-title">
+
+                Basic Meta Tags
+
+            </h4>
+
+            <div class="table-responsive">
+
+                <table class="meta-table">
+
+                    <thead>
+
+                        <tr>
+                            <th>Tag Name</th>
+                            <th>Value</th>
+                            <th>Length</th>
+                            <th>Status</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="metaTableBody"></tbody>
+
+                </table>
+
+            </div>
+
+
+            <!-- Open Graph -->
+
+            <h4 class="meta-section-title">
+
+                Open Graph Tags
+
+            </h4>
+
+            <div class="table-responsive">
+
+                <table class="meta-table">
+
+                    <thead>
+
+                        <tr>
+                            <th>Tag Name</th>
+                            <th>Value</th>
+                            <th>Length</th>
+                            <th>Status</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="ogTableBody"></tbody>
+
+                </table>
+
+            </div>
+
+
+            <!-- Twitter Tags -->
+
+            <h4 class="meta-section-title">
+
+                Twitter Card Tags
+
+            </h4>
+
+            <div class="table-responsive">
+
+                <table class="meta-table">
+
+                    <thead>
+
+                        <tr>
+                            <th>Tag Name</th>
+                            <th>Value</th>
+                            <th>Length</th>
+                            <th>Status</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="twitterTableBody"></tbody>
+
+                </table>
+
+            </div>
+
+
+            <!-- Additional Information -->
+
+            <h4 class="meta-section-title">
+
+                Additional SEO Information
+
+            </h4>
+
+            <div class="table-responsive">
+
+                <table class="meta-table">
+
+                    <thead>
+
+                        <tr>
+                            <th>Information</th>
+                            <th>Value</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="summaryTableBody"></tbody>
+
+                </table>
+
+            </div>
+
+
+            <!-- Duplicate Tags -->
+
+            <h4 class="meta-section-title">
+
+                Duplicate Tags
+
+            </h4>
+
+            <div class="table-responsive">
+
+                <table class="meta-table">
+
+                    <thead>
+
+                        <tr>
+                            <th>Tag Name</th>
+                            <th>Occurrences</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="duplicateTableBody"></tbody>
+
+                </table>
+
+            </div>
+
+
+            <!-- Findings -->
+
+            <h4 class="meta-section-title">
+
+                SEO Findings
+
+            </h4>
+
+            <div class="table-responsive">
+
+                <table class="meta-table">
+
+                    <thead>
+
+                        <tr>
+                            <th>Category</th>
+                            <th>Severity</th>
+                            <th>Finding</th>
+                            <th>Recommendation</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="findingTableBody"></tbody>
+
+                </table>
+
+            </div>
+
+
+            <!-- Recommendations -->
+
+            <h4 class="meta-section-title">
+
+                SEO Recommendations
+
+            </h4>
+
+            <div class="meta-recommendation-box">
+
+                <ul id="recommendationList"></ul>
+
+            </div>
+
+            <p class="meta-disclaimer">
+
+                This score represents basic meta tag
+                configuration checks. It is not an official
+                Google ranking score or complete SEO audit.
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<script src="{{ url_for('static', filename='frontend/js/api/metatag.js') }}"></script>
+
+{% endblock %}

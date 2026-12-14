@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <title></title>
+  <meta charset="utf-8">
+  <link rel="icon" type="image/png" href="{{ url_for('static', filename='frontend/images/favicon/favicon-96x96.png') }}" sizes="96x96" />
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='frontend/images/favicon/favicon.svg') }}" />
+  <link rel="shortcut icon" href="{{ url_for('static', filename='frontend/images/favicon/favicon.ico') }}" />
+  <link rel="apple-touch-icon" sizes="180x180" href="{{ url_for('static', filename='frontend/images/favicon/apple-touch-icon.png') }}" />
+  <link rel="manifest" href="{{ url_for('static', filename='frontend/images/favicon/site.webmanifest') }}" />
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Template css Files -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='frontend/css/style.css') }}" type="text/css">
+
+  <!-- Live Style Switcher - Demo Only -->
+  <link rel="stylesheet" class="alternate-style" title="pink" href="{{ url_for('static', filename='frontend/css/skins/pink.css') }}" type="text/css">
+  <link rel="stylesheet" class="alternate-style" title="blue" href="{{ url_for('static', filename='frontend/css/skins/blue.css') }}" type="text/css" disabled>
+  <link rel="stylesheet" class="alternate-style" title="green" href="{{ url_for('static', filename='frontend/css/skins/green.css') }}" type="text/css" disabled>
+  <link rel="stylesheet" class="alternate-style" title="orange" href="{{ url_for('static', filename='frontend/css/skins/orange.css') }}" type="text/css" disabled>
+  <link rel="stylesheet" class="alternate-style" title="yellow" href="{{ url_for('static', filename='frontend/css/skins/yellow.css') }}" type="text/css" disabled>
+  <link rel="stylesheet" href="{{ url_for('static', filename='frontend/css/styleSwitcher.css') }}" type="text/css">
+  
+  <!-- Custome Css -->
+   <link rel="stylesheet" href="{{ url_for('static', filename='frontend/css/metatag.css') }}" type="text/css">
+   <link rel="stylesheet" href="{{ url_for('static', filename='frontend/css/headingchecker.css') }}" type="text/css">
+   <link rel="stylesheet" href="{{ url_for('static', filename='frontend/css/brokenlink.css') }}" type="text/css">
+   <link rel="stylesheet" href="{{ url_for('static', filename='frontend/css/sitemapgenerator.css') }}" type="text/css">
+   <link rel="stylesheet" href="{{ url_for('static', filename='frontend/css/imagealtchecker.css') }}" type="text/css">
+   <link rel="stylesheet" href="{{ url_for('static', filename='frontend/css/opengraphchecker.css') }}" type="text/css">
+  <!-- Primary Meta Tags -->
+<title>Deepak Developer | Web Developer & Software Engineer in Delhi NCR</title>
+<meta name="description" content="Deepak Prasad is a web developer and software engineer in Delhi NCR specializing in PHP, Laravel, Node.js, React, Next.js, websites and web applications.">
+<meta name="keywords" content="Deepak Developer, web developer Delhi, full stack developer Delhi NCR, freelance web developer Delhi, frontend developer Delhi, website designer Delhi, top rated freelance web developer delhi">
+<meta name="author" content="Deepak">
+<meta name="robots" content="index, follow">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rrwebdevelopment.info/">
+<meta property="og:site_name" content="Deepak Prasad - Web Developer">
+<meta property="og:title" content="Deepak Prasad | Web Developer & Software Engineer">
+<meta property="og:description" content="Web developer and software engineer in Delhi NCR specializing in PHP, Laravel, Node.js, React, Next.js and custom web applications.">
+<meta property="og:image" content="https://rrwebdevelopment.info/images/preview.jpg">
+<meta property="og:image:alt" content="Deepak Prasad - Web Developer Portfolio">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Deepak Prasad | Web Developer & Software Engineer">
+<meta name="twitter:description" content="Web developer and software engineer in Delhi NCR specializing in PHP, Laravel, Node.js, React, Next.js and custom web applications.">
+<meta name="twitter:image" content="https://rrwebdevelopment.info/images/preview.jpg">
+
+<!-- Location Geotagging for Local Delhi SEO -->
+<meta name="geo.region" content="IN-DL">
+<meta name="geo.placename" content="Delhi">
+<link rel="canonical" href="https://rrwebdevelopment.info/">
+<style>
+  /* =========================================
+   PORTFOLIO
+========================================= */
+
+.portfolio .portfolio-filter {
+    flex: 0 0 100%;
+    max-width: 100%;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.portfolio .portfolio-filter button {
+    border: none;
+    background: transparent;
+    font-size: 16px;
+    font-weight: 500;
+    color: #555;
+    margin: 0 10px 10px;
+    padding: 8px 5px;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.portfolio .portfolio-filter button:hover,
+.portfolio .portfolio-filter button.active {
+    color: #ec1839;
+}
+
+.portfolio .portfolio-filter button.active::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    background: #ec1839;
+}
+
+
+/* Portfolio Item */
+
+.portfolio .portfolio-item {
+    flex: 0 0 33.33%;
+    max-width: 33.33%;
+    margin-bottom: 30px;
+}
+
+.portfolio .portfolio-item-inner {
+    background: #ffffff;
+    border-radius: 8px;
+    overflow: hidden;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.portfolio .portfolio-item-inner:hover {
+    transform: translateY(-5px);
+}
+
+
+/* Portfolio Image */
+
+.portfolio .portfolio-img {
+    position: relative;
+    overflow: hidden;
+}
+
+.portfolio .portfolio-img img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    display: block;
+    transition: all 0.5s ease;
+}
+
+.portfolio .portfolio-item-inner:hover .portfolio-img img {
+    transform: scale(1.05);
+}
+
+
+/* Portfolio Info */
+
+.portfolio .portfolio-info {
+    padding: 18px 20px 20px;
+}
+
+.portfolio .portfolio-info h4 {
+    margin: 0 0 7px;
+    font-size: 18px;
+    font-weight: 600;
+    color: #302e4d;
+    line-height: 1.4;
+}
+
+
+/* Technology */
+
+.portfolio .portfolio-tech {
+    margin: 0 0 15px;
+    font-size: 13px;
+    color: #777;
+    line-height: 1.5;
+}
+
+
+/* Portfolio Links */
+
+.portfolio .portfolio-links {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+
+/* Visit Website Button */
+
+.portfolio .portfolio-website {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+
+    padding: 8px 14px;
+
+    background: #ec1839;
+    color: #ffffff;
+
+    border-radius: 5px;
+
+    font-size: 13px;
+    font-weight: 500;
+
+    text-decoration: none;
+
+    transition: all 0.3s ease;
+}
+
+.portfolio .portfolio-website:hover {
+    background: #302e4d;
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.portfolio .portfolio-website i {
+    font-size: 12px;
+}
+
+
+/* Search Icon */
+
+.portfolio .portfolio-links .icon {
+    width: 36px;
+    height: 36px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: #f5f5f5;
+    color: #ec1839;
+
+    cursor: pointer;
+
+    transition: all 0.3s ease;
+}
+
+.portfolio .portfolio-links .icon:hover {
+    background: #ec1839;
+    color: #ffffff;
+}
+
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 991px) {
+
+    .portfolio .portfolio-item {
+        flex: 0 0 50%;
+        max-width: 50%;
+    }
+
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 767px) {
+
+    .portfolio .portfolio-item {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+
+    .portfolio .portfolio-img img {
+        height: 240px;
+    }
+
+    .portfolio .portfolio-filter button {
+        font-size: 14px;
+        margin: 0 6px 10px;
+    }
+
+}
+
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 480px) {
+
+    .portfolio .portfolio-img img {
+        height: 210px;
+    }
+
+    .portfolio .portfolio-info {
+        padding: 15px;
+    }
+
+    .portfolio .portfolio-info h4 {
+        font-size: 16px;
+    }
+
+    .portfolio .portfolio-website {
+        font-size: 12px;
+        padding: 7px 11px;
+    }
+
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Deepak Prasad",
+  "url": "https://rrwebdevelopment.info/",
+  "image": "https://rrwebdevelopment.info/images/deepak.jpg",
+  "jobTitle": "Web Developer & Software Engineer",
+  "description": "Web developer and software engineer based in Delhi NCR specializing in PHP, Laravel, Node.js, React, Next.js and custom web applications.",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Delhi",
+    "addressCountry": "IN"
+  },
+  "sameAs": [
+    "https://www.linkedin.com/in/deepak-prasad-web-developer/",
+    "https://www.instagram.com/deepakprasad2204/",
+    "https://www.facebook.com/rrwebdevelopment"
+  ]
+}
+</script>
+</head>
+
+<body>
+
+  <!-- Preloader -->
+  <div class="preloader">
+    <div class="loader">
+
+    </div>
+  </div>
+  <!-- Preloader End -->
+
+  <!-- Main Container -->
+   <div class="main-container">
+    <!-- Aside -->
+    <div class="aside">
+      <!-- Nav Toggler Btn -->
+      <div class="nav-toggler">
+        <span></span>
+      </div>
+      <div class="aside-inner">
+        <!-- Logo -->
+        <div class="logo">
+          <a href="#">Deepak</a>
+        </div>
+        <!-- Nav -->
+        <ul class="nav">
+          <li><a href="/" class="active"><i class="fa fa-home"></i> Home</a></li>
+          <li><a href="/about"><i class="fa fa-user"></i> About</a></li>
+          <li><a href="/services"><i class="fa fa-list"></i> Services</a></li>
+          <li><a href="/portfolio"><i class="fa fa-briefcase"></i> Portfolio</a></li>
+          <li><a href="/tools"><i class="fa fa-wrench"></i> Tools</a></li>
+          <li><a href="/contact"><i class="fa fa-comments"></i> Contact</a></li>
+        </ul>
+        <!-- Copyright -->
+        <div class="copyright-text">
+          &copy; <span id="currentYear"></span> Develop By: Deepak Prasad
+
+        </div>
+      </div>
+    </div>
+  {% block content %}
+  {% endblock %}
+  <!-- Main Content End -->
+  </div>
+  <!-- Main Container End -->
+
+  <!-- Lightbox -->
+  <div class="lightbox">
+    <div class="lightbox-content">
+      <div class="lightbox-close">&times;</div>
+      <img src="" alt="blank" onclick="nextItem()" class="lightbox-img">
+      <div class="lightbox-caption">
+        <div class="caption-text"></div>
+        <div class="caption-counter"></div>
+      </div>
+    </div>
+    <div class="lightbox-controls">
+      <div class="prev-item" onclick="prevItem()"><i class="fa fa-angle-left"></i></div>
+      <div class="next-item" onclick="nextItem()"><i class="fa fa-angle-right"></i></div>
+    </div>
+  </div>
+  <!-- Lightbox End -->
+
+  <!-- Live Style Switcher - Demo Only -->
+  <div class="style-switcher">
+    <div class="toggle-style-switcher">
+      <i class="fa fa-cog fa-spin"></i>
+    </div>
+    <h5>Style Switcher</h5>
+    <ul>
+      <li><a href="javascript:void(0);" title="pink" style="background-color: #ec1839;"
+          onclick="setActiveStyle('pink')"></a></li>
+      <li><a href="javascript:void(0);" title="blue" style="background-color: #2196f3;"
+          onclick="setActiveStyle('blue')"></a></li>
+      <li><a href="javascript:void(0);" title="orange" style="background-color: #fa5b0f;"
+          onclick="setActiveStyle('orange')"></a></li>
+      <li><a href="javascript:void(0);" title="yellow" style="background-color: #ffb400;"
+          onclick="setActiveStyle('yellow')"></a></li>
+      <li><a href="javascript:void(0);" title="green" style="background-color: #72b626;"
+          onclick="setActiveStyle('green')"></a></li>
+    </ul>
+    <h5>Body Skin</h5>
+    <label>
+      <input type="radio" class="body-skin" name="body-skin" value="light" checked="true"> Light
+    </label>
+    <label>
+      <input type="radio" class="body-skin" name="body-skin" value="dark"> Dark
+    </label>
+  </div>
+  <!-- Live Style Switcher - Demo Only End -->
+
+  <!-- Plugins -->
+  <script src="{{ url_for('static', filename='frontend/js/ityped.min.js') }}"></script>
+  <!-- Template js -->
+  <script src="{{ url_for('static', filename='frontend/js/script.js') }}"></script>
+  <!-- Live Style Js - Demo Only -->
+  <script src="{{ url_for('static', filename='frontend/js/styleSwitcher.js') }}"></script>
+  <script>
+    document.getElementById("currentYear").textContent = new Date().getFullYear();
+  </script>
+
+</body>
+
+</html>

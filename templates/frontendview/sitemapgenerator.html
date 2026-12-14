@@ -1,0 +1,211 @@
+{% extends 'master.html' %}
+
+{% block content %}
+
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='frontend/css/sitemapgenerator.css') }}">
+
+<section class="contact section">
+
+    <div class="container">
+
+        <div class="section-title padd-15">
+
+            <h2>Advanced XML Sitemap Generator</h2>
+
+            
+
+        </div>
+        <p>
+                Crawl websites and generate SEO-friendly XML sitemaps.
+            </p>
+
+        <div id="sitemapTool"
+             data-api="{{ url_for('seotool.sitemap_scan_start') }}">
+
+            <div class="sitemap-form">
+
+                <div class="sitemap-field">
+
+                    <label>Website URL</label>
+
+                    <input type="url"
+                           id="websiteUrl"
+                           placeholder="https://example.com">
+
+                </div>
+
+                <div class="sitemap-field">
+
+                    <label>Maximum Pages</label>
+
+                    <select id="maxPages">
+
+                        <option value="50">50 Pages</option>
+                        <option value="100">100 Pages</option>
+                        <option value="500">500 Pages</option>
+                        <option value="1000">1,000 Pages</option>
+                        <option value="5000" selected>5,000 Pages</option>
+
+                    </select>
+
+                </div>
+
+                <div class="sitemap-field">
+
+                    <label>Crawl Depth</label>
+
+                    <select id="maxDepth">
+
+                        <option value="1">Depth 1</option>
+                        <option value="2">Depth 2</option>
+                        <option value="3" selected>Depth 3</option>
+                        <option value="5">Depth 5</option>
+                        <option value="10">Depth 10</option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+            <div class="sitemap-actions">
+
+                <button id="allBtn" class="btn">
+                    Check All Pages
+                </button>
+
+                <button id="nextBtn" class="btn">
+                    Check Next 50
+                </button>
+
+                <button id="stopBtn" class="btn" disabled>
+                    Stop Crawl
+                </button>
+
+                <button id="newBtn" class="btn">
+                    New Scan
+                </button>
+
+            </div>
+
+            <p id="errorMessage"></p>
+
+            <div class="sitemap-summary">
+
+                <div class="sitemap-stat">
+                    <h3 id="discovered">0</h3>
+                    <p>Discovered</p>
+                </div>
+
+                <div class="sitemap-stat">
+                    <h3 id="checked">0</h3>
+                    <p>Checked</p>
+                </div>
+
+                <div class="sitemap-stat">
+                    <h3 id="included">0</h3>
+                    <p>Included</p>
+                </div>
+
+                <div class="sitemap-stat">
+                    <h3 id="skipped">0</h3>
+                    <p>Skipped</p>
+                </div>
+
+                <div class="sitemap-stat">
+                    <h3 id="failed">0</h3>
+                    <p>Failed</p>
+                </div>
+
+                <div class="sitemap-stat">
+                    <h3 id="remaining">0</h3>
+                    <p>Pending</p>
+                </div>
+
+            </div>
+
+            <div class="sitemap-progress">
+
+                <div id="progressBar"></div>
+
+            </div>
+
+            <p id="scanStatus">Ready to scan</p>
+
+            <p id="currentUrl"></p>
+
+            <div class="sitemap-actions">
+
+                <button id="xmlBtn" class="btn" disabled>
+                    Download XML
+                </button>
+
+                <button id="indexBtn" class="btn" disabled>
+                    Download Sitemap Index
+                </button>
+
+                <button id="previewBtn" class="btn" disabled>
+                    Preview XML
+                </button>
+
+                <button id="copyBtn" class="btn" disabled>
+                    Copy XML
+                </button>
+
+            </div>
+
+            <textarea id="xmlPreview"
+                      rows="15"
+                      readonly
+                      hidden></textarea>
+
+            <div class="sitemap-filters">
+
+                <select id="statusFilter">
+
+                    <option value="">All Statuses</option>
+                    <option value="Included">Included</option>
+                    <option value="Skipped">Skipped</option>
+                    <option value="Failed">Failed</option>
+
+                </select>
+
+                <input type="search"
+                       id="searchUrl"
+                       placeholder="Search URL or reason">
+
+            </div>
+
+            <div class="sitemap-table-wrapper">
+
+                <table class="sitemap-table">
+
+                    <thead>
+
+                        <tr>
+                            <th>#</th>
+                            <th>Page URL</th>
+                            <th>Depth</th>
+                            <th>HTTP</th>
+                            <th>Status</th>
+                            <th>Reason</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="resultTable"></tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<script src="{{ url_for('static', filename='frontend/js/api/sitemapgenerator.js') }}"></script>
+
+{% endblock %}

@@ -1,0 +1,376 @@
+{% extends "master.html" %}
+{% block content %}
+
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='frontend/css/headingchecker.css') }}">
+
+<section class="contact section">
+
+    <div class="container">
+
+        <h2>H1-H6 Heading Tag Checker</h2>
+
+        <p class="heading-description">
+
+            Analyze website headings, heading hierarchy,
+            missing H1, duplicate headings, empty headings
+            and SEO recommendations.
+
+        </p>
+
+        <!-- Form -->
+
+        <form id="headingForm"
+              method="POST"
+              class="contact-form padd-15"
+              action="{{ url_for('seotool.headingchecker') }}">
+
+            <div class="row form-item form-control col-md-8">
+
+                <label for="websiteUrl">
+                    Enter Website URL
+                </label>
+
+                <input type="text"
+                       id="websiteUrl"
+                       name="url"
+                       class="form-control"
+                       placeholder="https://example.com"
+                       required>
+
+            </div>
+
+            <div class="row contact contact-form form-item form-control col-md-8">
+
+                <button type="submit"
+                        id="submitBtn"
+                        class="btn btn-primary mt-4">
+
+                    Check Headings
+
+                </button>
+
+            </div>
+
+        </form>
+
+
+        <!-- Loading -->
+
+        <div id="loading"
+             class="heading-alert heading-alert-info"
+             style="display:none;">
+
+            Analyzing website headings.
+            Please wait...
+
+        </div>
+
+
+        <!-- Error -->
+
+        <div id="errorMessage"
+             class="heading-alert heading-alert-danger"
+             style="display:none;">
+        </div>
+
+
+        <!-- Result -->
+
+        <div id="headingResult"
+             style="display:none;">
+
+            <h4 class="heading-section-title">
+
+                Analyzed Website:
+                <span id="analyzedUrl"></span>
+
+            </h4>
+
+
+            <!-- Summary Cards -->
+
+            <div class="heading-summary-grid">
+
+                <div class="heading-card">
+
+                    <h2 id="headingScore">0</h2>
+
+                    <span>Heading SEO Score</span>
+
+                </div>
+
+                <div class="heading-card">
+
+                    <h2 id="totalHeadings">0</h2>
+
+                    <span>Total Headings</span>
+
+                </div>
+
+                <div class="heading-card">
+
+                    <h2 id="totalFindings">0</h2>
+
+                    <span>SEO Findings</span>
+
+                </div>
+
+                <div class="heading-card">
+
+                    <h2 id="hierarchyIssues">0</h2>
+
+                    <span>Hierarchy Issues</span>
+
+                </div>
+
+            </div>
+
+
+            <!-- Heading Distribution -->
+
+            <h4 class="heading-section-title">
+
+                Heading Distribution
+
+            </h4>
+
+            <div class="heading-count-grid">
+
+                {% for level in range(1, 7) %}
+
+                <div class="heading-count-card">
+
+                    <span>H{{ level }}</span>
+
+                    <h2 id="h{{ level }}Count">0</h2>
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+            <div id="headingChart"></div>
+
+
+            <!-- Heading Summary -->
+
+            <h4 class="heading-section-title">
+
+                Heading Analysis Summary
+
+            </h4>
+
+            <div class="table-responsive">
+
+                <table class="heading-table">
+
+                    <thead>
+                        <tr>
+                            <th>Information</th>
+                            <th>Value</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="summaryTableBody"></tbody>
+
+                </table>
+
+            </div>
+
+
+            <!-- Heading Hierarchy -->
+
+            <h4 class="heading-section-title">
+
+                Heading Hierarchy Structure
+
+            </h4>
+
+            <div id="headingTree"
+                 class="heading-tree">
+            </div>
+
+
+            <!-- All Headings -->
+
+            <h4 class="heading-section-title">
+
+                All Website Headings
+
+            </h4>
+
+            <div class="heading-filter">
+
+                <label for="headingFilter">
+
+                    Filter by Heading:
+
+                </label>
+
+                <select id="headingFilter"
+                        class="form-control">
+
+                    <option value="all">All Headings</option>
+
+                    {% for level in range(1, 7) %}
+
+                    <option value="H{{ level }}">
+                        H{{ level }}
+                    </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+            <div class="table-responsive">
+
+                <table class="heading-table">
+
+                    <thead>
+
+                        <tr>
+                            <th>No.</th>
+                            <th>Tag</th>
+                            <th>Heading Text</th>
+                            <th>Length</th>
+                            <th>Words</th>
+                            <th>Status</th>
+                            <th>Hierarchy</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="headingTableBody"></tbody>
+
+                </table>
+
+            </div>
+
+
+            <!-- Duplicate Headings -->
+
+            <h4 class="heading-section-title">
+
+                Duplicate Headings
+
+            </h4>
+
+            <div class="table-responsive">
+
+                <table class="heading-table">
+
+                    <thead>
+
+                        <tr>
+                            <th>Heading Text</th>
+                            <th>Occurrences</th>
+                            <th>Tags</th>
+                            <th>Positions</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="duplicateTableBody"></tbody>
+
+                </table>
+
+            </div>
+
+
+            <!-- Hierarchy Issues -->
+
+            <h4 class="heading-section-title">
+
+                Heading Hierarchy Issues
+
+            </h4>
+
+            <div class="table-responsive">
+
+                <table class="heading-table">
+
+                    <thead>
+
+                        <tr>
+                            <th>Position</th>
+                            <th>Previous Tag</th>
+                            <th>Current Tag</th>
+                            <th>Heading Text</th>
+                            <th>Issue</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="hierarchyTableBody"></tbody>
+
+                </table>
+
+            </div>
+
+
+            <!-- SEO Findings -->
+
+            <h4 class="heading-section-title">
+
+                SEO Findings
+
+            </h4>
+
+            <div class="table-responsive">
+
+                <table class="heading-table">
+
+                    <thead>
+
+                        <tr>
+                            <th>Category</th>
+                            <th>Severity</th>
+                            <th>Finding</th>
+                            <th>Recommendation</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="findingTableBody"></tbody>
+
+                </table>
+
+            </div>
+
+
+            <!-- Recommendations -->
+
+            <h4 class="heading-section-title">
+
+                SEO Recommendations
+
+            </h4>
+
+            <div class="heading-recommendation-box">
+
+                <ul id="recommendationList"></ul>
+
+            </div>
+
+
+            <p class="heading-disclaimer">
+
+                This report analyzes headings in the
+                server-returned HTML. The score is a custom
+                assessment, not an official Google ranking score.
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<script src="{{ url_for('static', filename='frontend/js/api/headingchecker.js') }}"></script>
+
+{% endblock %}

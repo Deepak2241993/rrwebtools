@@ -1,0 +1,258 @@
+{% extends "master.html" %}
+{% block content %}
+
+<section class="contact section">
+
+    <div class="container">
+
+        <h2>WordPress Security Checker</h2>
+
+        <form id="wordpressForm"
+              method="POST"
+              class="contact-form padd-15"
+              action="{{ url_for('securitytool.wordpresssecurity') }}">
+
+            <div class="row form-item form-control col-md-8">
+
+                <label for="websiteUrl">
+                    Enter WordPress Website URL
+                </label>
+
+                <input type="text"
+                       id="websiteUrl"
+                       name="url"
+                       class="form-control"
+                       placeholder="https://example.com"
+                       required>
+
+            </div>
+
+            <div class="row contact contact-form form-item form-control col-md-8">
+
+                <button type="submit"
+                        id="submitBtn"
+                        class="btn btn-primary mt-4">
+
+                    Check WordPress Security
+
+                </button>
+
+            </div>
+
+        </form>
+
+        <!-- Loading -->
+
+        <div id="loading"
+             class="alert alert-info mt-4"
+             style="display:none;">
+
+            Analyzing WordPress security. Please wait...
+
+        </div>
+
+        <!-- Error -->
+
+        <div id="errorMessage"
+             class="alert alert-danger mt-4"
+             style="display:none;">
+        </div>
+
+        <!-- Result -->
+
+        <div id="wordpressResult"
+             style="display:none;">
+
+            <h4 class="mt-4">
+
+                Analyzed Website:
+                <span id="analyzedUrl"></span>
+
+            </h4>
+
+            <div id="wordpressStatus"
+                 class="alert">
+            </div>
+
+            <div class="alert alert-info">
+
+                WordPress Detected:
+                <span id="wordpressDetected"></span>
+
+            </div>
+
+            <div class="alert alert-info">
+
+                WordPress Version:
+                <span id="wordpressVersion"></span>
+
+            </div>
+
+            <div class="alert alert-info">
+
+                Basic Security Score:
+                <span id="securityScore"></span>
+
+            </div>
+
+            <div class="alert alert-success">
+
+                Passed Checks:
+                <span id="passedChecks"></span>
+
+            </div>
+
+            <div class="alert alert-warning">
+
+                Warning Checks:
+                <span id="warningChecks"></span>
+
+            </div>
+
+            <!-- Summary Table -->
+
+            <h4 class="mt-4">Website Summary</h4>
+
+            <div class="table-responsive">
+
+                <table class="table table-bordered"
+                       style="width:100%; border-collapse:collapse; border:1px solid #dee2e6;">
+
+                    <thead>
+
+                        <tr>
+                            <th>Information</th>
+                            <th>Value</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="summaryTableBody"></tbody>
+
+                </table>
+
+            </div>
+
+            <!-- Security Checks -->
+
+            <h4 class="mt-4">Security Checks</h4>
+
+            <div class="table-responsive">
+
+                <table class="table table-bordered">
+
+                    <thead>
+
+                        <tr>
+                            <th>Security Check</th>
+                            <th>Status</th>
+                            <th>Description</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="checksTableBody"></tbody>
+
+                </table>
+
+            </div>
+
+            <!-- WordPress Endpoints -->
+
+            <h4 class="mt-4">WordPress Endpoints</h4>
+
+            <div class="table-responsive">
+
+                <table class="table table-bordered">
+
+                    <thead>
+
+                        <tr>
+                            <th>Endpoint</th>
+                            <th>URL</th>
+                            <th>HTTP Status</th>
+                            <th>Result</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="endpointTableBody"></tbody>
+
+                </table>
+
+            </div>
+
+            <!-- Security Headers -->
+
+            <h4 class="mt-4">Security Headers</h4>
+
+            <div class="table-responsive">
+
+                <table class="table table-bordered">
+
+                    <thead>
+
+                        <tr>
+                            <th>Header</th>
+                            <th>Value</th>
+                            <th>Status</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="headerTableBody"></tbody>
+
+                </table>
+
+            </div>
+
+            <!-- Cookie Security -->
+
+            <h4 class="mt-4">Cookie Security</h4>
+
+            <div class="table-responsive">
+
+                <table class="table table-bordered">
+
+                    <thead>
+
+                        <tr>
+                            <th>Cookie Name</th>
+                            <th>Secure</th>
+                            <th>HttpOnly</th>
+                            <th>SameSite</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="cookieTableBody"></tbody>
+
+                </table>
+
+            </div>
+
+            <!-- Recommendations -->
+
+            <h4 class="mt-4">
+                Security Recommendations
+            </h4>
+
+            <ul id="recommendationList"></ul>
+
+            <p class="mt-4">
+
+                This report provides basic public-facing
+                security configuration checks and does not
+                guarantee that a website is secure.
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<script src="{{ url_for('static', filename='frontend/js/api/wordpresssecurity.js') }}"></script>
+
+{% endblock %}

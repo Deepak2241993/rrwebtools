@@ -1,0 +1,137 @@
+{% extends "master.html" %}
+{% block content %}
+
+<section class="contact section">
+    <div class="container">
+
+        <h2>DNS Lookup Checker</h2>
+
+        <form id="dnsForm"
+              method="POST"
+              class="contact-form padd-15"
+              action="{{ url_for('securitytool.dnslookup') }}">
+
+            <div class="row form-item form-control col-md-8">
+
+                <label for="websiteUrl">
+                    Enter Website URL or Domain
+                </label>
+
+                <input type="text"
+                       id="websiteUrl"
+                       name="url"
+                       class="form-control"
+                       placeholder="example.com"
+                       required>
+
+            </div>
+
+            <div class="row contact contact-form form-item form-control col-md-8">
+
+                <button type="submit"
+                        id="submitBtn"
+                        class="btn btn-primary mt-4">
+
+                    Check DNS Records
+
+                </button>
+
+            </div>
+
+        </form>
+
+        <!-- Loading Message -->
+
+        <div id="loading"
+             class="alert alert-info mt-4"
+             style="display: none;">
+
+            Checking DNS records. Please wait...
+
+        </div>
+
+        <!-- Error Message -->
+
+        <div id="errorMessage"
+             class="alert alert-danger mt-4"
+             style="display: none;">
+        </div>
+
+        <!-- DNS Result -->
+
+        <div id="dnsResult" style="display: none;">
+
+            <h4 class="mt-4">
+
+                Analyzed Domain:
+                <span id="analyzedDomain"></span>
+
+            </h4>
+
+            <div class="alert alert-info">
+
+                Checked Record Types:
+                <span id="checkedTypes"></span>
+
+            </div>
+
+            <div class="alert alert-success">
+
+                Total DNS Records:
+                <span id="totalRecords"></span>
+
+            </div>
+
+            <div class="alert alert-success">
+
+                Found Record Types:
+                <span id="foundTypes"></span>
+
+            </div>
+
+            <div class="alert alert-warning">
+
+                Unavailable Record Types:
+                <span id="missingCount"></span>
+
+            </div>
+
+            <div class="alert alert-warning">
+
+                Failed Queries:
+                <span id="failedCount"></span>
+
+            </div>
+
+            <div class="table-responsive">
+
+                <table class="table table-bordered"
+                       style="width: 100%; border-collapse: collapse; border: 1px solid #dee2e6;">
+
+                    <thead>
+
+                        <tr>
+                            <th>Record Type</th>
+                            <th>Status</th>
+                            <th>Value</th>
+                            <th>TTL</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="dnsTableBody">
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<script src="{{ url_for('static', filename='frontend/js/api/dnslookup.js') }}"></script>
+
+{% endblock %}

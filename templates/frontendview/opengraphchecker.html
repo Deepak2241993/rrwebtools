@@ -1,0 +1,307 @@
+{% extends 'master.html' %}
+
+{% block content %}
+
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='frontend/css/opengraphchecker.css') }}">
+
+<section class="contact section">
+
+    <div class="container">
+
+        <div class="section-title padd-15">
+
+            <h2>Advanced Open Graph Checker</h2>
+
+        </div>
+         <p>
+                Analyze Open Graph tags, Twitter Cards,
+                social media previews and image quality.
+            </p>
+
+        <div id="ogTool"
+             data-api="{{ url_for('seotool.opengraphchecker') }}">
+
+            <form id="ogForm">
+
+                <label>Website URL</label>
+
+                <input type="text"
+                       id="websiteUrl"
+                       placeholder="https://example.com"
+                       required>
+
+                <button class="btn"
+                        id="checkBtn"
+                        type="submit">
+
+                    Analyze Open Graph
+
+                </button>
+
+            </form>
+
+            <p id="errorMessage"></p>
+
+            <div id="ogResult" hidden>
+
+                <p id="analyzedUrl"></p>
+
+                <div class="og-summary">
+
+                    <div class="og-stat">
+                        <h3 id="totalTags">0</h3>
+                        <p>Checked Tags</p>
+                    </div>
+
+                    <div class="og-stat">
+                        <h3 id="presentTags">0</h3>
+                        <p>Present Tags</p>
+                    </div>
+
+                    <div class="og-stat">
+                        <h3 id="missingTags">0</h3>
+                        <p>Missing Tags</p>
+                    </div>
+
+                    <div class="og-stat">
+                        <h3 id="emptyTags">0</h3>
+                        <p>Empty Tags</p>
+                    </div>
+
+                    <div class="og-stat">
+                        <h3 id="duplicateTags">0</h3>
+                        <p>Repeated Tags</p>
+                    </div>
+
+                    <div class="og-stat">
+                        <h3 id="coverageScore">0%</h3>
+                        <p>Required Tag Coverage</p>
+                    </div>
+
+                </div>
+
+                <h3>Required Open Graph Tags</h3>
+
+                <div class="og-progress">
+                    <div id="coverageBar"></div>
+                </div>
+
+                <p id="coverageDetails"></p>
+
+                <h3>Social Media Preview</h3>
+
+                <div class="og-platforms">
+
+                    <button type="button"
+                            data-platform="facebook"
+                            class="active">
+                        Facebook
+                    </button>
+
+                    <button type="button"
+                            data-platform="linkedin">
+                        LinkedIn
+                    </button>
+
+                    <button type="button"
+                            data-platform="whatsapp">
+                        WhatsApp
+                    </button>
+
+                    <button type="button"
+                            data-platform="twitter">
+                        X (Twitter)
+                    </button>
+
+                </div>
+
+                <div id="socialPreview"
+                     class="social-preview facebook">
+
+                    <img id="previewImage"
+                         alt="Social sharing preview"
+                         hidden>
+
+                    <div id="imagePlaceholder">
+                        No preview image available
+                    </div>
+
+                    <div class="preview-content">
+
+                        <small id="previewDomain"></small>
+
+                        <h3 id="previewTitle"></h3>
+
+                        <p id="previewDescription"></p>
+
+                    </div>
+
+                </div>
+
+                <p class="og-note">
+                    Approximate preview. Actual platform
+                    rendering and caching may differ.
+                </p>
+
+                <h3>Image Analysis</h3>
+
+                <select id="imageType">
+
+                    <option value="image_analysis">
+                        Open Graph Image
+                    </option>
+
+                    <option value="twitter_image_analysis">
+                        Twitter Card Image
+                    </option>
+
+                </select>
+
+                <div class="og-table-wrapper">
+
+                    <table class="og-table">
+
+                        <tbody id="imageTable"></tbody>
+
+                    </table>
+
+                </div>
+
+                <h3>Canonical URL Analysis</h3>
+
+                <div class="og-url-analysis">
+
+                    <p>
+                        <strong>Canonical URL:</strong>
+                        <span id="canonicalUrl"></span>
+                    </p>
+
+                    <p>
+                        <strong>Open Graph URL:</strong>
+                        <span id="openGraphUrl"></span>
+                    </p>
+
+                </div>
+
+                <h3>Meta Tags Analysis</h3>
+
+                <div class="og-filters">
+
+                    <select id="tagType">
+
+                        <option value="og_tags">
+                            Open Graph Tags
+                        </option>
+
+                        <option value="twitter_tags">
+                            Twitter Card Tags
+                        </option>
+
+                    </select>
+
+                    <select id="statusFilter">
+
+                        <option value="all">
+                            All Status
+                        </option>
+
+                        <option value="Present">
+                            Present
+                        </option>
+
+                        <option value="Missing">
+                            Missing
+                        </option>
+
+                        <option value="Empty">
+                            Empty
+                        </option>
+
+                        <option value="duplicate">
+                            Repeated Tags
+                        </option>
+
+                    </select>
+
+                    <input type="search"
+                           id="searchTag"
+                           placeholder="Search tags">
+
+                    <button class="btn"
+                            id="csvBtn"
+                            type="button">
+
+                        Download CSV
+
+                    </button>
+
+                </div>
+
+                <p id="resultCount"></p>
+
+                <div class="og-table-wrapper">
+
+                    <table class="og-table">
+
+                        <thead>
+
+                            <tr>
+                                <th>#</th>
+                                <th>Tag</th>
+                                <th>Value</th>
+                                <th>Status</th>
+                                <th>Count</th>
+                                <th>Issues</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="tagTable"></tbody>
+
+                    </table>
+
+                </div>
+
+                <h3>Generated Meta Tags</h3>
+
+                <p class="og-note">
+
+                    Review the generated code and replace
+                    placeholder image URLs before publishing.
+                    Merge with existing tags instead of
+                    creating duplicates.
+
+                </p>
+
+                <textarea id="generatedHtml"
+                          rows="15"
+                          spellcheck="false"></textarea>
+
+                <button class="btn"
+                        id="copyBtn"
+                        type="button">
+
+                    Copy HTML Code
+
+                </button>
+
+                <h3 class="og-recommendation-title">
+
+                    SEO Recommendations
+
+                </h3>
+
+                <ul id="recommendations"></ul>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<script src="{{ url_for('static', filename='frontend/js/api/opengraphchecker.js') }}"></script>
+
+{% endblock %}

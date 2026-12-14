@@ -1,0 +1,512 @@
+{% extends 'master.html' %}
+
+{% block content %}
+
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='frontend/css/pdfimage/pdfimagetools.css') }}">
+
+{% set pdf_tools = [
+
+    ('Merge PDF', 'fa-object-group',
+    'Combine multiple PDF files into a single PDF.',
+    'pdfmerge'),
+
+    ('Split PDF', 'fa-cut',
+    'Split PDF files into individual pages or page ranges.',
+    'pdfsplit'),
+
+    ('Compress PDF', 'fa-compress-arrows-alt',
+    'Reduce PDF file size while maintaining quality.',
+    'pdfcompress'),
+
+    ('PDF to Image', 'fa-file-image',
+    'Convert PDF pages into JPG or PNG images.',
+    'pdftoimage'),
+
+    ('Image to PDF', 'fa-file-pdf',
+    'Convert multiple images into a single PDF file.',
+    'imagetopdf'),
+
+    ('PDF to Word', 'fa-file-word',
+    'Convert PDF documents into editable Word files.',
+    'pdftoword'),
+
+    ('Word to PDF', 'fa-file-pdf',
+    'Convert Word documents into PDF files.',
+    'wordtopdf'),
+
+    ('Rotate PDF', 'fa-sync-alt',
+    'Rotate individual or all PDF pages.',
+    'pdfrotate'),
+
+    ('Remove PDF Pages', 'fa-trash-alt',
+    'Remove unwanted pages from PDF documents.',
+    'pdfremovepages'),
+
+    ('Organize PDF', 'fa-sort',
+    'Reorder and organize PDF pages.',
+    'pdforganize'),
+
+    ('Protect PDF', 'fa-lock',
+    'Secure PDF documents with password protection.',
+    'pdfprotect'),
+
+    ('Unlock PDF', 'fa-unlock',
+    'Remove PDF protection using the correct password.',
+    'pdfunlock'),
+
+    ('PDF Watermark', 'fa-stamp',
+    'Add text or image watermarks to PDF pages.',
+    'pdfwatermark'),
+
+    ('Add Page Numbers', 'fa-list-ol',
+    'Insert custom page numbers into PDF documents.',
+    'pdfpagenumber'),
+
+    ('PDF OCR', 'fa-eye',
+    'Extract text from scanned PDF documents.',
+    'pdfocr'),
+
+    ('PDF Text Extractor', 'fa-align-left',
+    'Extract existing text from PDF documents.',
+    'pdftextextractor'),
+
+    ('PDF Editor', 'fa-edit',
+    'Add text and annotations to PDF documents.',
+    'pdfeditor'),
+
+    ('PDF Metadata Viewer', 'fa-info-circle',
+    'View PDF properties and document metadata.',
+    'pdfmetadata')
+
+] %}
+
+
+{% set image_tools = [
+
+    ('Image Compressor', 'fa-compress',
+    'Compress images and reduce image file size.',
+    'imagecompress'),
+
+    ('Image Resizer', 'fa-expand-arrows-alt',
+    'Resize images by dimensions or percentage.',
+    'imageresize'),
+
+    ('Image Cropper', 'fa-crop-alt',
+    'Crop images using custom dimensions and aspect ratios.',
+    'imagecrop'),
+
+    ('Image Converter', 'fa-exchange-alt',
+    'Convert images between JPG, PNG, WebP and other formats.',
+    'imageconverter'),
+
+    ('Background Remover', 'fa-eraser',
+    'Automatically remove backgrounds from images.',
+    'imagebackgroundremove'),
+
+    ('Image Rotate & Flip', 'fa-redo',
+    'Rotate and flip images horizontally or vertically.',
+    'imagerotate'),
+
+    ('Image Watermark', 'fa-stamp',
+    'Add custom text or logo watermarks to images.',
+    'imagewatermark'),
+
+    ('Image to Text (OCR)', 'fa-font',
+    'Extract readable text from images.',
+    'imagetotext'),
+
+    ('Image to Base64', 'fa-code',
+    'Convert images into Base64 encoded strings.',
+    'imagetobase64'),
+
+    ('Base64 to Image', 'fa-image',
+    'Decode Base64 strings into image files.',
+    'base64toimage'),
+
+    ('Image Color Picker', 'fa-eye-dropper',
+    'Extract HEX and RGB colors from images.',
+    'imagecolorpicker'),
+
+    ('Image Color Palette', 'fa-palette',
+    'Generate dominant color palettes from images.',
+    'imagecolorpalette'),
+
+    ('Image Metadata Viewer', 'fa-info-circle',
+    'View image dimensions, format and EXIF metadata.',
+    'imagemetadata'),
+
+    ('Image Metadata Remover', 'fa-user-shield',
+    'Remove EXIF, GPS and other image metadata.',
+    'imagemetadataremove'),
+
+    ('Image Blur Tool', 'fa-tint',
+    'Apply blur effects to selected images.',
+    'imageblur'),
+
+    ('Image Editor', 'fa-sliders-h',
+    'Adjust image brightness, contrast and saturation.',
+    'imageeditor'),
+
+    ('Image Collage Maker', 'fa-th-large',
+    'Combine multiple images into a single collage.',
+    'imagecollage'),
+
+    ('Favicon Generator', 'fa-icons',
+    'Generate favicon images for your website.',
+    'favicongenerator'),
+
+    ('Image Upscaler', 'fa-expand',
+    'Increase image dimensions and resolution.',
+    'imageupscaler'),
+
+    ('Image Comparison Tool', 'fa-columns',
+    'Compare original and processed images side by side.',
+    'imagecomparison')
+
+] %}
+
+
+<!-- Reusable Tool Card -->
+
+{% macro tool_card(tool, category) %}
+
+    {% set endpoint = 'web.' ~ tool[3] %}
+
+    {% set available = endpoint in available_endpoints %}
+
+    <div class="service-item padd-15 pdfimage-tool-item"
+         data-category="{{ category }}"
+         data-search="{{ (tool[0] ~ ' ' ~ tool[2]) | lower }}">
+
+        {% if available %}
+
+        <a href="{{ url_for(endpoint) }}"
+           class="pdfimage-tool-link">
+
+        {% else %}
+
+        <div class="pdfimage-tool-link tool-unavailable">
+
+        {% endif %}
+
+            <div class="service-item-inner">
+
+                {% if not available %}
+
+                    <span class="coming-soon">
+                        Coming Soon
+                    </span>
+
+                {% endif %}
+
+                <div class="icon">
+
+                    <i class="fa {{ tool[1] }}"></i>
+
+                </div>
+
+                <h4>{{ tool[0] }}</h4>
+
+                <p>{{ tool[2] }}</p>
+
+                {% if available %}
+
+                    <span class="tool-open">
+
+                        Open Tool
+
+                        <i class="fa fa-arrow-right"></i>
+
+                    </span>
+
+                {% endif %}
+
+            </div>
+
+        {% if available %}
+
+        </a>
+
+        {% else %}
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+{% endmacro %}
+
+
+<section class="service section" id="pdfImageTools">
+
+    <div class="container">
+
+        <!-- Page Heading -->
+
+        <div class="row">
+
+            <div class="section-title padd-15">
+
+                <h2>PDF & Image Utility Tools</h2>
+
+                <p>
+                    Merge, split, compress, convert and edit
+                    PDF documents and images using our
+                    online utility tools.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- Tool Statistics -->
+
+        <div class="pdfimage-stats">
+
+            <div class="pdfimage-stat">
+
+                <i class="fa fa-file-pdf"></i>
+
+                <strong>{{ pdf_tools | length }}</strong>
+
+                <span>PDF Tools</span>
+
+            </div>
+
+            <div class="pdfimage-stat">
+
+                <i class="fa fa-image"></i>
+
+                <strong>{{ image_tools | length }}</strong>
+
+                <span>Image Tools</span>
+
+            </div>
+
+            <div class="pdfimage-stat">
+
+                <i class="fa fa-tools"></i>
+
+                <strong>
+                    {{ (pdf_tools | length) + (image_tools | length) }}
+                </strong>
+
+                <span>Total Tools</span>
+
+            </div>
+
+            <div class="pdfimage-stat">
+
+                <i class="fa fa-check-circle"></i>
+
+                <strong id="availableToolCount">0</strong>
+
+                <span>Available Tools</span>
+
+            </div>
+
+        </div>
+
+
+        <!-- Search Tools -->
+
+        <div class="pdfimage-search">
+
+            <i class="fa fa-search"></i>
+
+            <input type="search"
+                   id="toolSearch"
+                   placeholder="Search PDF or Image tools..."
+                   aria-label="Search PDF or Image tools">
+
+        </div>
+
+
+        <!-- Category Filters -->
+
+        <div class="pdfimage-tabs">
+
+            <button type="button"
+                    class="pdfimage-tab active"
+                    data-filter="all">
+
+                <i class="fa fa-th-large"></i>
+
+                All Tools
+
+            </button>
+
+            <button type="button"
+                    class="pdfimage-tab"
+                    data-filter="pdf">
+
+                <i class="fa fa-file-pdf"></i>
+
+                PDF Tools
+
+            </button>
+
+            <button type="button"
+                    class="pdfimage-tab"
+                    data-filter="image">
+
+                <i class="fa fa-image"></i>
+
+                Image Tools
+
+            </button>
+
+            <button type="button"
+                    class="pdfimage-tab"
+                    data-filter="available">
+
+                <i class="fa fa-check-circle"></i>
+
+                Available Tools
+
+            </button>
+
+        </div>
+
+
+        <!-- PDF Tools Section -->
+
+        <div id="pdfToolsSection">
+
+            <div class="pdfimage-category-title">
+
+                <i class="fa fa-file-pdf"></i>
+
+                <h3>PDF Tools</h3>
+
+                <span>{{ pdf_tools | length }} Tools</span>
+
+            </div>
+
+            <div class="row">
+
+                {% for tool in pdf_tools %}
+
+                    {{ tool_card(tool, 'pdf') }}
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+
+        <!-- Image Tools Section -->
+
+        <div id="imageToolsSection">
+
+            <div class="pdfimage-category-title">
+
+                <i class="fa fa-image"></i>
+
+                <h3>Image Tools</h3>
+
+                <span>{{ image_tools | length }} Tools</span>
+
+            </div>
+
+            <div class="row">
+
+                {% for tool in image_tools %}
+
+                    {{ tool_card(tool, 'image') }}
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+
+        <!-- No Search Results -->
+
+        <div id="noToolsFound" hidden>
+
+            <i class="fa fa-search"></i>
+
+            <h3>No Tools Found</h3>
+
+            <p>Try searching with another keyword.</p>
+
+        </div>
+
+
+        <!-- Tool Information -->
+
+        <div class="pdfimage-info">
+
+            <h3>Why Use Our PDF & Image Tools?</h3>
+
+            <div class="pdfimage-info-grid">
+
+                <div>
+
+                    <i class="fa fa-shield-alt"></i>
+
+                    <h4>Privacy Focused</h4>
+
+                    <p>
+                        Supported tools can process files
+                        locally using Browser Mode.
+                    </p>
+
+                </div>
+
+                <div>
+
+                    <i class="fa fa-bolt"></i>
+
+                    <h4>Fast Processing</h4>
+
+                    <p>
+                        Easily process PDF documents
+                        and images online.
+                    </p>
+
+                </div>
+
+                <div>
+
+                    <i class="fa fa-desktop"></i>
+
+                    <h4>Browser Based</h4>
+
+                    <p>
+                        Access tools without installing
+                        desktop software.
+                    </p>
+
+                </div>
+
+                <div>
+
+                    <i class="fa fa-mobile-alt"></i>
+
+                    <h4>Mobile Friendly</h4>
+
+                    <p>
+                        Access tools from desktop,
+                        tablet and mobile devices.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<script src="{{ url_for('static', filename='frontend/js/api/pdfimage/pdfimagetools.js') }}"></script>
+
+{% endblock %}

@@ -1,0 +1,114 @@
+{% extends "master.html" %}
+{% block content %}
+
+<section class="contact section">
+    <div class="container">
+
+        <h2>Domain Expiry Checker</h2>
+
+        <form id="domainForm"
+              method="POST"
+              class="contact-form padd-15"
+              action="{{ url_for('securitytool.domainexpiry') }}">
+
+            <div class="row form-item form-control col-md-8">
+
+                <label for="websiteUrl">
+                    Enter Website URL or Domain
+                </label>
+
+                <input type="text"
+                       id="websiteUrl"
+                       name="url"
+                       class="form-control"
+                       placeholder="example.com"
+                       required>
+
+            </div>
+
+            <div class="row contact contact-form form-item form-control col-md-8">
+
+                <button type="submit"
+                        id="submitBtn"
+                        class="btn btn-primary mt-4">
+
+                    Check Domain Expiry
+
+                </button>
+
+            </div>
+
+        </form>
+
+        <!-- Loading Message -->
+
+        <div id="loading"
+             class="alert alert-info mt-4"
+             style="display: none;">
+
+            Checking domain information. Please wait...
+
+        </div>
+
+        <!-- Error Message -->
+
+        <div id="errorMessage"
+             class="alert alert-danger mt-4"
+             style="display: none;">
+        </div>
+
+        <!-- Domain Result -->
+
+        <div id="domainResult" style="display: none;">
+
+            <h4 class="mt-4">
+
+                Analyzed Domain:
+                <span id="analyzedDomain"></span>
+
+            </h4>
+
+            <div id="expiryStatus" class="alert"></div>
+
+            <div class="alert alert-info">
+
+                Remaining Days:
+                <span id="remainingDays"></span>
+
+            </div>
+
+            <div class="alert alert-info">
+
+                Domain Age:
+                <span id="domainAge"></span>
+
+            </div>
+
+            <div class="table-responsive">
+
+                <table class="table table-bordered"
+                       style="width: 100%; border-collapse: collapse; border: 1px solid #dee2e6;">
+
+                    <thead>
+                        <tr>
+                            <th>Domain Information</th>
+                            <th>Value</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="domainTableBody">
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<script src="{{ url_for('static', filename='frontend/js/api/domainexpiry.js') }}"></script>
+
+{% endblock %}

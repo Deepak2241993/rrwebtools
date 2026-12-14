@@ -1,0 +1,340 @@
+#pdfImageTools [hidden] {
+    display: none !important;
+}
+
+#pdfImageTools .section-title p {
+    margin-top: 12px;
+    font-size: 15px;
+    line-height: 1.8;
+    color: var(--text-black-700, #666);
+}
+
+/* Statistics */
+
+.pdfimage-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px;
+    margin: 20px 15px 30px;
+}
+
+.pdfimage-stat {
+    padding: 25px 15px;
+    border: 1px solid var(--bg-black-50, #ddd);
+    background: var(--bg-black-100, #fff);
+    border-radius: 10px;
+    text-align: center;
+}
+
+.pdfimage-stat i {
+    font-size: 25px;
+    color: var(--skin-color, #ec1839);
+    margin-bottom: 12px;
+}
+
+.pdfimage-stat strong {
+    display: block;
+    font-size: 30px;
+    color: var(--text-black-900, #222);
+}
+
+.pdfimage-stat span {
+    display: block;
+    font-size: 13px;
+    margin-top: 8px;
+    color: var(--text-black-700, #666);
+}
+
+/* Search */
+
+.pdfimage-search {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin: 20px 15px;
+    padding: 5px 18px;
+    border: 1px solid var(--bg-black-50, #ddd);
+    border-radius: 8px;
+    background: var(--bg-black-100, #fff);
+}
+
+.pdfimage-search i {
+    font-size: 18px;
+    color: var(--skin-color, #ec1839);
+}
+
+.pdfimage-search input {
+    width: 100%;
+    padding: 15px 0;
+    background: transparent;
+    border: none;
+    outline: none;
+    font-size: 15px;
+    color: var(--text-black-900, #222);
+}
+
+/* Category Tabs */
+
+.pdfimage-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 25px 15px;
+}
+
+.pdfimage-tab {
+    padding: 13px 22px;
+    border: 1px solid var(--bg-black-50, #ddd);
+    border-radius: 7px;
+    background: var(--bg-black-100, #fff);
+    color: var(--text-black-900, #222);
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.pdfimage-tab i {
+    margin-right: 6px;
+}
+
+.pdfimage-tab.active,
+.pdfimage-tab:hover {
+    background: var(--skin-color, #ec1839);
+    color: #fff;
+    border-color: var(--skin-color, #ec1839);
+}
+
+/* Category Heading */
+
+.pdfimage-category-title {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 35px 15px 25px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--bg-black-50, #ddd);
+}
+
+.pdfimage-category-title i {
+    font-size: 25px;
+    color: var(--skin-color, #ec1839);
+}
+
+.pdfimage-category-title h3 {
+    font-size: 23px;
+    color: var(--text-black-900, #222);
+}
+
+.pdfimage-category-title span {
+    margin-left: auto;
+    font-size: 13px;
+    color: var(--text-black-700, #666);
+}
+
+/* Tool Cards */
+
+#pdfImageTools .pdfimage-tool-item {
+    flex: 0 0 33.333%;
+    max-width: 33.333%;
+    margin-bottom: 25px;
+}
+
+.pdfimage-tool-link {
+    display: block;
+    height: 100%;
+    text-decoration: none;
+}
+
+#pdfImageTools .service-item-inner {
+    position: relative;
+    height: 100%;
+    min-height: 245px;
+    padding: 35px 20px 25px;
+    border: 1px solid var(--bg-black-50, #ddd);
+    border-radius: 10px;
+    background: var(--bg-black-100, #fff);
+    text-align: center;
+    transition: 0.3s;
+}
+
+#pdfImageTools a.pdfimage-tool-link:hover
+.service-item-inner {
+    transform: translateY(-5px);
+    border-color: var(--skin-color, #ec1839);
+}
+
+#pdfImageTools .service-item-inner h4 {
+    font-size: 18px;
+    margin: 15px 0 10px;
+    color: var(--text-black-900, #222);
+}
+
+#pdfImageTools .service-item-inner p {
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--text-black-700, #666);
+}
+
+#pdfImageTools .service-item-inner .icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 65px;
+    height: 65px;
+    margin: 0 auto;
+    border-radius: 50%;
+}
+
+#pdfImageTools .service-item-inner .icon i {
+    font-size: 30px;
+    color: var(--skin-color, #ec1839);
+}
+
+/* Coming Soon */
+
+.coming-soon {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    padding: 4px 9px;
+    border-radius: 4px;
+    background: #fef3c7;
+    color: #92400e;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.tool-unavailable {
+    cursor: default;
+}
+
+.tool-open {
+    display: inline-block;
+    margin-top: 15px;
+    color: var(--skin-color, #ec1839);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.tool-open i {
+    margin-left: 5px;
+}
+
+/* No Search Results */
+
+#noToolsFound {
+    padding: 60px 20px;
+    text-align: center;
+}
+
+#noToolsFound i {
+    font-size: 45px;
+    color: var(--text-black-700, #666);
+    margin-bottom: 20px;
+}
+
+#noToolsFound h3 {
+    font-size: 23px;
+    margin-bottom: 10px;
+    color: var(--text-black-900, #222);
+}
+
+#noToolsFound p {
+    color: var(--text-black-700, #666);
+}
+
+/* Information Section */
+
+.pdfimage-info {
+    margin: 40px 15px;
+    padding: 30px 20px;
+    border: 1px solid var(--bg-black-50, #ddd);
+    border-radius: 10px;
+    background: var(--bg-black-100, #fff);
+}
+
+.pdfimage-info > h3 {
+    text-align: center;
+    font-size: 24px;
+    margin-bottom: 30px;
+    color: var(--text-black-900, #222);
+}
+
+.pdfimage-info-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.pdfimage-info-grid > div {
+    text-align: center;
+    padding: 15px;
+}
+
+.pdfimage-info-grid i {
+    font-size: 32px;
+    margin-bottom: 15px;
+    color: var(--skin-color, #ec1839);
+}
+
+.pdfimage-info-grid h4 {
+    font-size: 16px;
+    margin-bottom: 10px;
+    color: var(--text-black-900, #222);
+}
+
+.pdfimage-info-grid p {
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--text-black-700, #666);
+}
+
+/* Tablet */
+
+@media (max-width: 991px) {
+
+    #pdfImageTools .pdfimage-tool-item {
+        flex: 0 0 50%;
+        max-width: 50%;
+    }
+
+    .pdfimage-stats,
+    .pdfimage-info-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+/* Mobile */
+
+@media (max-width: 576px) {
+
+    #pdfImageTools .pdfimage-tool-item {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+
+    .pdfimage-stats {
+        gap: 10px;
+    }
+
+    .pdfimage-stat {
+        padding: 18px 10px;
+    }
+
+    .pdfimage-tab {
+        padding: 10px 12px;
+        font-size: 12px;
+    }
+
+    .pdfimage-category-title h3 {
+        font-size: 20px;
+    }
+
+    .pdfimage-info-grid {
+        grid-template-columns: 1fr;
+    }
+
+}

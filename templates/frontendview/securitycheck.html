@@ -1,0 +1,95 @@
+{% extends "master.html" %}
+{% block content %}
+
+<section class="contact section">
+    <div class="container">
+
+        <h2>Website Security Headers Checker</h2>
+
+        <form id="securityForm"
+              method="POST"
+              class="contact-form padd-15"
+              action="{{ url_for('securitytool.securitycheck') }}">
+
+            <div class="row form-item form-control col-md-8">
+
+                <label for="websiteUrl">Enter Website URL</label>
+
+                <input type="text"
+                       id="websiteUrl"
+                       name="url"
+                       class="form-control"
+                       placeholder="https://example.com"
+                       required>
+
+            </div>
+
+            <div class="row contact contact-form form-item form-control col-md-8">
+
+                <button type="submit"
+                        id="submitBtn"
+                        class="btn btn-primary mt-4">
+                    Check Security
+                </button>
+
+            </div>
+
+        </form>
+
+        <!-- Loading Message -->
+        <div id="loading"
+             class="alert alert-info mt-4"
+             style="display: none;">
+            Checking security headers. Please wait...
+        </div>
+
+        <!-- Error Message -->
+        <div id="errorMessage"
+             class="alert alert-danger mt-4"
+             style="display: none;">
+        </div>
+
+        <!-- API Result -->
+        <div id="securityResult" style="display: none;">
+
+            <h4 class="mt-4">
+                Analyzed URL: <span id="analyzedUrl"></span>
+            </h4>
+
+            <div class="alert alert-success">
+                Present Headers: <span id="presentCount"></span>
+            </div>
+
+            <div class="alert alert-danger">
+                Missing Headers: <span id="missingCount"></span>
+            </div>
+
+            <div class="table-responsive">
+
+                <table class="table table-bordered"
+                       style="width: 100%; border-collapse: collapse; border: 1px solid #dee2e6;">
+
+                    <thead>
+                        <tr>
+                            <th>Header Name</th>
+                            <th>Status</th>
+                            <th>Value</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="headerTableBody">
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<script src="{{ url_for('static', filename='frontend/js/api/securitycheck.js') }}"></script>
+
+{% endblock %}

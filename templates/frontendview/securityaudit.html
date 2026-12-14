@@ -1,0 +1,313 @@
+{% extends "master.html" %}
+{% block content %}
+
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='frontend/css/securityaudit.css') }}">
+
+<section class="contact section">
+
+    <div class="container">
+
+        <h2>Website Security Audit</h2>
+
+        <p class="audit-description">
+
+            Analyze your website security configuration
+            and get consolidated findings, evidence,
+            risk levels and recommendations.
+
+        </p>
+
+        <!-- Audit Form -->
+
+        <form id="auditForm"
+              method="POST"
+              class="contact-form padd-15"
+              action="{{ url_for('securitytool.securityaudit') }}">
+
+            <div class="row form-item form-control col-md-8">
+
+                <label for="websiteUrl">
+                    Enter Website URL
+                </label>
+
+                <input type="text"
+                       id="websiteUrl"
+                       name="url"
+                       class="form-control"
+                       placeholder="https://example.com"
+                       required>
+
+            </div>
+
+            <div class="row contact contact-form form-item form-control col-md-8">
+
+                <button type="submit"
+                        id="submitBtn"
+                        class="btn btn-primary mt-4">
+
+                    Run Security Audit
+
+                </button>
+
+            </div>
+
+        </form>
+
+
+        <!-- Loading Message -->
+
+        <div id="loading"
+             class="alert alert-info mt-4"
+             style="display:none;">
+
+            Running multiple security checks.
+            Please wait...
+
+        </div>
+
+
+        <!-- Error Message -->
+
+        <div id="errorMessage"
+             class="alert alert-danger mt-4"
+             style="display:none;">
+        </div>
+
+
+        <!-- Audit Result -->
+
+        <div id="auditResult"
+             style="display:none;">
+
+
+            <h4 class="audit-section-title">
+
+                Audited Website:
+                <span id="analyzedUrl"></span>
+
+            </h4>
+
+
+            <!-- Overall Status -->
+
+            <div id="auditStatus"
+                 class="alert">
+            </div>
+
+
+            <!-- Score and Risk -->
+
+            <div class="audit-score-grid">
+
+                <div class="audit-score-card">
+
+                    <span>Security Score</span>
+
+                    <h2 id="securityScore"></h2>
+
+                </div>
+
+                <div class="audit-score-card">
+
+                    <span>Risk Level</span>
+
+                    <h2 id="riskLevel"></h2>
+
+                </div>
+
+            </div>
+
+
+            <!-- Severity Summary -->
+
+            <div class="audit-summary-grid">
+
+                <div class="audit-summary-card critical-card">
+
+                    <h2 id="criticalCount">0</h2>
+
+                    <span>Critical</span>
+
+                </div>
+
+                <div class="audit-summary-card high-card">
+
+                    <h2 id="highCount">0</h2>
+
+                    <span>High</span>
+
+                </div>
+
+                <div class="audit-summary-card medium-card">
+
+                    <h2 id="mediumCount">0</h2>
+
+                    <span>Medium</span>
+
+                </div>
+
+                <div class="audit-summary-card low-card">
+
+                    <h2 id="lowCount">0</h2>
+
+                    <span>Low</span>
+
+                </div>
+
+                <div class="audit-summary-card info-card">
+
+                    <h2 id="infoCount">0</h2>
+
+                    <span>Informational</span>
+
+                </div>
+
+            </div>
+
+
+            <!-- Audit Summary -->
+
+            <h4 class="audit-section-title">
+
+                Audit Summary
+
+            </h4>
+
+            <div class="table-responsive">
+
+                <table id="auditSummaryTable"
+                       class="table table-bordered">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Information</th>
+
+                            <th>Value</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="summaryTableBody"></tbody>
+
+                </table>
+
+            </div>
+
+
+            <!-- Security Services -->
+
+            <h4 class="audit-section-title">
+
+                Security Services
+
+            </h4>
+
+            <div class="table-responsive">
+
+                <table id="auditServiceTable"
+                       class="table table-bordered">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Service</th>
+
+                            <th>Status</th>
+
+                            <th>Response Time</th>
+
+                            <th>Details</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="serviceTableBody"></tbody>
+
+                </table>
+
+            </div>
+
+
+            <!-- Consolidated Findings -->
+
+            <h4 class="audit-section-title">
+
+                Security Findings and Evidence
+
+            </h4>
+
+            <div class="table-responsive">
+
+                <table id="auditFindingTable"
+                       class="table table-bordered">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>No.</th>
+
+                            <th>Category</th>
+
+                            <th>Finding</th>
+
+                            <th>Severity</th>
+
+                            <th>Evidence</th>
+
+                            <th>Recommendation</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="findingTableBody"></tbody>
+
+                </table>
+
+            </div>
+
+
+            <!-- Recommendations -->
+
+            <h4 class="audit-section-title">
+
+                Security Recommendations
+
+            </h4>
+
+            <div class="audit-recommendation-box">
+
+                <ul id="recommendationList"></ul>
+
+            </div>
+
+
+            <!-- Disclaimer -->
+
+            <div class="audit-disclaimer">
+
+                <strong>Disclaimer:</strong>
+
+                This audit provides basic public-facing
+                security configuration checks. It does
+                not guarantee that the website is free
+                from vulnerabilities or malware.
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<script src="{{ url_for('static', filename='frontend/js/api/securityaudit.js') }}"></script>
+
+{% endblock %}

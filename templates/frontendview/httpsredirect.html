@@ -1,0 +1,140 @@
+{% extends "master.html" %}
+{% block content %}
+
+<section class="contact section">
+    <div class="container">
+
+        <h2>HTTPS Redirect Checker</h2>
+
+        <form id="redirectForm"
+              method="POST"
+              class="contact-form padd-15"
+              action="{{ url_for('securitytool.httpsredirect') }}">
+
+            <div class="row form-item form-control col-md-8">
+
+                <label for="websiteUrl">
+                    Enter Website URL
+                </label>
+
+                <input type="text"
+                       id="websiteUrl"
+                       name="url"
+                       class="form-control"
+                       placeholder="https://example.com"
+                       required>
+
+            </div>
+
+            <div class="row contact contact-form form-item form-control col-md-8">
+
+                <button type="submit"
+                        id="submitBtn"
+                        class="btn btn-primary mt-4">
+
+                    Check HTTPS Redirect
+
+                </button>
+
+            </div>
+
+        </form>
+
+        <!-- Loading Message -->
+
+        <div id="loading"
+             class="alert alert-info mt-4"
+             style="display: none;">
+
+            Checking HTTPS redirects. Please wait...
+
+        </div>
+
+        <!-- Error Message -->
+
+        <div id="errorMessage"
+             class="alert alert-danger mt-4"
+             style="display: none;">
+        </div>
+
+        <!-- Redirect Result -->
+
+        <div id="redirectResult" style="display: none;">
+
+            <h4 class="mt-4">
+                HTTPS Redirect Analysis
+            </h4>
+
+            <div id="redirectStatus" class="alert"></div>
+
+            <div class="alert alert-info">
+
+                Total Redirects:
+                <span id="redirectCount"></span>
+
+            </div>
+
+            <div class="alert alert-info">
+
+                Response Time:
+                <span id="responseTime"></span>
+
+            </div>
+
+            <!-- Summary Table -->
+
+            <div class="table-responsive">
+
+                <table class="table table-bordered"
+                       style="width: 100%; border-collapse: collapse; border: 1px solid #dee2e6;">
+
+                    <thead>
+                        <tr>
+                            <th>Redirect Information</th>
+                            <th>Value</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="summaryTableBody"></tbody>
+
+                </table>
+
+            </div>
+
+            <!-- Redirect Chain Table -->
+
+            <h4 class="mt-4">
+                Redirect Chain
+            </h4>
+
+            <div class="table-responsive">
+
+                <table class="table table-bordered"
+                       style="width: 100%; border-collapse: collapse; border: 1px solid #dee2e6;">
+
+                    <thead>
+
+                        <tr>
+                            <th>Step</th>
+                            <th>URL</th>
+                            <th>Status Code</th>
+                            <th>Redirect Location</th>
+                            <th>Response Time</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="redirectTableBody"></tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<script src="{{ url_for('static', filename='frontend/js/api/httpsredirect.js') }}"></script>
+
+{% endblock %}

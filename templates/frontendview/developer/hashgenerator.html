@@ -1,0 +1,355 @@
+{% extends 'master.html' %}
+
+{% block content %}
+
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='frontend/css/developer/hashgenerator.css') }}">
+
+<section class="contact section">
+
+    <div class="container">
+
+        <div class="section-title padd-15">
+
+            <h2>Advanced Hash Generator</h2>
+
+            <p>
+                Generate text and file hashes using MD5,
+                SHA, SHA3 and BLAKE2 algorithms.
+            </p>
+
+        </div>
+
+        <div id="hashTool"
+
+             data-text-api="{{ url_for('developertool.hashgenerator') }}"
+
+             data-file-api="{{ url_for('developertool.filehashgenerator') }}"
+
+             data-check-api="{{ url_for('developertool.hashchecker') }}">
+
+            <!-- Tab Navigation -->
+
+            <div class="hash-tabs">
+
+                <button type="button"
+                        class="hash-tab-btn active"
+                        data-tab="textHashTab">
+
+                    <i class="fa fa-font"></i>
+
+                    Text Hash Generator
+
+                </button>
+
+                <button type="button"
+                        class="hash-tab-btn"
+                        data-tab="fileHashTab">
+
+                    <i class="fa fa-file"></i>
+
+                    File Hash Generator
+
+                </button>
+
+                <button type="button"
+                        class="hash-tab-btn"
+                        data-tab="hashCheckerTab">
+
+                    <i class="fa fa-check-circle"></i>
+
+                    Hash Checker
+
+                </button>
+
+            </div>
+
+            <!-- Processing Mode -->
+
+            <div class="hash-settings">
+
+                <div>
+
+                    <label for="processingMode">
+                        Processing Mode
+                    </label>
+
+                    <select id="processingMode">
+
+                        <option value="browser">
+                            Browser Mode (Private)
+                        </option>
+
+                        <option value="api">
+                            API Mode
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div>
+
+                    <label for="hashAlgorithm">
+                        Hash Algorithm
+                    </label>
+
+                    <select id="hashAlgorithm">
+
+                        <option value="all">
+                            Generate All Available Hashes
+                        </option>
+
+                        <option value="md5">MD5</option>
+
+                        <option value="sha1">SHA-1</option>
+
+                        <option value="sha224">SHA-224</option>
+
+                        <option value="sha256">SHA-256</option>
+
+                        <option value="sha384">SHA-384</option>
+
+                        <option value="sha512">SHA-512</option>
+
+                        <option value="sha3_256">SHA3-256</option>
+
+                        <option value="sha3_512">SHA3-512</option>
+
+                        <option value="blake2b">BLAKE2b</option>
+
+                        <option value="blake2s">BLAKE2s</option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+            <p id="privacyNotice"></p>
+
+            <!-- Text Hash Generator -->
+
+            <div class="hash-panel hash-tab-content"
+                 id="textHashTab">
+
+                <h3>Text Hash Generator</h3>
+
+                <label for="hashInput">
+                    Enter Text
+                </label>
+
+                <textarea id="hashInput"
+                          spellcheck="false"
+                          placeholder="Enter text to generate hash..."></textarea>
+
+                <div class="hash-toolbar">
+
+                    <button type="button"
+                            class="btn"
+                            id="generateBtn">
+
+                        Generate Hash
+
+                    </button>
+
+                    <button type="button"
+                            class="hash-secondary-btn"
+                            id="sampleBtn">
+
+                        Sample Text
+
+                    </button>
+
+                    <button type="button"
+                            class="hash-secondary-btn"
+                            id="clearBtn">
+
+                        Clear
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- File Hash Generator -->
+
+            <div class="hash-panel hash-tab-content"
+                 id="fileHashTab"
+                 hidden>
+
+                <h3>File Hash Generator</h3>
+
+                <div class="hash-upload">
+
+                    <i class="fa fa-file-upload"></i>
+
+                    <h4>Select a file to generate hash</h4>
+
+                    <p>
+                        Supports images, PDF, ZIP, documents
+                        and other file formats.
+                    </p>
+
+                    <input type="file"
+                           id="hashFile"
+                           hidden>
+
+                    <button type="button"
+                            class="btn"
+                            id="selectFileBtn">
+
+                        Choose File
+
+                    </button>
+
+                    <p id="fileInfo">
+                        No file selected
+                    </p>
+
+                </div>
+
+                <button type="button"
+                        class="btn"
+                        id="generateFileBtn">
+
+                    Generate File Hash
+
+                </button>
+
+            </div>
+
+            <!-- Hash Checker -->
+
+            <div class="hash-panel hash-tab-content"
+                 id="hashCheckerTab"
+                 hidden>
+
+                <h3>Hash Verification</h3>
+
+                <label for="verifyText">
+                    Original Text
+                </label>
+
+                <textarea id="verifyText"
+                          spellcheck="false"
+                          placeholder="Enter original text"></textarea>
+
+                <label for="expectedHash">
+                    Expected Hash
+                </label>
+
+                <textarea id="expectedHash"
+                          spellcheck="false"
+                          placeholder="Paste existing hash"></textarea>
+
+                <p class="hash-note">
+                    Select a single hash algorithm above
+                    before verification.
+                </p>
+
+                <button type="button"
+                        class="btn"
+                        id="verifyBtn">
+
+                    Verify Hash
+
+                </button>
+
+                <div id="verificationResult"
+                     hidden></div>
+
+            </div>
+
+            <!-- Common Output Settings -->
+
+            <div class="hash-toolbar">
+
+                <label>
+
+                    <input type="checkbox"
+                           id="uppercaseHash">
+
+                    Uppercase Output
+
+                </label>
+
+                <button type="button"
+                        class="hash-secondary-btn"
+                        id="copyAllBtn">
+
+                    Copy All Hashes
+
+                </button>
+
+                <button type="button"
+                        class="hash-secondary-btn"
+                        id="downloadBtn">
+
+                    Download Report
+
+                </button>
+
+            </div>
+
+            <div id="hashMessage"
+                 role="status"
+                 hidden></div>
+
+            <!-- Hash Statistics -->
+
+            <div id="hashStats"
+                 class="hash-stats"
+                 hidden>
+
+                <div class="hash-stat">
+
+                    <h3 id="inputSize">0</h3>
+
+                    <p>Input Size</p>
+
+                </div>
+
+                <div class="hash-stat">
+
+                    <h3 id="hashCount">0</h3>
+
+                    <p>Generated Hashes</p>
+
+                </div>
+
+                <div class="hash-stat">
+
+                    <h3 id="processingTime">0 ms</h3>
+
+                    <p>Processing Time</p>
+
+                </div>
+
+            </div>
+
+            <!-- Hash Results -->
+
+            <div id="hashResults"></div>
+
+            <p class="hash-note">
+
+                MD5 and SHA-1 are provided for legacy
+                compatibility. Use SHA-256 or stronger
+                algorithms for modern integrity checks.
+
+                Do not use general-purpose hashes
+                directly for password storage.
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<script src="{{ url_for('static', filename='frontend/js/api/developer/hashgenerator.js') }}"></script>
+
+{% endblock %}

@@ -1,0 +1,671 @@
+{% extends "master.html" %}
+{% block content %}
+   <!-- Portfolio Section -->
+    <section class="portfolio section" id="portfolio">
+    <div class="container">
+
+        <!-- Section Title -->
+        <div class="row">
+            <div class="section-title padd-15">
+                <h2>Portfolio</h2>
+            </div>
+        </div>
+
+        <!-- Portfolio Filter -->
+        <div class="row">
+            <div class="portfolio-filter padd-15">
+                <button type="button" class="active" data-filter="all">
+                    All
+                </button>
+
+                <button type="button" data-filter="web-design">
+                    Web Design
+                </button>
+
+                <button type="button" data-filter="web-development">
+                    Web Development
+                </button>
+
+                <button type="button" data-filter="api-backend">
+                    API & Backend
+                </button>
+            </div>
+        </div>
+
+        <!-- Portfolio Items -->
+        <div class="row">
+
+            <!-- ========================================= -->
+            <!-- PROJECT 1 -->
+            <!-- ========================================= -->
+            <div class="portfolio-item padd-15"
+                 data-category="web-development">
+
+                <div class="portfolio-item-inner shadow-dark">
+
+                    <div class="portfolio-img">
+                        <img src="{{url_for('static',filename='frontend/images/portfolio/1.jpg')}}"
+                             alt="Web Development Project">
+                    </div>
+
+                    <div class="portfolio-info">
+
+                        <h4>Web Development Project</h4>
+
+                        <p class="portfolio-tech">
+                            PHP / Laravel / MySQL
+                        </p>
+
+                        <div class="portfolio-links">
+
+                            <a href="https://www.myforevermedspa.com/"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               class="portfolio-website">
+                                <i class="fa fa-external-link"></i>
+                                Visit Website
+                            </a>
+
+                            <div class="icon">
+                                <i class="fa fa-search"></i>
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- ========================================= -->
+            <!-- PROJECT 2 -->
+            <!-- ========================================= -->
+            <div class="portfolio-item padd-15"
+                 data-category="web-design">
+
+                <div class="portfolio-item-inner shadow-dark">
+
+                    <div class="portfolio-img">
+                        <img src="{{url_for('static',filename='frontend/images/portfolio/16.jpg')}}"
+                             alt="Web Design Project">
+                    </div>
+
+                    <div class="portfolio-info">
+
+                        <h4>Modern Website UI</h4>
+
+                        <p class="portfolio-tech">
+                            HTML / CSS / Bootstrap / JavaScript
+                        </p>
+
+                        <div class="portfolio-links">
+
+                            <a href="https://rrwebdevelopment.in/"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               class="portfolio-website">
+                                <i class="fa fa-external-link"></i>
+                                Visit Website
+                            </a>
+
+                            <div class="icon">
+                                <i class="fa fa-search"></i>
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- ========================================= -->
+            <!-- PROJECT 3 -->
+            <!-- ========================================= -->
+            <div class="portfolio-item padd-15"
+                 data-category="web-design">
+
+                <div class="portfolio-item-inner shadow-dark">
+
+                    <div class="portfolio-img">
+                        <img src="{{url_for('static',filename='frontend/images/portfolio/15.jpg')}}"
+                             alt="Responsive Web Design">
+                    </div>
+
+                    <div class="portfolio-info">
+
+                        <h4>Responsive Website</h4>
+
+                        <p class="portfolio-tech">
+                            HTML / CSS / JavaScript
+                        </p>
+
+                        <div class="portfolio-links">
+
+                            <a href="https://365.raizinggroup.com/"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               class="portfolio-website">
+                                <i class="fa fa-external-link"></i>
+                                Visit Website
+                            </a>
+
+                            <div class="icon">
+                                <i class="fa fa-search"></i>
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- ========================================= -->
+            <!-- PROJECT 4 -->
+            <!-- ========================================= -->
+            <div class="portfolio-item padd-15"
+                 data-category="web-design">
+
+                <div class="portfolio-item-inner shadow-dark">
+
+                    <div class="portfolio-img">
+                        <img src="{{url_for('static',filename='frontend/images/portfolio/14.jpg')}}"
+                             alt="UI UX Website Design">
+                    </div>
+
+                    <div class="portfolio-info">
+
+                        <h4>UI / UX Website</h4>
+
+                        <p class="portfolio-tech">
+                            HTML / CSS / Bootstrap
+                        </p>
+
+                        <div class="portfolio-links">
+
+                            <a href="https://cplusaircon.com/"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               class="portfolio-website">
+                                <i class="fa fa-external-link"></i>
+                                Visit Website
+                            </a>
+
+                            <div class="icon">
+                                <i class="fa fa-search"></i>
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- ========================================= -->
+            <!-- PROJECT 5 -->
+            <!-- ========================================= -->
+            <div class="portfolio-item padd-15"
+                 data-category="api-backend">
+
+                <div class="portfolio-item-inner shadow-dark">
+
+                    <div class="portfolio-img">
+                        <img src="{{url_for('static',filename='frontend/images/portfolio/3.jpg')}}"
+                             alt="REST API Backend Development">
+                    </div>
+
+                    <div class="portfolio-info">
+
+                        <h4>REST API & Backend</h4>
+
+                        <p class="portfolio-tech">
+                            .Net/ REST API / SQL
+                        </p>
+
+                        <div class="portfolio-links">
+
+                            <a href="https://app.calipr.ai/login"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               class="portfolio-website">
+                                <i class="fa fa-external-link"></i>
+                                Visit Website
+                            </a>
+
+                            <div class="icon">
+                                <i class="fa fa-search"></i>
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- ========================================= -->
+            <!-- PROJECT 6 -->
+            <!-- ========================================= -->
+            <div class="portfolio-item padd-15"
+                 data-category="web-development">
+
+                <div class="portfolio-item-inner shadow-dark">
+
+                    <div class="portfolio-img">
+                        <img src="{{url_for('static',filename='frontend/images/portfolio/4.jpg')}}"
+                             alt="Full Stack Web Application">
+                    </div>
+
+                    <div class="portfolio-info">
+
+                        <h4>Full Stack Web Application</h4>
+
+                        <p class="portfolio-tech">
+                            Laravel / PHP / MySQL / JavaScript
+                        </p>
+
+                        <div class="portfolio-links">
+
+                            <a href="https://www.ampath.com/"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               class="portfolio-website">
+                                <i class="fa fa-external-link"></i>
+                                Visit Website
+                            </a>
+
+                            <div class="icon">
+                                <i class="fa fa-search"></i>
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- ========================================= -->
+            <!-- PROJECT 7 -->
+            <!-- ========================================= -->
+            <div class="portfolio-item padd-15"
+                 data-category="web-development">
+
+                <div class="portfolio-item-inner shadow-dark">
+
+                    <div class="portfolio-img">
+                        <img src="{{url_for('static',filename='frontend/images/portfolio/8.jpg')}}"
+                             alt="Business Management Website">
+                    </div>
+
+                    <div class="portfolio-info">
+
+                        <h4>Business Management System</h4>
+
+                        <p class="portfolio-tech">
+                            Laravel / PHP / MySQL / Bootstrap
+                        </p>
+
+                        <div class="portfolio-links">
+
+                            <a href="https://www.yashodahealthcare.com/"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               class="portfolio-website">
+                                <i class="fa fa-external-link"></i>
+                                Visit Website
+                            </a>
+
+                            <div class="icon">
+                                <i class="fa fa-search"></i>
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- ========================================= -->
+            <!-- PROJECT 8 -->
+            <!-- ========================================= -->
+            <div class="portfolio-item padd-15"
+                 data-category="web-development">
+
+                <div class="portfolio-item-inner shadow-dark">
+
+                    <div class="portfolio-img">
+                        <img src="{{url_for('static',filename='frontend/images/portfolio/9.jpg')}}"
+                             alt="Healthcare Web Application">
+                    </div>
+
+                    <div class="portfolio-info">
+
+                        <h4>Healthcare Web Application</h4>
+
+                        <p class="portfolio-tech">
+                            PHP / Laravel / MySQL / JavaScript
+                        </p>
+
+                        <div class="portfolio-links">
+
+                            <a href="https://www.dental-practice.biz/"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               class="portfolio-website">
+                                <i class="fa fa-external-link"></i>
+                                Visit Website
+                            </a>
+
+                            <div class="icon">
+                                <i class="fa fa-search"></i>
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- ========================================= -->
+            <!-- PROJECT 9 -->
+            <!-- ========================================= -->
+            <div class="portfolio-item padd-15"
+                 data-category="web-development">
+
+                <div class="portfolio-item-inner shadow-dark">
+
+                    <div class="portfolio-img">
+                        <img src="{{url_for('static',filename='frontend/images/portfolio/10.jpg')}}"
+                             alt="Ecommerce Web Application">
+                    </div>
+
+                    <div class="portfolio-info">
+
+                        <h4>E-Commerce Application</h4>
+
+                        <p class="portfolio-tech">
+                            PHP / Laravel / MySQL / JavaScript
+                        </p>
+
+                        <div class="portfolio-links">
+
+                            <a href="https://websutility.com/"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               class="portfolio-website">
+                                <i class="fa fa-external-link"></i>
+                                Visit Website
+                            </a>
+
+                            <div class="icon">
+                                <i class="fa fa-search"></i>
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- ========================================= -->
+            <!-- PROJECT 10 -->
+            <!-- ========================================= -->
+            <div class="portfolio-item padd-15"
+                 data-category="web-development">
+
+                <div class="portfolio-item-inner shadow-dark">
+
+                    <div class="portfolio-img">
+                        <img src="{{url_for('static',filename='frontend/images/portfolio/15.jpg')}}"
+                             alt="Admin Dashboard">
+                    </div>
+
+                    <div class="portfolio-info">
+
+                        <h4>Admin Dashboard</h4>
+
+                        <p class="portfolio-tech">
+                            Laravel / PHP / MySQL / Bootstrap
+                        </p>
+
+                        <div class="portfolio-links">
+
+                            <a href="https://365.raizinggroup.com/"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               class="portfolio-website">
+                                <i class="fa fa-external-link"></i>
+                                Visit Website
+                            </a>
+
+                            <div class="icon">
+                                <i class="fa fa-search"></i>
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- ========================================= -->
+            <!-- PROJECT 11 -->
+            <!-- ========================================= -->
+            <div class="portfolio-item padd-15"
+                 data-category="web-development">
+
+                <div class="portfolio-item-inner shadow-dark">
+
+                    <div class="portfolio-img">
+                        <img src="{{url_for('static',filename='frontend/images/portfolio/11.jpg')}}"
+                             alt="Appointment Management System">
+                    </div>
+
+                    <div class="portfolio-info">
+
+                        <h4>Appointment Management System</h4>
+
+                        <p class="portfolio-tech">
+                            Laravel / PHP / MySQL / JavaScript
+                        </p>
+
+                        <div class="portfolio-links">
+
+                            <a href="https://del.israelvisa.in/admin/Login.aspx"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               class="portfolio-website">
+                                <i class="fa fa-external-link"></i>
+                                Visit Website
+                            </a>
+
+                            <div class="icon">
+                                <i class="fa fa-search"></i>
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- ========================================= -->
+            <!-- PROJECT 12 -->
+            <!-- ========================================= -->
+            <div class="portfolio-item padd-15"
+                 data-category="web-development">
+
+                <div class="portfolio-item-inner shadow-dark">
+
+                    <div class="portfolio-img">
+                        <img src="{{url_for('static',filename='frontend/images/portfolio/12.jpg')}}"
+                             alt="CRM Web Application">
+                    </div>
+
+                    <div class="portfolio-info">
+
+                        <h4>CRM Web Application</h4>
+
+                        <p class="portfolio-tech">
+                            Laravel / PHP / MySQL / Bootstrap
+                        </p>
+
+                        <div class="portfolio-links">
+
+                            <a href="https://tripc.iitd.ac.in/"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               class="portfolio-website">
+                                <i class="fa fa-external-link"></i>
+                                Visit Website
+                            </a>
+
+                            <div class="icon">
+                                <i class="fa fa-search"></i>
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- ========================================= -->
+            <!-- PROJECT 13 -->
+            <!-- ========================================= -->
+            <div class="portfolio-item padd-15"
+                 data-category="web-design">
+
+                <div class="portfolio-item-inner shadow-dark">
+
+                    <div class="portfolio-img">
+                        <img src="{{url_for('static',filename='frontend/images/portfolio/13.jpg')}}"
+                             alt="Responsive UI Design">
+                    </div>
+
+                    <div class="portfolio-info">
+
+                        <h4>Responsive UI Design</h4>
+
+                        <p class="portfolio-tech">
+                            HTML / CSS / Bootstrap / JavaScript
+                        </p>
+
+                        <div class="portfolio-links">
+
+                            <a href="https://nsicl.com/"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               class="portfolio-website">
+                                <i class="fa fa-external-link"></i>
+                                Visit Website
+                            </a>
+
+                            <div class="icon">
+                                <i class="fa fa-search"></i>
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- ========================================= -->
+            <!-- PROJECT 14 -->
+            <!-- ========================================= -->
+            <div class="portfolio-item padd-15"
+                 data-category="api-backend">
+
+                <div class="portfolio-item-inner shadow-dark">
+
+                    <div class="portfolio-img">
+                        <img src="{{url_for('static',filename='frontend/images/portfolio/6.jpg')}}"
+                             alt="API Gateway and Database Architecture">
+                    </div>
+
+                    <div class="portfolio-info">
+
+                        <h4>API & Database Architecture</h4>
+
+                        <p class="portfolio-tech">
+                            REST API / PHP / MySQL
+                        </p>
+
+                        <div class="portfolio-links">
+
+                            <a href="https://www.myforevermedspa.com/"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               class="portfolio-website">
+                                <i class="fa fa-external-link"></i>
+                                Visit Website
+                            </a>
+
+                            <div class="icon">
+                                <i class="fa fa-search"></i>
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- ========================================= -->
+            <!-- PROJECT 15 -->
+            <!-- ========================================= -->
+            <div class="portfolio-item padd-15"
+                 data-category="api-backend">
+
+                <div class="portfolio-item-inner shadow-dark">
+
+                    <div class="portfolio-img">
+                        <img src="{{url_for('static',filename='frontend/images/portfolio/7.jpg')}}"
+                             alt="Backend API Development">
+                    </div>
+
+                    <div class="portfolio-info">
+
+                        <h4>Backend API Development</h4>
+
+                        <p class="portfolio-tech">
+                            PHP / REST API / MySQL / Laravel
+                        </p>
+
+                        <div class="portfolio-links">
+
+                            <a href="https://www.ampath.com/"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               class="portfolio-website">
+                                <i class="fa fa-external-link"></i>
+                                Visit Website
+                            </a>
+
+                            <div class="icon">
+                                <i class="fa fa-search"></i>
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+      <!-- Portfolio Section End -->
+       {% endblock %}

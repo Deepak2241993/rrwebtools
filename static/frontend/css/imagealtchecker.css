@@ -1,0 +1,175 @@
+#imageAltTool {
+    width: 100%;
+    padding: 15px;
+    box-sizing: border-box;
+}
+
+#imageAltTool [hidden] {
+    display: none !important;
+}
+
+#imageAltTool label {
+    display: block;
+    margin: 15px 0 8px;
+    font-weight: 500;
+}
+
+#imageAltTool input,
+#imageAltTool select {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid var(--bg-black-50, #ddd);
+    border-radius: 8px;
+    background: var(--bg-black-100, #fff);
+    color: var(--text-black-900, #222);
+    box-sizing: border-box;
+}
+
+#imageAltTool #checkBtn {
+    margin-top: 20px;
+}
+
+.image-alt-summary {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.image-alt-stat {
+    padding: 20px 10px;
+    text-align: center;
+    border-radius: 10px;
+    background: var(--bg-black-100, #fff);
+    border: 1px solid var(--bg-black-50, #ddd);
+}
+
+.image-alt-stat h3 {
+    font-size: 26px;
+    color: var(--skin-color, #ec1839);
+}
+
+.image-alt-stat p {
+    font-size: 14px;
+    margin-top: 8px;
+}
+
+.alt-progress {
+    width: 100%;
+    height: 20px;
+    border-radius: 10px;
+    overflow: hidden;
+    background: var(--bg-black-50, #ddd);
+    margin: 15px 0;
+}
+
+#coverageBar {
+    width: 0;
+    height: 100%;
+    background: #16a34a;
+    transition: width 0.4s ease;
+}
+
+#coverageDetails {
+    margin-bottom: 25px;
+}
+
+.image-alt-filters {
+    display: grid;
+    grid-template-columns: 1fr 2fr auto;
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.image-alt-table-wrapper {
+    overflow-x: auto;
+    margin: 15px 0 30px;
+}
+
+.image-alt-table {
+    width: 100%;
+    min-width: 1100px;
+    border-collapse: collapse;
+}
+
+.image-alt-table th,
+.image-alt-table td {
+    padding: 12px;
+    text-align: left;
+    border: 1px solid var(--bg-black-50, #ddd);
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.image-alt-table th {
+    background: var(--bg-black-100, #fff);
+    white-space: nowrap;
+}
+
+.image-alt-table td:nth-child(2) {
+    min-width: 250px;
+    max-width: 350px;
+}
+
+.image-alt-table td:nth-child(3),
+.image-alt-table td:nth-child(6),
+.image-alt-table td:nth-child(7) {
+    min-width: 180px;
+}
+
+.image-alt-table td:nth-child(4),
+.image-alt-table td:nth-child(5) {
+    white-space: nowrap;
+}
+
+.alt-status-present {
+    color: #16a34a;
+    font-weight: 600;
+}
+
+.alt-status-missing {
+    color: #dc2626;
+    font-weight: 600;
+}
+
+.alt-status-empty {
+    color: #d97706;
+    font-weight: 600;
+}
+
+#imageAltTool #errorMessage {
+    color: #dc2626;
+    margin: 15px 0;
+}
+
+#imageAltTool #analysisNotice {
+    margin: 20px 0;
+    overflow-wrap: anywhere;
+}
+
+#imageAltTool ul {
+    padding-left: 25px;
+    list-style: disc;
+    margin: 15px 0;
+}
+
+#imageAltTool li {
+    padding: 5px 0;
+}
+
+#imageAltTool button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+@media (max-width: 768px) {
+
+    .image-alt-summary {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .image-alt-filters {
+        grid-template-columns: 1fr;
+    }
+
+}

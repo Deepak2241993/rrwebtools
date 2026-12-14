@@ -1,0 +1,637 @@
+{% extends 'master.html' %}
+
+{% block content %}
+
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='frontend/css/developer/qrcodegenerator.css') }}">
+
+<section class="contact section">
+
+    <div class="container">
+
+        <div class="section-title padd-15">
+
+            <h2>Advanced QR Code Generator</h2>
+
+            <p>
+                Create customized QR Codes for websites,
+                text, Wi-Fi, email, WhatsApp and contacts.
+            </p>
+
+        </div>
+
+        <div id="qrTool"
+             data-api="{{ url_for('developertool.qrcodegenerator') }}">
+
+            <!-- QR Code Type Navigation -->
+
+            <div class="qr-tabs">
+
+                <button type="button"
+                        class="qr-tab-btn active"
+                        data-type="url">
+
+                    <i class="fa fa-globe"></i>
+                    Website
+
+                </button>
+
+                <button type="button"
+                        class="qr-tab-btn"
+                        data-type="text">
+
+                    <i class="fa fa-font"></i>
+                    Text
+
+                </button>
+
+                <button type="button"
+                        class="qr-tab-btn"
+                        data-type="wifi">
+
+                    <i class="fa fa-wifi"></i>
+                    Wi-Fi
+
+                </button>
+
+                <button type="button"
+                        class="qr-tab-btn"
+                        data-type="email">
+
+                    <i class="fa fa-envelope"></i>
+                    Email
+
+                </button>
+
+                <button type="button"
+                        class="qr-tab-btn"
+                        data-type="phone">
+
+                    <i class="fa fa-phone"></i>
+                    Phone
+
+                </button>
+
+                <button type="button"
+                        class="qr-tab-btn"
+                        data-type="sms">
+
+                    <i class="fa fa-comment"></i>
+                    SMS
+
+                </button>
+
+                <button type="button"
+                        class="qr-tab-btn"
+                        data-type="whatsapp">
+
+                    
+                    <i class="fa fa-whatsapp"></i>
+                    WhatsApp
+
+                </button>
+
+                <button type="button"
+                        class="qr-tab-btn"
+                        data-type="vcard">
+
+                    <i class="fa fa-address-card"></i>
+                    Contact
+
+                </button>
+
+            </div>
+
+            <div class="qr-main-grid">
+
+                <!-- Left Panel -->
+
+                <div class="qr-panel">
+
+                    <h3>QR Code Content</h3>
+
+                    <!-- Website -->
+
+                    <div class="qr-type-content"
+                         id="urlTab">
+
+                        <label for="websiteUrl">
+                            Website URL
+                        </label>
+
+                        <input type="url"
+                               id="websiteUrl"
+                               placeholder="https://example.com">
+
+                    </div>
+
+                    <!-- Text -->
+
+                    <div class="qr-type-content"
+                         id="textTab"
+                         hidden>
+
+                        <label for="qrText">
+                            Enter Text
+                        </label>
+
+                        <textarea id="qrText"
+                                  placeholder="Enter your text"></textarea>
+
+                    </div>
+
+                    <!-- Wi-Fi -->
+
+                    <div class="qr-type-content"
+                         id="wifiTab"
+                         hidden>
+
+                        <label for="wifiName">
+                            Network Name (SSID)
+                        </label>
+
+                        <input type="text"
+                               id="wifiName"
+                               placeholder="Wi-Fi network name">
+
+                        <label for="wifiSecurity">
+                            Security Type
+                        </label>
+
+                        <select id="wifiSecurity">
+
+                            <option value="WPA">
+                                WPA / WPA2
+                            </option>
+
+                            <option value="WEP">
+                                WEP
+                            </option>
+
+                            <option value="nopass">
+                                No Password
+                            </option>
+
+                        </select>
+
+                        <div id="wifiPasswordGroup">
+
+                            <label for="wifiPassword">
+                                Wi-Fi Password
+                            </label>
+
+                            <input type="password"
+                                   id="wifiPassword"
+                                   autocomplete="off"
+                                   placeholder="Enter Wi-Fi password">
+
+                            <button type="button"
+                                    class="qr-secondary-btn"
+                                    id="showWifiPassword">
+
+                                Show Password
+
+                            </button>
+
+                        </div>
+
+                        <label class="qr-checkbox">
+
+                            <input type="checkbox"
+                                   id="wifiHidden">
+
+                            Hidden Network
+
+                        </label>
+
+                    </div>
+
+                    <!-- Email -->
+
+                    <div class="qr-type-content"
+                         id="emailTab"
+                         hidden>
+
+                        <label for="emailAddress">
+                            Email Address
+                        </label>
+
+                        <input type="email"
+                               id="emailAddress"
+                               placeholder="example@example.com">
+
+                        <label for="emailSubject">
+                            Subject
+                        </label>
+
+                        <input type="text"
+                               id="emailSubject">
+
+                        <label for="emailMessage">
+                            Message
+                        </label>
+
+                        <textarea id="emailMessage"></textarea>
+
+                    </div>
+
+                    <!-- Phone -->
+
+                    <div class="qr-type-content"
+                         id="phoneTab"
+                         hidden>
+
+                        <label for="phoneNumber">
+                            Phone Number
+                        </label>
+
+                        <input type="tel"
+                               id="phoneNumber"
+                               placeholder="+91XXXXXXXXXX">
+
+                    </div>
+
+                    <!-- SMS -->
+
+                    <div class="qr-type-content"
+                         id="smsTab"
+                         hidden>
+
+                        <label for="smsNumber">
+                            Phone Number
+                        </label>
+
+                        <input type="tel"
+                               id="smsNumber"
+                               placeholder="+91XXXXXXXXXX">
+
+                        <label for="smsMessage">
+                            SMS Message
+                        </label>
+
+                        <textarea id="smsMessage"></textarea>
+
+                    </div>
+
+                    <!-- WhatsApp -->
+
+                    <div class="qr-type-content"
+                         id="whatsappTab"
+                         hidden>
+
+                        <label for="whatsappNumber">
+                            WhatsApp Number
+                        </label>
+
+                        <input type="tel"
+                               id="whatsappNumber"
+                               placeholder="+91XXXXXXXXXX">
+
+                        <label for="whatsappMessage">
+                            Message
+                        </label>
+
+                        <textarea id="whatsappMessage"
+                                  placeholder="Hello, I need more information"></textarea>
+
+                    </div>
+
+                    <!-- Contact Card -->
+
+                    <div class="qr-type-content"
+                         id="vcardTab"
+                         hidden>
+
+                        <label for="contactName">
+                            Full Name
+                        </label>
+
+                        <input type="text"
+                               id="contactName">
+
+                        <label for="contactCompany">
+                            Company Name
+                        </label>
+
+                        <input type="text"
+                               id="contactCompany">
+
+                        <label for="contactDesignation">
+                            Designation
+                        </label>
+
+                        <input type="text"
+                               id="contactDesignation">
+
+                        <label for="contactPhone">
+                            Phone Number
+                        </label>
+
+                        <input type="tel"
+                               id="contactPhone">
+
+                        <label for="contactEmail">
+                            Email
+                        </label>
+
+                        <input type="email"
+                               id="contactEmail">
+
+                        <label for="contactWebsite">
+                            Website
+                        </label>
+
+                        <input type="url"
+                               id="contactWebsite">
+
+                        <label for="contactAddress">
+                            Address
+                        </label>
+
+                        <textarea id="contactAddress"></textarea>
+
+                    </div>
+
+                    <!-- QR Customization -->
+
+                    <h3 class="qr-custom-heading">
+                        Customize QR Code
+                    </h3>
+
+                    <div class="qr-settings">
+
+                        <div>
+
+                            <label for="foregroundColor">
+                                Foreground Color
+                            </label>
+
+                            <input type="color"
+                                   id="foregroundColor"
+                                   value="#000000">
+
+                        </div>
+
+                        <div>
+
+                            <label for="backgroundColor">
+                                Background Color
+                            </label>
+
+                            <input type="color"
+                                   id="backgroundColor"
+                                   value="#ffffff">
+
+                        </div>
+
+                        <div>
+
+                            <label for="qrSize">
+                                Image Size
+                            </label>
+
+                            <select id="qrSize">
+
+                                <option value="256">
+                                    256 × 256
+                                </option>
+
+                                <option value="512" selected>
+                                    512 × 512
+                                </option>
+
+                                <option value="1024">
+                                    1024 × 1024
+                                </option>
+
+                                <option value="2048">
+                                    2048 × 2048
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <div>
+
+                            <label for="errorCorrection">
+                                Error Correction
+                            </label>
+
+                            <select id="errorCorrection">
+
+                                <option value="L">
+                                    Low (7%)
+                                </option>
+
+                                <option value="M" selected>
+                                    Medium (15%)
+                                </option>
+
+                                <option value="Q">
+                                    Quartile (25%)
+                                </option>
+
+                                <option value="H">
+                                    High (30%)
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <div>
+
+                            <label for="qrMargin">
+                                QR Code Margin
+                            </label>
+
+                            <select id="qrMargin">
+
+                                <option value="4">4 Modules</option>
+
+                                <option value="6">6 Modules</option>
+
+                                <option value="8">8 Modules</option>
+
+                                <option value="10">10 Modules</option>
+
+                            </select>
+
+                        </div>
+
+                        <div>
+
+                            <label for="processingMode">
+                                Processing Mode
+                            </label>
+
+                            <select id="processingMode">
+
+                                <option value="browser">
+                                    Browser Mode (Private)
+                                </option>
+
+                                <option value="api">
+                                    API Mode
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                    <p id="qrPrivacy"></p>
+
+                    <div class="qr-toolbar">
+
+                        <button type="button"
+                                class="btn"
+                                id="generateQrBtn">
+
+                            Generate QR Code
+
+                        </button>
+
+                        <button type="button"
+                                class="qr-secondary-btn"
+                                id="sampleQrBtn">
+
+                            Sample
+
+                        </button>
+
+                        <button type="button"
+                                class="qr-secondary-btn"
+                                id="clearQrBtn">
+
+                            Clear
+
+                        </button>
+
+                    </div>
+
+                    <div id="qrMessage"
+                         role="status"
+                         hidden></div>
+
+                </div>
+
+                <!-- Right Panel -->
+
+                <div class="qr-panel qr-preview-panel">
+
+                    <h3>QR Code Preview</h3>
+
+                    <div class="qr-preview">
+
+                        <div id="qrPlaceholder">
+
+                            <i class="fa fa-qrcode"></i>
+
+                            <p>
+                                Your QR Code will appear here
+                            </p>
+
+                        </div>
+
+                        <img id="qrImage"
+                             alt="Generated QR Code"
+                             hidden>
+
+                    </div>
+
+                    <div id="qrResult" hidden>
+
+                        <div class="qr-stats">
+
+                            <div>
+
+                                <strong id="qrDimensions">0</strong>
+
+                                <span>Image Size</span>
+
+                            </div>
+
+                            <div>
+
+                                <strong id="qrVersion">0</strong>
+
+                                <span>QR Version</span>
+
+                            </div>
+
+                            <div>
+
+                                <strong id="qrModules">0</strong>
+
+                                <span>Modules</span>
+
+                            </div>
+
+                            <div>
+
+                                <strong id="qrDataSize">0</strong>
+
+                                <span>Data Size</span>
+
+                            </div>
+
+                        </div>
+
+                        <div class="qr-toolbar">
+
+                            <button type="button"
+                                    class="btn"
+                                    id="downloadPngBtn">
+
+                                Download PNG
+
+                            </button>
+
+                            <button type="button"
+                                    class="qr-secondary-btn"
+                                    id="downloadSvgBtn">
+
+                                Download SVG
+
+                            </button>
+
+                            <button type="button"
+                                    class="qr-secondary-btn"
+                                    id="copyQrBtn">
+
+                                Copy Image
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <p class="qr-note">
+
+                        Use dark foreground and light background
+                        colors for better scanning.
+
+                        Always test your QR Code before printing
+                        or sharing.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<script src="{{ url_for('static', filename='frontend/js/vendor/qrcode-generator.js') }}"></script>
+
+<script src="{{ url_for('static', filename='frontend/js/api/developer/qrcodegenerator.js') }}"></script>
+
+{% endblock %}

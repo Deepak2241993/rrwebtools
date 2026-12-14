@@ -1,0 +1,317 @@
+{% extends 'master.html' %}
+
+{% block content %}
+
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='frontend/css/developer/base64converter.css') }}">
+
+<section class="contact section">
+
+    <div class="container">
+
+        <div class="section-title padd-15">
+
+            <h2>Advanced Base64 Encoder & Decoder</h2>
+
+            <p>
+                Encode and decode text, images and files
+                using Standard and URL-Safe Base64.
+            </p>
+
+        </div>
+
+        <div id="base64Tool"
+             data-api="{{ url_for('developertool.base64converter') }}">
+
+            <div class="base64-settings">
+
+                <div>
+
+                    <label for="processingMode">
+                        Processing Mode
+                    </label>
+
+                    <select id="processingMode">
+
+                        <option value="browser">
+                            Browser Mode (Private)
+                        </option>
+
+                        <option value="api">
+                            API Mode
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div>
+
+                    <label for="base64Variant">
+                        Base64 Type
+                    </label>
+
+                    <select id="base64Variant">
+
+                        <option value="standard">
+                            Standard Base64
+                        </option>
+
+                        <option value="urlsafe">
+                            URL-Safe Base64
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+            <div class="base64-options">
+
+                <label>
+
+                    <input type="checkbox"
+                           id="includePadding"
+                           checked>
+
+                    Include Padding (=)
+
+                </label>
+
+                <label>
+
+                    <input type="checkbox"
+                           id="includeDataUrl">
+
+                    Include Data URL Prefix (File Upload)
+
+                </label>
+
+            </div>
+
+            <p id="privacyNotice">
+
+                Data is processed locally in your browser.
+
+            </p>
+
+            <div class="base64-toolbar">
+
+                <button type="button"
+                        class="btn"
+                        id="encodeBtn">
+
+                    Encode Base64
+
+                </button>
+
+                <button type="button"
+                        class="btn"
+                        id="decodeBtn">
+
+                    Decode Base64
+
+                </button>
+
+                <button type="button"
+                        class="base64-secondary-btn"
+                        id="swapBtn">
+
+                    Swap
+
+                </button>
+
+                <button type="button"
+                        class="base64-secondary-btn"
+                        id="sampleBtn">
+
+                    Sample Text
+
+                </button>
+
+                <button type="button"
+                        class="base64-secondary-btn"
+                        id="uploadBtn">
+
+                    Encode File
+
+                </button>
+
+                <button type="button"
+                        class="base64-secondary-btn"
+                        id="clearBtn">
+
+                    Clear
+
+                </button>
+
+                <input type="file"
+                       id="fileInput"
+                       hidden>
+
+            </div>
+
+            <div id="base64Message"
+                 role="status"
+                 hidden></div>
+
+            <div class="base64-editor-grid">
+
+                <div class="base64-editor-panel">
+
+                    <div class="base64-editor-header">
+
+                        <h3>Input Data</h3>
+
+                        <span id="inputSize">
+                            0 Bytes
+                        </span>
+
+                    </div>
+
+                    <textarea id="base64Input"
+                              spellcheck="false"
+                              placeholder="Enter text or Base64 data..."></textarea>
+
+                </div>
+
+                <div class="base64-editor-panel">
+
+                    <div class="base64-editor-header">
+
+                        <h3>Output Data</h3>
+
+                        <span id="outputSize">
+                            0 Bytes
+                        </span>
+
+                    </div>
+
+                    <textarea id="base64Output"
+                              spellcheck="false"
+                              placeholder="Converted data will appear here..."
+                              readonly></textarea>
+
+                    <div class="base64-output-actions">
+
+                        <button type="button"
+                                class="base64-secondary-btn"
+                                id="copyBtn">
+
+                            Copy Output
+
+                        </button>
+
+                        <button type="button"
+                                class="base64-secondary-btn"
+                                id="downloadBtn">
+
+                            Download Text
+
+                        </button>
+
+                        <button type="button"
+                                class="base64-secondary-btn"
+                                id="downloadFileBtn"
+                                hidden>
+
+                            Download Decoded File
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div id="base64Result" hidden>
+
+                <h3>Conversion Statistics</h3>
+
+                <div class="base64-stats">
+
+                    <div class="base64-stat">
+
+                        <h3 id="originalBytes">0</h3>
+
+                        <p>Original Size</p>
+
+                    </div>
+
+                    <div class="base64-stat">
+
+                        <h3 id="convertedBytes">0</h3>
+
+                        <p>Converted Size</p>
+
+                    </div>
+
+                    <div class="base64-stat">
+
+                        <h3 id="sizeChange">0%</h3>
+
+                        <p>Size Change</p>
+
+                    </div>
+
+                    <div class="base64-stat">
+
+                        <h3 id="operationType">-</h3>
+
+                        <p>Operation</p>
+
+                    </div>
+
+                    <div class="base64-stat">
+
+                        <h3 id="dataType">-</h3>
+
+                        <p>Data Type</p>
+
+                    </div>
+
+                </div>
+
+                <h3>Size Comparison</h3>
+
+                <div class="base64-comparison">
+
+                    <p id="originalLabel"></p>
+
+                    <div class="base64-track">
+
+                        <div id="originalBar"></div>
+
+                    </div>
+
+                    <p id="convertedLabel"></p>
+
+                    <div class="base64-track">
+
+                        <div id="convertedBar"></div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <p class="base64-note">
+
+                Base64 is an encoding format, not encryption.
+                Do not submit passwords, API keys or confidential
+                information in API mode.
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<script src="{{ url_for('static', filename='frontend/js/api/developer/base64converter.js') }}"></script>
+
+{% endblock %}

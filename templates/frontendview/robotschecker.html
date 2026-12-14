@@ -1,0 +1,219 @@
+{% extends 'master.html' %}
+
+{% block content %}
+
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='frontend/css/robotschecker.css') }}">
+
+<section class="contact section">
+
+    <div class="container">
+
+        <div class="section-title padd-15">
+
+            <h2>Robots.txt Checker & Tester</h2>
+
+        </div>
+         <p>
+                Analyze robots.txt rules and test search engine
+                crawler accessibility.
+            </p>
+
+        <div id="robotsTool"
+             data-api="{{ url_for('seotool.robotschecker') }}">
+
+            <form id="robotsForm">
+
+                <div class="robots-form">
+
+                    <div class="robots-field">
+
+                        <label>Website URL</label>
+
+                        <input type="text"
+                               id="websiteUrl"
+                               placeholder="https://example.com"
+                               required>
+
+                    </div>
+
+                    <div class="robots-field">
+
+                        <label>Test URL / Path</label>
+
+                        <input type="text"
+                               id="testPath"
+                               value="/"
+                               placeholder="/services">
+
+                    </div>
+
+                    <div class="robots-field">
+
+                        <label>User-Agent</label>
+
+                        <select id="userAgent">
+
+                            <option>Googlebot</option>
+                            <option>Googlebot-Image</option>
+                            <option>Googlebot-News</option>
+                            <option>Bingbot</option>
+                            <option>DuckDuckBot</option>
+                            <option>YandexBot</option>
+                            <option>Baiduspider</option>
+                            <option>GPTBot</option>
+                            <option>OAI-SearchBot</option>
+                            <option>ClaudeBot</option>
+                            <option>PerplexityBot</option>
+                            <option>RRInfoBot</option>
+                            <option value="custom">Custom</option>
+
+                        </select>
+
+                        <input type="text"
+                               id="customAgent"
+                               placeholder="Enter custom User-agent"
+                               hidden>
+
+                    </div>
+
+                </div>
+
+                <button type="submit"
+                        class="btn"
+                        id="checkBtn">
+
+                    Check Robots.txt
+
+                </button>
+
+            </form>
+
+            <p id="errorMessage"></p>
+
+            <div id="robotsResult" hidden>
+
+                <div class="robots-summary">
+
+                    <div class="robots-stat">
+                        <h3 id="availability">-</h3>
+                        <p>Availability</p>
+                    </div>
+
+                    <div class="robots-stat">
+                        <h3 id="httpStatus">0</h3>
+                        <p>HTTP Status</p>
+                    </div>
+
+                    <div class="robots-stat">
+                        <h3 id="allowCount">0</h3>
+                        <p>Allow Rules</p>
+                    </div>
+
+                    <div class="robots-stat">
+                        <h3 id="disallowCount">0</h3>
+                        <p>Disallow Rules</p>
+                    </div>
+
+                    <div class="robots-stat">
+                        <h3 id="sitemapCount">0</h3>
+                        <p>Sitemaps</p>
+                    </div>
+
+                    <div class="robots-stat">
+                        <h3 id="responseTime">0</h3>
+                        <p>Response Time</p>
+                    </div>
+
+                </div>
+
+                <div id="testResult"></div>
+
+                <p id="robotsUrl"></p>
+
+                <h3>Robots.txt Content</h3>
+
+                <textarea id="robotsPreview"
+                          rows="12"
+                          readonly></textarea>
+
+                <div class="robots-actions">
+
+                    <button class="btn" id="downloadBtn">
+                        Download Robots.txt
+                    </button>
+
+                    <button class="btn" id="copyBtn">
+                        Copy Content
+                    </button>
+
+                </div>
+
+                <h3>Crawler Accessibility</h3>
+
+                <div class="robots-table-wrapper">
+
+                    <table class="robots-table">
+
+                        <thead>
+
+                            <tr>
+                                <th>#</th>
+                                <th>User-Agent</th>
+                                <th>Access Status</th>
+                                <th>Crawl Delay</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="botTable"></tbody>
+
+                    </table>
+
+                </div>
+
+                <h3>Robots.txt Directives</h3>
+
+                <div class="robots-table-wrapper">
+
+                    <table class="robots-table">
+
+                        <thead>
+
+                            <tr>
+                                <th>Line</th>
+                                <th>Directive</th>
+                                <th>Value</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="directiveTable"></tbody>
+
+                    </table>
+
+                </div>
+
+                <h3>Detected Sitemap URLs</h3>
+
+                <ul id="sitemapList"></ul>
+
+                <h3>Syntax Warnings</h3>
+
+                <ul id="warningList"></ul>
+
+                <h3>SEO Recommendations</h3>
+
+                <ul id="recommendationList"></ul>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<script src="{{ url_for('static', filename='frontend/js/api/robotschecker.js') }}"></script>
+
+{% endblock %}

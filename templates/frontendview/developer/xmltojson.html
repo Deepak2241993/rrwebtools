@@ -1,0 +1,239 @@
+{% extends 'master.html' %}
+
+{% block content %}
+
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='frontend/css/developer/xmltojson.css') }}">
+
+<section class="contact section">
+
+    <div class="container">
+
+        <div class="section-title padd-15">
+
+            <h2>Advanced XML to JSON Converter</h2>
+
+            <p>
+                Convert XML data into formatted JSON
+                with attributes, arrays and nested objects.
+            </p>
+
+        </div>
+
+        <div id="xmlTool"
+             data-api="{{ url_for('developertool.xmltojson') }}">
+
+            <div class="xml-settings">
+
+                <div>
+
+                    <label for="processingMode">
+                        Processing Mode
+                    </label>
+
+                    <select id="processingMode">
+
+                        <option value="browser">
+                            Browser Mode (Private)
+                        </option>
+
+                        <option value="api">
+                            API Mode
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div>
+
+                    <label for="indentSize">
+                        JSON Indentation
+                    </label>
+
+                    <select id="indentSize">
+
+                        <option value="2">
+                            2 Spaces
+                        </option>
+
+                        <option value="4" selected>
+                            4 Spaces
+                        </option>
+
+                        <option value="tab">
+                            Tab
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+            <p id="privacyNotice">
+                XML is processed locally in your browser.
+            </p>
+
+            <div class="xml-toolbar">
+
+                <button class="btn"
+                        type="button"
+                        id="convertBtn">
+                    Convert to JSON
+                </button>
+
+                <button class="xml-secondary-btn"
+                        type="button"
+                        id="validateBtn">
+                    Validate XML
+                </button>
+
+                <button class="xml-secondary-btn"
+                        type="button"
+                        id="minifyBtn">
+                    Minify JSON
+                </button>
+
+                <button class="xml-secondary-btn"
+                        type="button"
+                        id="sampleBtn">
+                    Sample XML
+                </button>
+
+                <button class="xml-secondary-btn"
+                        type="button"
+                        id="uploadBtn">
+                    Upload XML
+                </button>
+
+                <button class="xml-secondary-btn"
+                        type="button"
+                        id="clearBtn">
+                    Clear
+                </button>
+
+                <input type="file"
+                       id="xmlFile"
+                       accept=".xml,.txt,text/xml,application/xml"
+                       hidden>
+
+            </div>
+
+            <div id="xmlMessage"
+                 role="status"
+                 hidden></div>
+
+            <div class="xml-editor-grid">
+
+                <div class="xml-editor-panel">
+
+                    <div class="xml-editor-header">
+
+                        <h3>Input XML</h3>
+
+                        <span id="inputSize">
+                            0 Bytes
+                        </span>
+
+                    </div>
+
+                    <textarea id="xmlInput"
+                              spellcheck="false"
+                              placeholder="Paste XML data here..."></textarea>
+
+                </div>
+
+                <div class="xml-editor-panel">
+
+                    <div class="xml-editor-header">
+
+                        <h3>Output JSON</h3>
+
+                        <span id="outputSize">
+                            0 Bytes
+                        </span>
+
+                    </div>
+
+                    <textarea id="jsonOutput"
+                              spellcheck="false"
+                              placeholder="Converted JSON will appear here..."
+                              readonly></textarea>
+
+                    <div class="xml-toolbar">
+
+                        <button class="xml-secondary-btn"
+                                type="button"
+                                id="copyBtn">
+                            Copy JSON
+                        </button>
+
+                        <button class="xml-secondary-btn"
+                                type="button"
+                                id="downloadBtn">
+                            Download JSON
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div id="xmlResult" hidden>
+
+                <h3>Conversion Statistics</h3>
+
+                <div class="xml-stats">
+
+                    <div class="xml-stat">
+                        <h3 id="rootElement">-</h3>
+                        <p>Root Element</p>
+                    </div>
+
+                    <div class="xml-stat">
+                        <h3 id="elementCount">0</h3>
+                        <p>XML Elements</p>
+                    </div>
+
+                    <div class="xml-stat">
+                        <h3 id="attributeCount">0</h3>
+                        <p>Attributes</p>
+                    </div>
+
+                    <div class="xml-stat">
+                        <h3 id="arrayCount">0</h3>
+                        <p>JSON Arrays</p>
+                    </div>
+
+                    <div class="xml-stat">
+                        <h3 id="depthCount">0</h3>
+                        <p>Maximum Depth</p>
+                    </div>
+
+                </div>
+
+                <h3>File Size Analysis</h3>
+
+                <div class="xml-size-analysis">
+
+                    <p id="originalSize"></p>
+
+                    <p id="convertedSize"></p>
+
+                    <p id="sizeDifference"></p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<script src="{{ url_for('static', filename='frontend/js/api/developer/xmltojson.js') }}"></script>
+
+{% endblock %}

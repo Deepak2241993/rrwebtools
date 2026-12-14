@@ -1,0 +1,537 @@
+{% extends 'master.html' %}
+
+{% block content %}
+
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='frontend/css/developer/apitester.css') }}">
+
+<section class="contact section">
+
+    <div class="container">
+
+        <div class="section-title padd-15">
+
+            <h2>REST API Testing Tool</h2>
+
+            <p>
+                Test REST APIs with custom headers,
+                authentication and request bodies.
+            </p>
+
+        </div>
+
+        <div id="apiTool"
+             data-api="{{ url_for('developertool.apitester') }}">
+
+            <!-- Processing Mode -->
+
+            <div class="api-panel">
+
+                <label for="processingMode">
+                    Processing Mode
+                </label>
+
+                <select id="processingMode">
+
+                    <option value="browser">
+                        Browser Mode
+                    </option>
+
+                    <option value="api">
+                        API Mode
+                    </option>
+
+                </select>
+
+                <p id="apiPrivacy"></p>
+
+            </div>
+
+            <!-- Request URL -->
+
+            <div class="api-request-bar">
+
+                <select id="requestMethod">
+
+                    <option>GET</option>
+                    <option>POST</option>
+                    <option>PUT</option>
+                    <option>PATCH</option>
+                    <option>DELETE</option>
+                    <option>HEAD</option>
+                    <option>OPTIONS</option>
+
+                </select>
+
+                <input type="url"
+                       id="requestUrl"
+                       placeholder="https://api.example.com/users">
+
+                <button type="button"
+                        class="btn"
+                        id="sendRequestBtn">
+
+                    <i class="fa fa-paper-plane"></i>
+
+                    Send
+
+                </button>
+
+            </div>
+
+            <!-- Request Tabs -->
+
+            <div class="api-tabs">
+
+                <button type="button"
+                        class="api-tab-btn active"
+                        data-tab="paramsTab">
+
+                    Params
+
+                </button>
+
+                <button type="button"
+                        class="api-tab-btn"
+                        data-tab="authTab">
+
+                    Authorization
+
+                </button>
+
+                <button type="button"
+                        class="api-tab-btn"
+                        data-tab="headersTab">
+
+                    Headers
+
+                </button>
+
+                <button type="button"
+                        class="api-tab-btn"
+                        data-tab="bodyTab">
+
+                    Body
+
+                </button>
+
+            </div>
+
+            <div class="api-panel">
+
+                <!-- Query Parameters -->
+
+                <div class="api-tab-content"
+                     id="paramsTab">
+
+                    <h3>Query Parameters</h3>
+
+                    <div class="api-key-heading">
+
+                        <span>Key</span>
+
+                        <span>Value</span>
+
+                        <span>Action</span>
+
+                    </div>
+
+                    <div id="paramsContainer"></div>
+
+                    <button type="button"
+                            class="api-secondary-btn"
+                            id="addParamBtn">
+
+                        + Add Parameter
+
+                    </button>
+
+                </div>
+
+                <!-- Authorization -->
+
+                <div class="api-tab-content"
+                     id="authTab"
+                     hidden>
+
+                    <h3>Authorization</h3>
+
+                    <label for="authType">
+                        Authentication Type
+                    </label>
+
+                    <select id="authType">
+
+                        <option value="none">
+                            No Auth
+                        </option>
+
+                        <option value="bearer">
+                            Bearer Token
+                        </option>
+
+                        <option value="basic">
+                            Basic Auth
+                        </option>
+
+                        <option value="apikey">
+                            API Key
+                        </option>
+
+                    </select>
+
+                    <!-- Bearer Token -->
+
+                    <div id="bearerAuth" hidden>
+
+                        <label for="bearerToken">
+                            Bearer Token
+                        </label>
+
+                        <input type="password"
+                               id="bearerToken"
+                               autocomplete="off"
+                               placeholder="Enter token">
+
+                    </div>
+
+                    <!-- Basic Auth -->
+
+                    <div id="basicAuth" hidden>
+
+                        <label for="authUsername">
+                            Username
+                        </label>
+
+                        <input type="text"
+                               id="authUsername"
+                               autocomplete="off">
+
+                        <label for="authPassword">
+                            Password
+                        </label>
+
+                        <input type="password"
+                               id="authPassword"
+                               autocomplete="off">
+
+                    </div>
+
+                    <!-- API Key -->
+
+                    <div id="apikeyAuth" hidden>
+
+                        <label for="apiKeyName">
+                            Header Name
+                        </label>
+
+                        <input type="text"
+                               id="apiKeyName"
+                               value="X-API-Key">
+
+                        <label for="apiKeyValue">
+                            API Key
+                        </label>
+
+                        <input type="password"
+                               id="apiKeyValue"
+                               autocomplete="off">
+
+                    </div>
+
+                </div>
+
+                <!-- Request Headers -->
+
+                <div class="api-tab-content"
+                     id="headersTab"
+                     hidden>
+
+                    <h3>Request Headers</h3>
+
+                    <div class="api-key-heading">
+
+                        <span>Key</span>
+
+                        <span>Value</span>
+
+                        <span>Action</span>
+
+                    </div>
+
+                    <div id="headersContainer"></div>
+
+                    <button type="button"
+                            class="api-secondary-btn"
+                            id="addHeaderBtn">
+
+                        + Add Header
+
+                    </button>
+
+                </div>
+
+                <!-- Request Body -->
+
+                <div class="api-tab-content"
+                     id="bodyTab"
+                     hidden>
+
+                    <h3>Request Body</h3>
+
+                    <label for="bodyType">
+                        Body Type
+                    </label>
+
+                    <select id="bodyType">
+
+                        <option value="none">
+                            None
+                        </option>
+
+                        <option value="json">
+                            JSON
+                        </option>
+
+                        <option value="text">
+                            Raw Text
+                        </option>
+
+                        <option value="xml">
+                            XML
+                        </option>
+
+                        <option value="form">
+                            x-www-form-urlencoded
+                        </option>
+
+                    </select>
+
+                    <div id="rawBodyGroup" hidden>
+
+                        <textarea id="requestBody"
+                                  spellcheck="false"
+                                  placeholder="Enter request body"></textarea>
+
+                        <button type="button"
+                                class="api-secondary-btn"
+                                id="formatJsonBtn">
+
+                            Format JSON
+
+                        </button>
+
+                    </div>
+
+                    <div id="formBodyGroup" hidden>
+
+                        <div id="formContainer"></div>
+
+                        <button type="button"
+                                class="api-secondary-btn"
+                                id="addFormBtn">
+
+                            + Add Field
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Common Buttons -->
+
+            <div class="api-toolbar">
+
+                <button type="button"
+                        class="api-secondary-btn"
+                        id="sampleRequestBtn">
+
+                    Sample Request
+
+                </button>
+
+                <button type="button"
+                        class="api-secondary-btn"
+                        id="clearRequestBtn">
+
+                    Clear
+
+                </button>
+
+            </div>
+
+            <div id="apiMessage"
+                 role="status"
+                 hidden></div>
+
+            <!-- API Response -->
+
+            <div class="api-panel">
+
+                <h3>API Response</h3>
+
+                <div class="api-response-stats"
+                     id="responseStats"
+                     hidden>
+
+                    <div>
+
+                        <strong id="responseStatus">--</strong>
+
+                        <span>Status</span>
+
+                    </div>
+
+                    <div>
+
+                        <strong id="responseTime">0 ms</strong>
+
+                        <span>Response Time</span>
+
+                    </div>
+
+                    <div>
+
+                        <strong id="responseSize">0 B</strong>
+
+                        <span>Response Size</span>
+
+                    </div>
+
+                </div>
+
+                <!-- Response Tabs -->
+
+                <div class="api-tabs">
+
+                    <button type="button"
+                            class="api-response-tab active"
+                            data-response="responseBodyTab">
+
+                        Body
+
+                    </button>
+
+                    <button type="button"
+                            class="api-response-tab"
+                            data-response="responseHeadersTab">
+
+                        Headers
+
+                    </button>
+
+                    <button type="button"
+                            class="api-response-tab"
+                            data-response="curlTab">
+
+                        cURL
+
+                    </button>
+
+                </div>
+
+                <div class="api-response-content"
+                     id="responseBodyTab">
+
+                    <pre id="responseBody">Send an API request to view the response.</pre>
+
+                    <div class="api-toolbar">
+
+                        <button type="button"
+                                class="api-secondary-btn"
+                                id="copyResponseBtn">
+
+                            Copy Response
+
+                        </button>
+
+                        <button type="button"
+                                class="api-secondary-btn"
+                                id="downloadResponseBtn">
+
+                            Download Response
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div class="api-response-content"
+                     id="responseHeadersTab"
+                     hidden>
+
+                    <div class="api-table-wrapper">
+
+                        <table class="api-header-table">
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>Header</th>
+
+                                    <th>Value</th>
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="responseHeaders"></tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+                <div class="api-response-content"
+                     id="curlTab"
+                     hidden>
+
+                    <pre id="curlOutput">No request generated.</pre>
+
+                    <div class="api-toolbar">
+
+                        <button type="button"
+                                class="api-secondary-btn"
+                                id="generateCurlBtn">
+
+                            Generate cURL
+
+                        </button>
+
+                        <button type="button"
+                                class="api-secondary-btn"
+                                id="copyCurlBtn">
+
+                            Copy cURL
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <p class="api-note">
+
+                Only test APIs that you own or are authorized
+                to access. API requests may create, update
+                or delete data.
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<script src="{{ url_for('static', filename='frontend/js/api/developer/apitester.js') }}"></script>
+
+{% endblock %}

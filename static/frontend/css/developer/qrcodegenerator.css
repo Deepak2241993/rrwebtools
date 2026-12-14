@@ -1,0 +1,327 @@
+#qrTool {
+    width: 100%;
+    padding: 15px;
+    box-sizing: border-box;
+}
+
+#qrTool [hidden] {
+    display: none !important;
+}
+
+/* QR Type Navigation */
+
+.qr-tabs {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.qr-tab-btn {
+    padding: 18px 8px;
+    border: 1px solid var(--bg-black-50, #ddd);
+    border-radius: 10px;
+    background: var(--bg-black-100, #fff);
+    color: var(--text-black-900, #222);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.qr-tab-btn i {
+    display: block;
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.qr-tab-btn:hover {
+    border-color: var(--skin-color, #ec1839);
+    color: var(--skin-color, #ec1839);
+}
+
+.qr-tab-btn.active {
+    background: var(--skin-color, #ec1839);
+    border-color: var(--skin-color, #ec1839);
+    color: #fff;
+}
+
+/* Main Layout */
+
+.qr-main-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 20px;
+}
+
+.qr-panel {
+    min-width: 0;
+    padding: 25px;
+    border: 1px solid var(--bg-black-50, #ddd);
+    border-radius: 12px;
+    background: var(--bg-black-100, #fff);
+}
+
+.qr-panel h3 {
+    margin-bottom: 20px;
+    font-size: 22px;
+    color: var(--text-black-900, #222);
+}
+
+/* Form Controls */
+
+#qrTool label {
+    display: block;
+    margin: 12px 0 8px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+#qrTool input:not([type="checkbox"]),
+#qrTool select,
+#qrTool textarea {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid var(--bg-black-50, #ddd);
+    border-radius: 7px;
+    background: var(--bg-black-100, #fff);
+    color: var(--text-black-900, #222);
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+#qrTool textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+#qrTool input:focus,
+#qrTool textarea:focus,
+#qrTool select:focus {
+    outline: 1px solid var(--skin-color, #ec1839);
+    border-color: var(--skin-color, #ec1839);
+}
+
+#qrTool input[type="color"] {
+    height: 48px;
+    padding: 5px;
+    cursor: pointer;
+}
+
+#qrTool .qr-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#qrTool input[type="checkbox"] {
+    accent-color: var(--skin-color, #ec1839);
+}
+
+/* Customization */
+
+.qr-custom-heading {
+    margin-top: 30px;
+    padding-top: 25px;
+    border-top: 1px solid var(--bg-black-50, #ddd);
+}
+
+.qr-settings {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+#qrPrivacy {
+    margin-top: 15px;
+    font-size: 12px;
+    line-height: 1.7;
+    color: var(--text-black-700, #666);
+}
+
+/* QR Preview */
+
+.qr-preview-panel {
+    text-align: center;
+}
+
+.qr-preview {
+    min-height: 320px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    border: 2px dashed var(--bg-black-50, #ccc);
+    border-radius: 10px;
+    background: #fff;
+}
+
+#qrPlaceholder {
+    text-align: center;
+    color: #94a3b8;
+}
+
+#qrPlaceholder i {
+    font-size: 110px;
+    margin-bottom: 15px;
+}
+
+#qrPlaceholder p {
+    font-size: 14px;
+}
+
+#qrImage {
+    display: block;
+    width: 100%;
+    max-width: 350px;
+    height: auto;
+    object-fit: contain;
+    image-rendering: pixelated;
+}
+
+/* Buttons */
+
+.qr-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.qr-preview-panel .qr-toolbar {
+    justify-content: center;
+}
+
+.qr-secondary-btn {
+    padding: 11px 16px;
+    border: 1px solid var(--bg-black-50, #ddd);
+    border-radius: 7px;
+    background: var(--bg-black-100, #fff);
+    color: var(--text-black-900, #222);
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.qr-secondary-btn:hover {
+    border-color: var(--skin-color, #ec1839);
+    color: var(--skin-color, #ec1839);
+}
+
+#showWifiPassword {
+    margin-top: 10px;
+}
+
+#qrTool button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Statistics */
+
+.qr-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.qr-stats > div {
+    padding: 15px 8px;
+    border: 1px solid var(--bg-black-50, #ddd);
+    border-radius: 8px;
+}
+
+.qr-stats strong {
+    display: block;
+    font-size: 20px;
+    color: var(--skin-color, #ec1839);
+}
+
+.qr-stats span {
+    display: block;
+    margin-top: 7px;
+    font-size: 12px;
+    color: var(--text-black-700, #666);
+}
+
+/* Messages */
+
+.qr-success {
+    margin-top: 15px;
+    padding: 12px;
+    border-radius: 7px;
+    background: #dcfce7;
+    color: #166534;
+    overflow-wrap: anywhere;
+}
+
+.qr-error {
+    margin-top: 15px;
+    padding: 12px;
+    border-radius: 7px;
+    background: #fee2e2;
+    color: #991b1b;
+    overflow-wrap: anywhere;
+}
+
+.qr-note {
+    margin-top: 20px;
+    font-size: 12px;
+    line-height: 1.8;
+    color: var(--text-black-700, #666);
+}
+
+/* Tablet */
+
+@media (max-width: 1024px) {
+
+    .qr-tabs {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .qr-main-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+/* Mobile */
+
+@media (max-width: 576px) {
+
+    #qrTool {
+        padding: 5px;
+    }
+
+    .qr-tabs {
+        gap: 6px;
+    }
+
+    .qr-tab-btn {
+        padding: 12px 5px;
+        font-size: 11px;
+    }
+
+    .qr-tab-btn i {
+        font-size: 20px;
+    }
+
+    .qr-panel {
+        padding: 15px;
+    }
+
+    .qr-settings {
+        grid-template-columns: 1fr;
+    }
+
+    .qr-preview {
+        min-height: 250px;
+        padding: 10px;
+    }
+
+    .qr-toolbar button {
+        flex: 1;
+    }
+
+}

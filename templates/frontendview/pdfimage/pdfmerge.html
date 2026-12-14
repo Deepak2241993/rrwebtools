@@ -1,0 +1,362 @@
+{% extends 'master.html' %}
+
+{% block content %}
+
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='frontend/css/pdfimage/pdfmerge.css') }}">
+
+<section class="contact section">
+
+    <div class="container">
+
+        <div class="section-title padd-15">
+
+            <h2>Merge PDF Files</h2>
+
+            <p>
+                Combine multiple PDF documents into
+                a single PDF file in your preferred order.
+            </p>
+
+        </div>
+
+        <div id="pdfMergeTool"
+
+             data-api="{{ url_for('pdfimagetool.pdfmerge') }}"
+
+             data-pdfjs="{{ url_for('static', filename='frontend/js/vendor/pdf.min.mjs') }}"
+
+             data-worker="{{ url_for('static', filename='frontend/js/vendor/pdf.worker.min.mjs') }}">
+
+            <!-- Processing Settings -->
+
+            <div class="pdfmerge-settings">
+
+                <div>
+
+                    <label for="processingMode">
+                        Processing Mode
+                    </label>
+
+                    <select id="processingMode">
+
+                        <option value="browser">
+                            Browser Mode (Private)
+                        </option>
+
+                        <option value="api">
+                            API Mode
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div>
+
+                    <label for="outputFilename">
+                        Output Filename
+                    </label>
+
+                    <input type="text"
+                           id="outputFilename"
+                           value="merged"
+                           maxlength="100"
+                           placeholder="Enter output filename">
+
+                </div>
+
+            </div>
+
+            <p id="pdfPrivacyNotice"></p>
+
+            <!-- Upload Area -->
+
+            <div id="pdfDropZone"
+                 class="pdf-drop-zone">
+
+                <div class="pdf-upload-icon">
+
+                    <i class="fa fa-cloud-upload-alt"></i>
+
+                </div>
+
+                <h3>Drag & Drop PDF Files Here</h3>
+
+                <p>or select files from your device</p>
+
+                <button type="button"
+                        class="btn"
+                        id="selectPdfBtn">
+
+                    <i class="fa fa-file-pdf"></i>
+
+                    Select PDF Files
+
+                </button>
+
+                <input type="file"
+                       id="pdfFileInput"
+                       accept=".pdf,application/pdf"
+                       multiple
+                       hidden>
+
+                <small>
+
+                    Maximum 20 files |
+                    25 MB per file |
+                    100 MB total |
+                    500 pages
+
+                </small>
+
+            </div>
+
+            <!-- Messages -->
+
+            <div id="pdfMessage"
+                 role="status"
+                 hidden></div>
+
+            <!-- Selected PDF Section -->
+
+            <div id="pdfFilesSection" hidden>
+
+                <div class="pdf-section-header">
+
+                    <div>
+
+                        <h3>Selected PDF Files</h3>
+
+                        <p>
+                            Drag files or use arrow buttons
+                            to change the merging order.
+                        </p>
+
+                    </div>
+
+                    <button type="button"
+                            class="pdf-secondary-btn"
+                            id="addMoreBtn">
+
+                        <i class="fa fa-plus"></i>
+
+                        Add More
+
+                    </button>
+
+                </div>
+
+                <!-- Statistics -->
+
+                <div class="pdf-stats">
+
+                    <div class="pdf-stat">
+
+                        <i class="fa fa-file-pdf"></i>
+
+                        <strong id="totalFiles">0</strong>
+
+                        <span>Total Files</span>
+
+                    </div>
+
+                    <div class="pdf-stat">
+
+                        <i class="fa fa-copy"></i>
+
+                        <strong id="totalPages">0</strong>
+
+                        <span>Total Pages</span>
+
+                    </div>
+
+                    <div class="pdf-stat">
+
+                        <i class="fa fa-database"></i>
+
+                        <strong id="totalSize">0 MB</strong>
+
+                        <span>Total Size</span>
+
+                    </div>
+
+                </div>
+
+                <!-- PDF File Cards -->
+
+                <div id="pdfFileList"
+                     class="pdf-file-list"></div>
+
+                <!-- Action Buttons -->
+
+                <div class="pdfmerge-actions">
+
+                    <button type="button"
+                            class="pdf-secondary-btn"
+                            id="sortFilesBtn">
+
+                        <i class="fa fa-sort-alpha-down"></i>
+
+                        Sort by Name
+
+                    </button>
+
+                    <button type="button"
+                            class="pdf-secondary-btn"
+                            id="clearFilesBtn">
+
+                        <i class="fa fa-trash"></i>
+
+                        Clear All
+
+                    </button>
+
+                    <button type="button"
+                            class="btn"
+                            id="mergePdfBtn">
+
+                        <i class="fa fa-object-group"></i>
+
+                        Merge PDF
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- Processing Progress -->
+
+            <div id="pdfProgressSection" hidden>
+
+                <div class="pdf-progress-heading">
+
+                    <span id="pdfProgressText">
+                        Processing PDF...
+                    </span>
+
+                    <strong id="pdfProgressValue">
+                        0%
+                    </strong>
+
+                </div>
+
+                <div class="pdf-progress-track">
+
+                    <div id="pdfProgressBar"></div>
+
+                </div>
+
+            </div>
+
+            <!-- Result Section -->
+
+            <div id="pdfMergeResult" hidden>
+
+                <div class="pdf-result-icon">
+
+                    <i class="fa fa-check-circle"></i>
+
+                </div>
+
+                <h3>PDF Merged Successfully!</h3>
+
+                <p id="mergedFilename"></p>
+
+                <div class="pdf-stats">
+
+                    <div class="pdf-stat">
+
+                        <strong id="mergedFiles">0</strong>
+
+                        <span>Merged Files</span>
+
+                    </div>
+
+                    <div class="pdf-stat">
+
+                        <strong id="mergedPages">0</strong>
+
+                        <span>Total Pages</span>
+
+                    </div>
+
+                    <div class="pdf-stat">
+
+                        <strong id="mergedSize">0 MB</strong>
+
+                        <span>Output Size</span>
+
+                    </div>
+
+                </div>
+
+                <div class="pdf-result-actions">
+
+                    <button type="button"
+                            class="btn"
+                            id="downloadPdfBtn">
+
+                        <i class="fa fa-download"></i>
+
+                        Download PDF
+
+                    </button>
+
+                    <button type="button"
+                            class="pdf-secondary-btn"
+                            id="mergeAgainBtn">
+
+                        Merge More PDFs
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- Tool Information -->
+
+            <div class="pdfmerge-information">
+
+                <h3>How to Merge PDF Files?</h3>
+
+                <ol>
+
+                    <li>Select two or more PDF files.</li>
+
+                    <li>Arrange files in your preferred order.</li>
+
+                    <li>Choose Browser Mode or API Mode.</li>
+
+                    <li>Enter your output filename.</li>
+
+                    <li>Click Merge PDF.</li>
+
+                    <li>Download your merged PDF file.</li>
+
+                </ol>
+
+                <p>
+
+                    Password-protected PDFs are not supported.
+                    Unlock them before merging.
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<script src="{{ url_for('static', filename='frontend/js/vendor/pdf-lib.min.js') }}"></script>
+
+<script defer
+        src="{{ url_for('static', filename='frontend/js/api/pdfimage/pdfmerge.js') }}?v=4">
+</script>
+
+{% endblock %}

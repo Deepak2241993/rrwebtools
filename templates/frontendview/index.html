@@ -1,0 +1,26 @@
+{% extends "master.html" %}
+
+{% block content %}
+
+    <!-- Main Content -->
+    <div class="main-content">
+
+      <!-- Home Section -->
+      <section class="home section active" id="home">
+        <div class="container">
+          <div class="intro">
+            <img src="{{url_for('static',filename='frontend/images/deepak.jpg')}}" alt="profile" class="shadow-da'rk">
+            <h1>Deepak Prasad</h1>
+            <span class="iTyped"></span>
+            <div class="social-links">
+              <a href="https://www.linkedin.com/in/deepak-prasad-web-developer/"><i class="fa fa-linkedin"></i></a>
+              <a href="https://www.instagram.com/deepakprasad2204/"><i class="fa fa-instagram"></i></a>
+              <a href="https://www.facebook.com/rrwebdevelopment"><i class="fa fa-facebook"></i></a>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- Home Section End -->
+    </div>
+
+{% endblock %}

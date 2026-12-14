@@ -1,0 +1,37 @@
+{% extends "master.html" %}
+{% block content %}
+<link rel="stylesheet"
+    href="{{ url_for('static', filename='frontend/css/brokenlink.css') }}">
+<section class="contact section"><div class="container" id="brokenScanner"
+        data-start="{{ url_for('seotool.broken_scan_start') }}">
+        <h2>Advanced Broken Link Checker</h2><p>Check links on a submitted page
+            in background batches.</p>
+        <form id="brokenLinkForm" class="contact-form padd-15"
+            action="{{ url_for('seotool.broken_scan_start') }}" method="post">
+            <label for="websiteUrl">Website URL</label><input id="websiteUrl"
+                name="url" class="form-control" required
+                placeholder="https://example.com">
+            <div class="scan-actions"><button class="btn" type="submit"
+                    value="all">Check All Links</button><button class="btn"
+                    type="submit" value="next">Check Next 50
+                    Links</button><button class="btn" type="button"
+                    id="stopScan" disabled>Stop Scan</button><button class="btn"
+                    type="button" id="newScan">New Scan</button><a
+                    id="csvDownload" hidden>Download CSV</a></div></form>
+        <p id="scanError" role="alert"></p><p id="scanStatus" role="status"></p>
+        <div id="scanCards" class="scan-grid"></div><progress id="scanProgress"
+            max="100" value="0"></progress><p id="scanProgressText"></p>
+        <div class="scan-actions"><select id="statusFilter"><option
+                    value="all">All statuses</option>{% for status in
+                ['Working','Broken','Redirect','Restricted','Server Error','Client Error','Timeout','DNS Error','SSL Error','Connection Error','Blocked','Unknown']
+                %}<option>{{ status }}</option>{% endfor %}</select><input
+                id="searchLink" placeholder="Search URL or anchor text"></div>
+        <div class="table-responsive"><table
+                class="scan-table"><thead><tr><th>URL</th><th>Anchor</th><th>Type</th><th>HTTP</th><th>Status</th><th>Redirect
+                            / Error</th><th>Time (ms)</th></tr></thead><tbody
+                    id="linkTableBody"></tbody></table></div>
+        <p>Only links in the submitted page are checked. Redirect destinations
+            are not followed. Results expire after 24 hours of inactivity.</p>
+    </div></section><script
+    src="{{ url_for('static', filename='frontend/js/api/brokenlink.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,308 @@
+{% extends 'master.html' %}
+
+{% block content %}
+
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='frontend/css/developer/jsonformatter.css') }}">
+
+<section class="contact section">
+
+    <div class="container">
+
+        <div class="section-title padd-15">
+
+            <h2>Advanced JSON Formatter</h2>
+
+            
+
+        </div>
+        <p>
+                Format, validate, minify and analyze
+                JSON data online.
+            </p>
+
+        <div id="jsonTool"
+             data-api="{{ url_for('developertool.jsonformatter') }}">
+
+            <div class="json-settings">
+
+                <div>
+
+                    <label>Processing Mode</label>
+
+                    <select id="processingMode">
+
+                        <option value="browser">
+                            Browser Mode (Private)
+                        </option>
+
+                        <option value="api">
+                            API Mode
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div>
+
+                    <label>Indentation</label>
+
+                    <select id="indentSize">
+
+                        <option value="2">
+                            2 Spaces
+                        </option>
+
+                        <option value="4" selected>
+                            4 Spaces
+                        </option>
+
+                        <option value="tab">
+                            Tab
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div class="json-checkbox">
+
+                    <input type="checkbox"
+                           id="sortKeys">
+
+                    <label for="sortKeys">
+                        Sort JSON Keys
+                    </label>
+
+                </div>
+
+            </div>
+
+            <p id="privacyNotice">
+                JSON is processed locally in your browser.
+            </p>
+
+            <div class="json-toolbar">
+
+                <button type="button"
+                        class="btn"
+                        id="formatBtn">
+                    Format JSON
+                </button>
+
+                <button type="button"
+                        class="btn"
+                        id="validateBtn">
+                    Validate
+                </button>
+
+                <button type="button"
+                        class="btn"
+                        id="minifyBtn">
+                    Minify
+                </button>
+
+                <button type="button"
+                        class="json-secondary-btn"
+                        id="sampleBtn">
+                    Sample JSON
+                </button>
+
+                <button type="button"
+                        class="json-secondary-btn"
+                        id="uploadBtn">
+                    Upload File
+                </button>
+
+                <button type="button"
+                        class="json-secondary-btn"
+                        id="clearBtn">
+                    Clear
+                </button>
+
+                <input type="file"
+                       id="jsonFile"
+                       accept=".json,application/json,.txt"
+                       hidden>
+
+            </div>
+
+            <div id="jsonMessage" hidden></div>
+
+            <div class="json-editor-grid">
+
+                <div class="json-editor-panel">
+
+                    <div class="json-editor-header">
+
+                        <h3>Input JSON</h3>
+
+                        <span id="inputSize">
+                            0 Bytes
+                        </span>
+
+                    </div>
+
+                    <textarea id="jsonInput"
+                              spellcheck="false"
+                              placeholder="Paste your JSON here..."></textarea>
+
+                </div>
+
+                <div class="json-editor-panel">
+
+                    <div class="json-editor-header">
+
+                        <h3>Output JSON</h3>
+
+                        <span id="outputSize">
+                            0 Bytes
+                        </span>
+
+                    </div>
+
+                    <pre id="jsonOutput"
+                         class="json-output"></pre>
+
+                    <div class="json-output-actions">
+
+                        <button type="button"
+                                class="json-secondary-btn"
+                                id="copyBtn">
+                            Copy
+                        </button>
+
+                        <button type="button"
+                                class="json-secondary-btn"
+                                id="downloadBtn">
+                            Download JSON
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div id="jsonResult" hidden>
+
+                <h3>JSON Statistics</h3>
+
+                <div class="json-stats">
+
+                    <div class="json-stat">
+
+                        <h3 id="objectCount">0</h3>
+
+                        <p>Objects</p>
+
+                    </div>
+
+                    <div class="json-stat">
+
+                        <h3 id="arrayCount">0</h3>
+
+                        <p>Arrays</p>
+
+                    </div>
+
+                    <div class="json-stat">
+
+                        <h3 id="keyCount">0</h3>
+
+                        <p>Total Keys</p>
+
+                    </div>
+
+                    <div class="json-stat">
+
+                        <h3 id="stringCount">0</h3>
+
+                        <p>Strings</p>
+
+                    </div>
+
+                    <div class="json-stat">
+
+                        <h3 id="numberCount">0</h3>
+
+                        <p>Numbers</p>
+
+                    </div>
+
+                    <div class="json-stat">
+
+                        <h3 id="booleanCount">0</h3>
+
+                        <p>Booleans</p>
+
+                    </div>
+
+                    <div class="json-stat">
+
+                        <h3 id="nullCount">0</h3>
+
+                        <p>Null Values</p>
+
+                    </div>
+
+                    <div class="json-stat">
+
+                        <h3 id="depthCount">0</h3>
+
+                        <p>Maximum Depth</p>
+
+                    </div>
+
+                </div>
+
+                <h3>File Size Analysis</h3>
+
+                <div class="json-size-analysis">
+
+                    <p id="originalSize"></p>
+
+                    <p id="formattedSize"></p>
+
+                    <p id="compressionSize"></p>
+
+                </div>
+
+                <h3>JSON Tree View</h3>
+
+                <div class="json-tree-toolbar">
+
+                    <input type="search"
+                           id="treeSearch"
+                           placeholder="Search keys or values">
+
+                    <button type="button"
+                            class="json-secondary-btn"
+                            id="expandBtn">
+                        Expand All
+                    </button>
+
+                    <button type="button"
+                            class="json-secondary-btn"
+                            id="collapseBtn">
+                        Collapse All
+                    </button>
+
+                </div>
+
+                <p id="treeNotice"></p>
+
+                <div id="jsonTree"></div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<script src="{{ url_for('static', filename='frontend/js/api/developer/jsonformatter.js') }}"></script>
+
+{% endblock %}

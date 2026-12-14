@@ -1,0 +1,315 @@
+#ogTool {
+    width: 100%;
+    padding: 15px;
+    box-sizing: border-box;
+}
+
+#ogTool [hidden] {
+    display: none !important;
+}
+
+#ogTool label {
+    display: block;
+    margin: 15px 0 8px;
+    font-weight: 500;
+}
+
+#ogTool input,
+#ogTool select,
+#ogTool textarea {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid var(--bg-black-50, #ddd);
+    border-radius: 8px;
+    background: var(--bg-black-100, #fff);
+    color: var(--text-black-900, #222);
+    box-sizing: border-box;
+    font: inherit;
+}
+
+#ogTool #checkBtn {
+    margin-top: 20px;
+}
+
+#ogTool #errorMessage {
+    color: #dc2626;
+    margin: 15px 0;
+}
+
+#ogTool #analyzedUrl {
+    margin: 20px 0;
+    overflow-wrap: anywhere;
+}
+
+.og-summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.og-stat {
+    padding: 20px 10px;
+    text-align: center;
+    border-radius: 10px;
+    background: var(--bg-black-100, #fff);
+    border: 1px solid var(--bg-black-50, #ddd);
+}
+
+.og-stat h3 {
+    font-size: 28px;
+    color: var(--skin-color, #ec1839);
+}
+
+.og-stat p {
+    font-size: 14px;
+    margin-top: 8px;
+}
+
+.og-progress {
+    width: 100%;
+    height: 18px;
+    border-radius: 10px;
+    background: var(--bg-black-50, #ddd);
+    overflow: hidden;
+    margin: 15px 0;
+}
+
+#coverageBar {
+    width: 0;
+    height: 100%;
+    background: #16a34a;
+    transition: width 0.4s ease;
+}
+
+#coverageDetails {
+    margin-bottom: 25px;
+}
+
+.og-platforms {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.og-platforms button {
+    padding: 10px 18px;
+    border: 1px solid var(--bg-black-50, #ddd);
+    background: var(--bg-black-100, #fff);
+    color: var(--text-black-900, #222);
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.og-platforms button.active {
+    background: var(--skin-color, #ec1839);
+    color: #fff;
+}
+
+.social-preview {
+    max-width: 600px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #fff;
+    color: #222;
+    margin-bottom: 15px;
+}
+
+.social-preview img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1.91 / 1;
+    object-fit: cover;
+}
+
+#imagePlaceholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 180px;
+    background: #e5e7eb;
+    color: #666;
+}
+
+.preview-content {
+    padding: 15px;
+    min-width: 0;
+}
+
+.preview-content small {
+    color: #65676b;
+    font-size: 12px;
+    text-transform: uppercase;
+}
+
+.preview-content h3 {
+    color: #111827;
+    font-size: 18px;
+    margin: 8px 0;
+    overflow-wrap: anywhere;
+}
+
+.preview-content p {
+    color: #555;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.social-preview.facebook .preview-content {
+    background: #f0f2f5;
+}
+
+.social-preview.linkedin {
+    border-radius: 4px;
+}
+
+.social-preview.whatsapp {
+    display: flex;
+    background: #dcf8c6;
+    max-width: 480px;
+}
+
+.social-preview.whatsapp img,
+.social-preview.whatsapp #imagePlaceholder {
+    width: 120px;
+    flex-shrink: 0;
+    min-height: 120px;
+    object-fit: cover;
+}
+
+.social-preview.whatsapp .preview-content {
+    flex: 1;
+}
+
+.social-preview.twitter {
+    border-radius: 16px;
+}
+
+.og-note {
+    font-size: 13px;
+    color: var(--text-black-700, #666);
+    margin: 10px 0 25px;
+}
+
+.og-url-analysis {
+    padding: 15px;
+    border: 1px solid var(--bg-black-50, #ddd);
+    border-radius: 8px;
+    margin: 15px 0 25px;
+}
+
+.og-url-analysis p {
+    padding: 5px 0;
+    overflow-wrap: anywhere;
+}
+
+.og-filters {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.5fr auto;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.og-table-wrapper {
+    overflow-x: auto;
+    margin: 15px 0 30px;
+}
+
+.og-table {
+    width: 100%;
+    min-width: 550px;
+    border-collapse: collapse;
+}
+
+.og-table th,
+.og-table td {
+    padding: 12px;
+    text-align: left;
+    border: 1px solid var(--bg-black-50, #ddd);
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.og-table th {
+    background: var(--bg-black-100, #fff);
+    white-space: nowrap;
+}
+
+.og-table td:nth-child(3) {
+    min-width: 220px;
+}
+
+.og-status-present {
+    color: #16a34a;
+    font-weight: 600;
+}
+
+.og-status-missing {
+    color: #dc2626;
+    font-weight: 600;
+}
+
+.og-status-empty {
+    color: #d97706;
+    font-weight: 600;
+}
+
+#ogTool #generatedHtml {
+    background: #172033;
+    color: #e2e8f0;
+    font-family: Consolas, monospace;
+    font-size: 13px;
+    line-height: 1.7;
+    min-height: 300px;
+    resize: vertical;
+}
+
+#ogTool #copyBtn {
+    margin-top: 15px;
+}
+
+.og-recommendation-title {
+    margin-top: 30px;
+}
+
+#ogTool ul {
+    padding-left: 25px;
+    list-style: disc;
+    margin: 15px 0;
+}
+
+#ogTool li {
+    padding: 5px 0;
+    overflow-wrap: anywhere;
+}
+
+#ogTool button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+@media (max-width: 1000px) {
+
+    .og-filters {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .og-summary {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .og-filters {
+        grid-template-columns: 1fr;
+    }
+
+    .og-platforms button {
+        flex: 1;
+    }
+
+}
