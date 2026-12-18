@@ -207,3 +207,29 @@ def pdfmerge():
     return render_template(
         'frontendview/pdfimage/pdfmerge.html'
     )
+
+# New PDF and image tools. Each tool uses the shared, self-contained workspace.
+def pdfimage_tool(tool_slug):
+    tool_titles = {
+        'pdfsplit': 'Split PDF', 'pdfcompress': 'Compress PDF',
+        'pdftoimage': 'PDF to Image', 'imagetopdf': 'Image to PDF',
+        'pdftoword': 'PDF to Word', 'wordtopdf': 'Word to PDF',
+        'imagecompress': 'Image Compressor', 'imageresize': 'Image Resizer',
+        'imagebackgroundremove': 'Background Remover',
+        'pdfrotate': 'Rotate PDF', 'pdfremovepages': 'Remove PDF Pages',
+        'pdforganize': 'Organize PDF', 'pdfprotect': 'Protect PDF',
+        'pdfwatermark': 'PDF Watermark',
+        'pdfpagenumber': 'Add Page Numbers', 'pdfeditor': 'PDF Editor',
+        'pdfmetadata': 'PDF Metadata Viewer', 'pdftextextractor': 'PDF Text Extractor'
+    }
+    return render_template('frontendview/pdfimage/tool.html',
+                           tool_slug=tool_slug, tool_title=tool_titles[tool_slug])
+
+
+for _tool_slug in ('pdfsplit', 'pdfcompress', 'pdftoimage', 'imagetopdf',
+                   'pdftoword', 'wordtopdf', 'imagecompress', 'imageresize',
+                   'imagebackgroundremove', 'pdfrotate', 'pdfremovepages',
+                   'pdforganize', 'pdfprotect', 'pdfwatermark',
+                   'pdfpagenumber', 'pdfeditor', 'pdfmetadata', 'pdftextextractor'):
+    web.add_url_rule('/' + _tool_slug, endpoint=_tool_slug,
+                     view_func=pdfimage_tool, defaults={'tool_slug': _tool_slug})
