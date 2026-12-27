@@ -15,6 +15,45 @@ from services.pdfimage.pdfmerge import (
 pdfimagetool = Blueprint('pdfimagetool', __name__)
 
 
+@pdfimagetool.route('/pdf-editor/inspect', methods=['POST'])
+def inspect_pdf_editor():
+    from services.pdfimage.pdf_editor import inspect_pdf
+    upload = request.files.get('file')
+    if not upload or not upload.filename:
+        return jsonify(message='Choose a PDF file.'), 400
+    data = upload.read(100 * 1024 * 1024 + 1)
+    if len(data) > 100 * 1024 * 1024:
+        return jsonify(message='File exceeds 100 MB.'), 413
+    try:
+        return jsonify(inspect_pdf(data))
+    except ValueError as exc:
+        return jsonify(message=str(exc)), 400
+
+
+@pdfimagetool.route('/pdf-editor/preview', methods=['POST'])
+def preview_pdf_editor():
+    import io
+    from services.pdfimage.pdf_editor import preview_pdf
+    upload = request.files.get('file')
+    if not upload or not upload.filename:
+        return jsonify(message='Choose a PDF file.'), 400
+    data = upload.read(100 * 1024 * 1024 + 1)
+    if len(data) > 100 * 1024 * 1024:
+        return jsonify(message='File exceeds 100 MB.'), 413
+    try:
+        image = preview_pdf(data, request.form.get('edits', ''),
+                            int(request.form.get('page', 1)), float(request.form.get('scale', 1)),
+                            request.files)
+        response = send_file(io.BytesIO(image), mimetype='image/png', max_age=0)
+        response.headers['Cache-Control'] = 'no-store'
+        return response
+    except (ValueError, TypeError) as exc:
+        return jsonify(message=str(exc)), 400
+    except Exception:
+        current_app.logger.exception('PDF editor preview failed')
+        return jsonify(message='Could not render the edited preview.'), 400
+
+
 @pdfimagetool.route('/process/<tool>', methods=['POST'])
 def process_tool(tool):
     from services.pdfimage.utility_tools import process

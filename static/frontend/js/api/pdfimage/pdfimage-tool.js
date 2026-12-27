@@ -10,7 +10,7 @@ function download(blob, filename) {
   setTimeout(() => URL.revokeObjectURL(url), 1500);
 }
 
-form.addEventListener('submit', async (event) => {
+if (tool !== 'pdfeditor') form.addEventListener('submit', async (event) => {
   event.preventDefault();
   const file = fileInput.files[0];
   if (!file) return;

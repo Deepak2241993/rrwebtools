@@ -131,6 +131,9 @@ def process(tool, upload, form, extra_files=None):
     data = upload.read(100 * 1024 * 1024 + 1)
     if len(data) > 100 * 1024 * 1024:
         raise ValueError('File exceeds 100 MB.')
+    if tool == 'pdfeditor' and 'edits' in form:
+        from services.pdfimage.pdf_editor import edit_pdf
+        return io.BytesIO(edit_pdf(data, form['edits'], extra_files)), 'edited.pdf', 'application/pdf'
     out = io.BytesIO()
     pdf_tools = {'pdfrotate', 'pdfremovepages', 'pdforganize', 'pdfprotect',
                  'pdfwatermark', 'pdfpagenumber', 'pdfeditor',

@@ -388,3 +388,74 @@
     border: 1px solid #c9cdd3;
     border-radius: 4px;
 }
+
+#toolForm.pdfimage-single-tool:has(.pdf-editor) { max-width: 1200px; }
+.pdf-editor-toolbar { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.pdf-editor-toolbar button[aria-pressed="true"] { background: #285bc5; color: white; }
+.pdf-editor-toolbar button:disabled { opacity: .45; cursor: default; }
+.pdf-editor-workspace { display: flex; align-items: flex-start; gap: 16px; }
+.pdf-editor-scroll { flex: 1; min-width: 0; max-height: 75vh; overflow: auto; background: #e6e8ec; padding: 12px; }
+.pdf-editor-page { position: relative; margin: 0 auto; background: white; box-shadow: 0 2px 8px #0003; }
+.pdf-editor-page canvas { display: block; }
+.pdf-editor-layer { position: absolute; inset: 0; touch-action: none; cursor: crosshair; }
+.pdf-editor-layer .pdf-editor-span, .pdf-editor-layer .pdf-editor-box, .pdf-editor-ghost {
+    position: absolute; padding: 0 !important; min-height: 0 !important; border-radius: 0 !important;
+    box-sizing: border-box; overflow: hidden; line-height: 1.15;
+}
+.pdf-editor-layer .pdf-editor-span { background: transparent; border: 1px solid transparent; cursor: text; }
+.pdf-editor-layer .pdf-editor-span:hover, .pdf-editor-layer .pdf-editor-span:focus-visible { border-color: #2878e8; background: #2878e820; }
+.pdf-editor-layer .pdf-editor-box { border: 1px solid #2878e8; background: #eaf2ffdd; text-align: left; white-space: pre-wrap; cursor: pointer; }
+.pdf-editor-layer .pdf-editor-box.is-replacement { background: #fff; }
+.pdf-editor-layer .pdf-editor-box.is-selected { outline: 2px solid #145ed1; }
+.pdf-editor-ghost { border: 1px dashed #2878e8; background: #2878e825; pointer-events: none; }
+.pdf-editor-panel { flex: 0 0 220px; display: flex; flex-direction: column; gap: 12px; }
+.pdf-editor-panel[hidden], .pdf-editor-page[hidden] { display: none; }
+.pdf-editor-panel label { display: flex; flex-direction: column; gap: 4px; }
+.pdf-editor-panel textarea { width: 100%; padding: 8px; border: 1px solid #aaa; border-radius: 6px; }
+.pdf-editor-layer .pdf-editor-box {
+    display: block; overflow: visible; line-height: 1.2; font-family: Arial, sans-serif;
+    text-align: left; color: #000; padding: 0; white-space: pre-wrap;
+}
+.pdf-editor-layer .pdf-editor-box.is-rendered {
+    background: transparent !important; color: transparent !important; overflow: hidden;
+}
+.pdf-editor-color-control { position: relative; display: flex; flex-direction: column; gap: 4px; }
+.pdf-editor-color-control > span { font-weight: 600; }
+#editorColorToggle { display: flex; align-items: center; gap: 8px; }
+#editorColorSample { width: 20px; height: 20px; border: 1px solid #888; border-radius: 4px; background: #000; }
+.pdf-editor-palette {
+    position: absolute; top: 100%; left: 0; z-index: 5; width: 210px; padding: 12px;
+    border: 1px solid #aaa; border-radius: 8px; background: var(--bg-black-100, #fff);
+    box-shadow: 0 4px 16px #0003;
+}
+.pdf-editor-palette[hidden] { display: none !important; }
+.pdf-editor-swatches { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; margin-bottom: 10px; }
+#toolForm.pdfimage-single-tool .pdf-editor-swatch {
+    width: 22px; height: 22px; min-height: 22px; padding: 0; border: 1px solid #888; border-radius: 4px;
+}
+.pdf-editor-palette input { width: 100%; }
+.pdf-editor-palette #editorApplyColor { margin-top: 8px; width: 100%; }
+.pdf-editor-panel [hidden] { display: none !important; }
+.pdf-editor-panel > div:not(.pdf-editor-color-control), .pdf-editor-panel #editorTableOptions:not([hidden]) {
+    display: flex; flex-direction: column; gap: 8px;
+}
+.pdf-editor-cells { display: grid; gap: 4px; max-height: 220px; overflow: auto; }
+#toolForm .pdf-editor-cells input { min-height: 30px; padding: 4px; width: 100%; min-width: 0; }
+.pdf-editor-layer .pdf-editor-object-hit, .pdf-editor-object-box {
+    position: absolute; box-sizing: border-box; padding: 0 !important; min-height: 0 !important;
+    border-radius: 0 !important;
+}
+.pdf-editor-layer .pdf-editor-object-hit { background: transparent; border: 1px dashed #23835e; cursor: pointer; }
+.pdf-editor-object-box { border: 1px solid #23835e; cursor: move; background-size: 100% 100%; background-repeat: no-repeat; }
+.pdf-editor-object-box.is-selected { outline: 2px solid #23835e; }
+.pdf-editor-object-box.is-deleted { border: 2px dashed #dc3545; background: #dc354522; cursor: pointer; }
+.pdf-editor-resize-handle {
+    position: absolute; right: -5px; bottom: -5px; width: 11px; height: 11px;
+    background: #23835e; border: 1px solid white; cursor: nwse-resize;
+}
+.pdf-editor-table-preview { display: grid; width: 100%; height: 100%; pointer-events: none; background: #fff; }
+.pdf-editor-table-preview span { border: 1px solid #777; overflow: hidden; font-size: 11px; }
+@media (max-width: 720px) {
+    .pdf-editor-workspace { flex-direction: column; }
+    .pdf-editor-scroll, .pdf-editor-panel { width: 100%; flex-basis: auto; }
+}
