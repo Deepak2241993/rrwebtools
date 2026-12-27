@@ -331,9 +331,9 @@
     <!-- Aside -->
     <div class="aside">
       <!-- Nav Toggler Btn -->
-      <div class="nav-toggler">
+      <button type="button" class="nav-toggler" aria-label="Toggle navigation" aria-expanded="false">
         <span></span>
-      </div>
+      </button>
       <div class="aside-inner">
         <!-- Logo -->
         <div class="logo">
@@ -380,9 +380,9 @@
 
   <!-- Live Style Switcher - Demo Only -->
   <div class="style-switcher">
-    <div class="toggle-style-switcher">
+    <button type="button" class="toggle-style-switcher" aria-label="Toggle style settings" aria-expanded="false">
       <i class="fa fa-cog fa-spin"></i>
-    </div>
+    </button>
     <h5>Style Switcher</h5>
     <ul>
       <li><a href="javascript:void(0);" title="pink" style="background-color: #ec1839;"
@@ -409,9 +409,9 @@
   <!-- Plugins -->
   <script src="{{ url_for('static', filename='frontend/js/ityped.min.js') }}"></script>
   <!-- Template js -->
-  <script src="{{ url_for('static', filename='frontend/js/script.js') }}"></script>
+  <script src="{{ url_for('static', filename='frontend/js/script.js') }}?v=2"></script>
   <!-- Live Style Js - Demo Only -->
-  <script src="{{ url_for('static', filename='frontend/js/styleSwitcher.js') }}"></script>
+  <script src="{{ url_for('static', filename='frontend/js/styleSwitcher.js') }}?v=2"></script>
   <script>
     document.getElementById("currentYear").textContent = new Date().getFullYear();
   </script>

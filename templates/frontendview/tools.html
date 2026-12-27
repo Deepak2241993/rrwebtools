@@ -1,575 +1,202 @@
 {% extends "master.html" %}
 {% block content %}
-<!-- Service Section -->
-<section class="service section" id="services">
-    <div class="container">
-        <div class="row">
-            <div class="section-title padd-15">
-                <h2>Tools</h2>
+<link rel="stylesheet" href="{{ url_for('static', filename='frontend/css/tools-directory.css') }}?v=4">
+<section class="service section tools-directory" id="tools-directory">
+  <div class="container">
+    <div class="row">
+      <div class="section-title padd-15">
+        <h2>Tools</h2>
+      </div>
+    </div>
+    <div class="tools-controls">
+      <label for="tools-search">Search tools</label>
+      <div class="tools-search-wrap">
+        <svg class="tools-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="m16 16 5 5"></path>
+        </svg>
+        <input id="tools-search" type="search" placeholder="Search by name or keyword…" autocomplete="off">
+      </div>
+      <div class="tools-tabs" role="group" aria-label="Tool categories">
+        <button type="button" data-category="websecurity" aria-pressed="true">Websecurity</button>
+        <button type="button" data-category="seo" aria-pressed="false">SEO Tools</button>
+        <button type="button" data-category="pdf" aria-pressed="false">PDF Tools</button>
+        <button type="button" data-category="all" aria-pressed="false">Show all</button>
+      </div>
+      <p id="tools-count" role="status" aria-live="polite"></p>
+    </div>
+    {% set groups = {
+    "websecurity": [
+    [
+    "securitycheck",
+    "Header Security Check",
+    "This is a tool that checks the security headers of a website. It analyzes the HTTP response headers and provides
+    information about the security measures implemented by the website, such as Content Security Policy (CSP),
+    X-Frame-Options, X-XSS-Protection, and more. By using this tool, you can assess the security posture of a website
+    and identify potential vulnerabilities related to its HTTP headers."
+    ],
+    [
+    "sslcheck",
+    "SSL Certificate Check",
+    "This is a tool that checks the SSL certificate of a website. It analyzes the SSL certificate and provides
+    information about its validity, expiration date, issuer, and other details. By using this tool, you can ensure that
+    your website has a valid SSL certificate and that it is properly configured."
+    ],
+    [
+    "dnslookup",
+    "DNS Lookup",
+    "This is a tool that performs a DNS lookup for a given domain. It retrieves and displays the DNS records associated
+    with the domain, including A, AAAA, MX, NS, and other record types. By using this tool, you can analyze the DNS
+    configuration of a website and identify potential issues or misconfigurations."
+    ],
+    [
+    "domainexpiry",
+    "Domain Expiry Checker",
+    "This is a tool that checks the expiry date of a domain. It provides information about the domain's registration
+    date, expiry date, and remaining days until expiry. By using this tool, you can ensure that your domain remains
+    registered and avoid any potential issues related to domain expiration."
+    ],
+    [
+    "httpsredirect",
+    "HTTPS Redirect Checker",
+    "Check HTTP to HTTPS redirection, redirect chains, status codes, redirect loops and final destination URLs."
+    ],
+    [
+    "cookiesecurity",
+    "Cookie Security Checker",
+    "This is a tool that checks the security of cookies set by a website. It analyzes the cookies and provides
+    information about their attributes, such as Secure, HttpOnly, SameSite, and expiration. By using this tool, you can
+    assess the security of cookies used by a website and identify potential vulnerabilities related to cookie handling."
+    ],
+    [
+    "wordpresssecurity",
+    "WordPress Security Checker",
+    "This is a tool that checks the security of a WordPress website. It analyzes the website's configuration, plugins,
+    themes, and other components to identify potential security vulnerabilities. By using this tool, you can assess the
+    security posture of a WordPress website and take necessary actions to enhance its security."
+    ],
+    [
+    "securityaudit",
+    "Website Security Audit",
+    "Perform a comprehensive website security configuration audit including SSL, DNS, security headers, HTTPS redirects,
+    cookies, domain expiry and WordPress security with consolidated findings, evidence and recommendations."
+    ]
+    ],
+    "seo": [
+    [
+    "metatag",
+    "Meta Tag Checker",
+    "Analyze website title, meta description, canonical URL, robots directives, Open Graph tags, Twitter Cards and SEO
+    recommendations."
+    ],
+    [
+    "headingchecker",
+    "H1-H6 Heading Checker",
+    "Analyze website heading tags, heading hierarchy, missing H1, duplicate headings, empty headings and SEO
+    recommendations."
+    ],
+    [
+    "brokenlink",
+    "Broken Link Checker",
+    "Detect broken links, internal and external links, HTTP errors, redirects and improve website link health."
+    ],
+    [
+    "sitemapgenerator",
+    "Sitemap Generator",
+    "Automatically generate XML sitemaps for your website and improve search engine discoverability."
+    ],
+    [
+    "robotschecker",
+    "Robots.txt Checker",
+    "Analyze robots.txt rules, detect sitemap URLs, and test search engine crawler accessibility."
+    ],
+    [
+    "imagealtchecker",
+    "Image ALT Checker",
+    "Detect missing, empty, duplicate and generic image ALT attributes to improve image SEO and website accessibility."
+    ],
+    [
+    "opengraphchecker",
+    "Open Graph tags",
+    "Detect missing, empty, duplicate and generic Open Graph tags to improve social media sharing and website
+    visibility."
+    ],
+    [
+    "seoaudit",
+    "Advanced SEO Audit",
+    "Analyze website SEO score, technical issues, meta tags, content, images, links, sitemap and optimization
+    recommendations."
+    ]
+    ],
+    "pdf": [
+    [
+    "pdfimagetools",
+    "PDF & Image Tools",
+    "Merge, split, compress, convert, and edit PDF files and images using secure and easy-to-use online tools."
+    ],
+    ],
+    
+    "developer": [
+    [
+    "jsonformatter",
+    "JSON Formatter",
+    "Format, validate, minify and analyze JSON with syntax highlighting, tree view and file download."
+    ],
+    [
+    "xmltojson",
+    "XML to JSON Converter",
+    "Convert XML into formatted JSON with attributes, nested objects, arrays and XML validation."
+    ],
+    [
+    "base64converter",
+    "Base64 Encoder & Decoder",
+    "Encode and decode text, images and files using Standard and URL-Safe Base64 with UTF-8 support."
+    ],
+    [
+    "passwordgenerator",
+    "Password Generator",
+    "Create strong, unique passwords with customizable length, character sets and generation options."
+    ],
+    [
+    "hashgenerator",
+    "Advanced Hash Generator",
+    "Generate MD5, SHA-1, SHA-256, SHA-512, SHA3 and BLAKE2 hashes for text and files with hash verification."
+    ],
+    [
+    "qrcodegenerator",
+    "Advanced QR Code Generator",
+    "Generate customized QR Codes for websites, text, Wi-Fi, WhatsApp, email and contact cards with PNG and SVG
+    downloads."
+    ],
+    [
+    "apitester",
+    "REST API Testing Tool",
+    "Test REST APIs using GET, POST, PUT, PATCH and DELETE requests with custom headers, authentication and response
+    analysis."
+    ]
+    ]
+    } %}
+    <div class="row tools-grid">
+      {% for category, tools in groups.items() %}
+      {% for endpoint, title, description in tools %}
+      <div class="service-item padd-15 directory-card" data-category="{{ category }}">
+        <a href="{{ url_for('web.' ~ endpoint) }}" class="service-link">
+          <div class="service-item-inner">
+            <div class="directory-icon" aria-hidden="true">
+              <i
+                class="fa {{ {'websecurity': 'fa-globe', 'seo': 'fa-search', 'pdf': 'fa-file-pdf-o', 'developer': 'fa-code'}[category] }}"></i>
             </div>
-        </div>
-        <div class="row">
-            <!-- Service item -->
-            <div class="service-item padd-15">
-                <a href="{{ url_for('web.securitycheck') }}" class="service-link">
-                    <div class="service-item-inner">
-                        <div class="icon">
-                            <i class="fa fa-laptop"></i>
-                        </div>
-                        <h4>Header Security Check</h4>
-                        <p>
-                            This is a tool that checks the security headers of a website. It analyzes the HTTP response
-                            headers and provides information about the security measures implemented by the website,
-                            such as Content Security Policy (CSP), X-Frame-Options, X-XSS-Protection, and more. By using
-                            this tool, you can assess the security posture of a website and identify potential
-                            vulnerabilities related to its HTTP headers.
-                        </p>
-                    </div>
-                </a>
-            </div>
-            <!-- Service item End -->
-            <!-- Service item -->
-            <div class="service-item padd-15">
-                <a href="{{ url_for('web.sslcheck') }}" class="service-link">
-                    <div class="service-item-inner">
-                        <div class="icon">
-                            <i class="fa fa-lock"></i>
-                        </div>
-                        <h4>SSL Certificate Check</h4>
-                        <p>
-                            This is a tool that checks the SSL certificate of a website. It analyzes the SSL certificate
-                            and provides information about its validity, expiration date, issuer, and other details. By
-                            using this tool, you can ensure that your website has a valid SSL certificate and that it is
-                            properly configured.
-                        </p>
-                    </div>
-                </a>
-            </div>
-            <!-- Service item End -->
-
-            <div class="service-item padd-15">
-                <a href="{{ url_for('web.dnslookup') }}" class="service-link">
-                    <div class="service-item-inner">
-                        <div class="icon">
-                            <i class="fa fa-globe"></i>
-                        </div>
-                        <h4>DNS Lookup</h4>
-                        <p>
-                            This is a tool that performs a DNS lookup for a given domain. It retrieves and displays the
-                            DNS records associated with the domain, including A, AAAA, MX, NS, and other record types.
-                            By using this tool, you can analyze the DNS configuration of a website and identify
-                            potential issues or misconfigurations.
-                        </p>
-                    </div>
-                </a>
-            </div>
-            <!-- For Domain Expiry -->
-            <div class="service-item padd-15">
-                <a href="{{ url_for('web.domainexpiry') }}" class="service-link">
-                    <div class="service-item-inner">
-                        <div class="icon">
-                            <i class="fa fa-calendar"></i>
-                        </div>
-                        <h4>Domain Expiry Checker</h4>
-                        <p>
-                            This is a tool that checks the expiry date of a domain. It provides information about the
-                            domain's registration date, expiry date, and remaining days until expiry. By using this
-                            tool, you can ensure that your domain remains registered and avoid any potential issues
-                            related to domain expiration.
-                        </p>
-                    </div>
-                </a>
-            </div>
-            <!-- Domain Expiry Checker End -->
-            <!-- Redirect Checker -->
-            <div class="service-item padd-15">
-                <a href="{{ url_for('web.httpsredirect') }}" class="service-link">
-                    <div class="service-item-inner">
-                        <div class="icon">
-                            <i class="fa fa-calendar"></i>
-                        </div>
-                        <h4>HTTPS Redirect Checker</h4>
-                        <p>
-                            Check HTTP to HTTPS redirection,
-                            redirect chains, status codes,
-                            redirect loops and final destination URLs.
-                        </p>
-                    </div>
-                </a>
-            </div>
-            <!-- Redirect Checker End -->
-
-            <!-- Cookie Security Checker -->
-            <div class="service-item padd-15">
-                <a href="{{ url_for('web.cookiesecurity') }}" class="service-link">
-                    <div class="service-item-inner">
-                        <div class="icon">
-                            <i class="fa fa-cookie"></i>
-                        </div>
-                        <h4>Cookie Security Checker</h4>
-                        <p>
-                            This is a tool that checks the security of cookies set by a website. It analyzes the cookies
-                            and provides information about their attributes, such as Secure, HttpOnly, SameSite, and
-                            expiration. By using this tool, you can assess the security of cookies used by a website and
-                            identify potential vulnerabilities related to cookie handling.
-                        </p>
-                    </div>
-                </a>
-            </div>
-            <!-- Cookie Security Checker End -->
-
-            <!-- WordPress Security Checker -->
-            <div class="service-item padd-15">
-                <a href="{{ url_for('web.wordpresssecurity') }}" class="service-link">
-                    <div class="service-item-inner">
-                        <div class="icon">
-                            <i class="fa fa-wordpress"></i>
-                        </div>
-                        <h4>WordPress Security Checker</h4>
-                        <p>
-                            This is a tool that checks the security of a WordPress website. It analyzes the website's
-                            configuration, plugins, themes, and other components to identify potential security
-                            vulnerabilities. By using this tool, you can assess the security posture of a WordPress
-                            website and take necessary actions to enhance its security.
-                        </p>
-                    </div>
-                </a>
-            </div>
-            <!-- WordPress Security Checker End -->
-
-            <!-- Website Security Audit -->
-            <div class="service-item padd-15">
-                <a href="{{ url_for('web.securityaudit') }}" class="service-link">
-                    <div class="service-item-inner">
-                        <div class="icon">
-                            <i class="fa fa-shield-alt"></i>
-                        </div>
-                        <h4>Website Security Audit</h4>
-                        <p>
-                            Perform a comprehensive website security
-                            configuration audit including SSL, DNS,
-                            security headers, HTTPS redirects,
-                            cookies, domain expiry and WordPress
-                            security with consolidated findings,
-                            evidence and recommendations.
-                        </p>
-                    </div>
-                </a>
-            </div>
-            <!-- Website Security Audit End -->
-
-            <!-- SEO  Meta tag checker  -->
-            <div class="service-item padd-15">
-                <a href="{{ url_for('web.metatag') }}" class="service-link">
-                    <div class="service-item-inner">
-                        <div class="icon">
-                            <i class="fa fa-tags"></i>
-                        </div>
-                        <h4>Meta Tag Checker</h4>
-                        <p>
-
-                            Analyze website title, meta description,
-                            canonical URL, robots directives,
-                            Open Graph tags, Twitter Cards
-                            and SEO recommendations.
-
-                        </p>
-                    </div>
-                </a>
-            </div>
-
-            <div class="service-item padd-15">
-
-                <a href="{{ url_for('web.headingchecker') }}" class="service-link">
-
-                    <div class="service-item-inner">
-
-                        <div class="icon">
-
-                            <i class="fa fa-heading"></i>
-
-                        </div>
-
-                        <h4>H1-H6 Heading Checker</h4>
-
-                        <p>
-
-                            Analyze website heading tags, heading
-                            hierarchy, missing H1, duplicate headings,
-                            empty headings and SEO recommendations.
-
-                        </p>
-
-                    </div>
-
-                </a>
-
-            </div>
-
-
-            <div class="service-item padd-15">
-
-                <a href="{{ url_for('web.brokenlink') }}" class="service-link">
-
-                    <div class="service-item-inner">
-
-                        <div class="icon">
-
-                            <i class="fa fa-unlink"></i>
-
-                        </div>
-
-                        <h4>Broken Link Checker</h4>
-
-                        <p>
-
-                            Detect broken links, internal and external
-                            links, HTTP errors, redirects and improve
-                            website link health.
-
-                        </p>
-
-                    </div>
-
-                </a>
-
-            </div>
-
-            <div class="service-item padd-15">
-                <a href="{{ url_for('web.sitemapgenerator') }}">
-
-                    <div class="service-item-inner">
-
-                        <div class="icon">
-
-                            <i class="fa fa-sitemap"></i>
-
-                        </div>
-
-                        <h4>Sitemap Generator</h4>
-
-                        <p>
-                            Automatically generate XML sitemaps
-                            for your website and improve search
-                            engine discoverability.
-                        </p>
-
-                    </div>
-
-                </a>
-            </div>
-
-            <div class="service-item padd-15">
-
-                <a href="{{ url_for('web.robotschecker') }}">
-
-                    <div class="service-item-inner">
-
-                        <div class="icon">
-
-                            <i class="fa fa-robot"></i>
-
-                        </div>
-
-                        <h4>Robots.txt Checker</h4>
-
-                        <p>
-                            Analyze robots.txt rules, detect sitemap URLs,
-                            and test search engine crawler accessibility.
-                        </p>
-
-                    </div>
-
-                </a>
-
-            </div>
-
-            <div class="service-item padd-15">
-
-    <a href="{{ url_for('web.imagealtchecker') }}">
-
-        <div class="service-item-inner">
-
-            <div class="icon">
-
-                <i class="fa fa-image"></i>
-
-            </div>
-
-            <h4>Image ALT Checker</h4>
-
-            <p>
-                Detect missing, empty, duplicate and generic
-                image ALT attributes to improve image SEO
-                and website accessibility.
-            </p>
-
-        </div>
-
-    </a>
-
-</div>
-
-<!-- For Graph tag checker -->
-<div class="service-item padd-15">
-
-    <a href="{{ url_for('web.opengraphchecker') }}">
-
-        <div class="service-item-inner">
-
-            <div class="icon">
-
-                <i class="fa fa-image"></i>
-
-            </div>
-
-            <h4>Open Graph tags</h4>
-
-            <p>
-                Detect missing, empty, duplicate and generic
-                Open Graph tags to improve social media
-                sharing and website visibility.
-            </p>
-
-        </div>
-
-    </a>
-
-</div>
-
-<div class="service-item padd-15">
-
-    <a href="{{ url_for('web.seoaudit') }}">
-
-        <div class="service-item-inner">
-
-            <div class="icon">
-
-                <i class="fa fa-chart-line"></i>
-
-            </div>
-
-            <h4>Advanced SEO Audit</h4>
-
-            <p>
-                Analyze website SEO score, technical issues,
-                meta tags, content, images, links, sitemap
-                and optimization recommendations.
-            </p>
-
-        </div>
-
-    </a>
-
-</div>
-
-<div class="service-item padd-15">
-
-    <a href="{{ url_for('web.jsonformatter') }}">
-
-        <div class="service-item-inner">
-
-            <div class="icon">
-
-                <i class="fa fa-code"></i>
-
-            </div>
-
-            <h4>JSON Formatter</h4>
-
-            <p>
-                Format, validate, minify and analyze
-                JSON with syntax highlighting,
-                tree view and file download.
-            </p>
-
-        </div>
-
-    </a>
-
-</div>
-
-<div class="service-item padd-15">
-
-    <a href="{{ url_for('web.xmltojson') }}">
-
-        <div class="service-item-inner">
-
-            <div class="icon">
-
-                <i class="fa fa-exchange-alt"></i>
-
-            </div>
-
-            <h4>XML to JSON Converter</h4>
-
-            <p>
-                Convert XML into formatted JSON
-                with attributes, nested objects,
-                arrays and XML validation.
-            </p>
-
-        </div>
-
-    </a>
-
-</div>
-
-<div class="service-item padd-15">
-
-    <a href="{{ url_for('web.base64converter') }}">
-
-        <div class="service-item-inner">
-
-            <div class="icon">
-
-                <i class="fa fa-exchange-alt"></i>
-
-            </div>
-
-            <h4>Base64 Encoder & Decoder</h4>
-
-            <p>
-                Encode and decode text, images and files
-                using Standard and URL-Safe Base64
-                with UTF-8 support.
-            </p>
-
-        </div>
-
-    </a>
-
-</div>
-
-<!-- Password Generator -->
-<div class="service-item padd-15">
-
-    <a href="{{ url_for('web.passwordgenerator') }}">
-
-        <div class="service-item-inner">
-
-            <div class="icon">
-
-                <i class="fa fa-key"></i>
-
-            </div>
-
-            <h4>Password Generator</h4>
-
-            <p>
-                Create strong, unique passwords with
-                customizable length, character sets
-                and generation options.
-            </p>
-
-        </div>
-
-    </a>
-
-</div>
-
-<!-- Hase Generator -->
- <div class="service-item padd-15">
-
-    <a href="{{ url_for('web.hashgenerator') }}">
-
-        <div class="service-item-inner">
-
-            <div class="icon">
-
-                <i class="fa fa-hashtag"></i>
-
-            </div>
-
-            <h4>Advanced Hash Generator</h4>
-
-            <p>
-                Generate MD5, SHA-1, SHA-256, SHA-512,
-                SHA3 and BLAKE2 hashes for text and
-                files with hash verification.
-            </p>
-
-        </div>
-
-    </a>
-
-</div>
-
-<div class="service-item padd-15">
-
-    <a href="{{ url_for('web.qrcodegenerator') }}">
-
-        <div class="service-item-inner">
-
-            <div class="icon">
-
-                <i class="fa fa-qrcode"></i>
-
-            </div>
-
-            <h4>Advanced QR Code Generator</h4>
-
-            <p>
-                Generate customized QR Codes for websites,
-                text, Wi-Fi, WhatsApp, email and contact
-                cards with PNG and SVG downloads.
-            </p>
-
-        </div>
-
-    </a>
-
-</div>
-
-<div class="service-item padd-15">
-
-    <a href="{{ url_for('web.apitester') }}">
-
-        <div class="service-item-inner">
-
-            <div class="icon">
-
-                <i class="fa fa-exchange-alt"></i>
-
-            </div>
-
-            <h4>REST API Testing Tool</h4>
-
-            <p>
-                Test REST APIs using GET, POST, PUT,
-                PATCH and DELETE requests with custom
-                headers, authentication and response
-                analysis.
-            </p>
-
-        </div>
-
-    </a>
-
-</div>
-<!--PDF Tool -->
-<div class="service-item padd-15">
-
-    <a href="{{ url_for('web.pdfimagetools') }}">
-
-        <div class="service-item-inner">
-
-            <div class="icon">
-                <i class="fas fa-file-pdf"></i>
-            </div>
-
-            <h4>PDF &amp; Image Tools</h4>
-
-            <p>
-                Merge, split, compress, convert, and edit PDF files
-                and images using secure and easy-to-use online tools.
-            </p>
-
-        </div>
-
-    </a>
-
-</div>
+            <h4>{{ title }}</h4>
+            {% if description %}<p>{{ description }}</p>{% endif %}
+          </div>
+        </a>
+      </div>
+      {% endfor %}
+      {% endfor %}
+    </div>
+    <p id="tools-empty" hidden>No tools found. Try another search or category.</p>
+  </div>
 </section>
-<!-- Service Section End -->
+<script defer src="{{ url_for('static', filename='frontend/js/tools-directory.js') }}?v=2"></script>
 {% endblock %}

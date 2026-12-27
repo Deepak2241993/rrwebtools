@@ -1,0 +1,771 @@
+{
+  "info": {
+    "name": "RR Web Tools - Document and Content APIs",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Select local files in multipart requests before sending. PDF editor coordinates use PDF points. Some examples require a multi-page PDF. Security and site-scanning endpoints are excluded. SEO examples use example.com; replace with your own site."
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:5000"
+    }
+  ],
+  "item": [
+    {
+      "name": "PDF and Image",
+      "item": [
+        {
+          "name": "Split PDF",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/pdfimagetool/pdf-split",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "pages",
+                  "value": "1-2",
+                  "type": "text"
+                },
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": null,
+                  "description": "Select a local file in Postman."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Compress PDF",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/pdfimagetool/pdf-compress",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "compression_mode",
+                  "value": "lossless",
+                  "type": "text"
+                },
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": null,
+                  "description": "Select a local file in Postman."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "PDF to Word",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/pdfimagetool/pdf-to-word",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": null,
+                  "description": "Select a local file in Postman."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "PDF to Image",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/pdfimagetool/pdf-to-image",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": null,
+                  "description": "Select a local file in Postman."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Image to PDF",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/pdfimagetool/image-to-pdf",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": null,
+                  "description": "Select a local file in Postman."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Word to PDF",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/pdfimagetool/word-to-pdf",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": null,
+                  "description": "Select a local file in Postman."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Image Compressor",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/pdfimagetool/image-compress",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "quality",
+                  "value": "82",
+                  "type": "text"
+                },
+                {
+                  "key": "format",
+                  "value": "JPEG",
+                  "type": "text"
+                },
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": null,
+                  "description": "Select a local file in Postman."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Image Resizer",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/pdfimagetool/image-resize",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "width",
+                  "value": "800",
+                  "type": "text"
+                },
+                {
+                  "key": "height",
+                  "value": "600",
+                  "type": "text"
+                },
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": null,
+                  "description": "Select a local file in Postman."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Background Remover",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/pdfimagetool/image-background-remove",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "tolerance",
+                  "value": "38",
+                  "type": "text"
+                },
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": null,
+                  "description": "Select a local file in Postman."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Rotate PDF",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/pdfimagetool/pdf-rotate",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "angle",
+                  "value": "90",
+                  "type": "text"
+                },
+                {
+                  "key": "pages",
+                  "value": "",
+                  "type": "text"
+                },
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": null,
+                  "description": "Select a local file in Postman."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Remove PDF Pages",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/pdfimagetool/pdf-remove-pages",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "pages",
+                  "value": "2",
+                  "type": "text"
+                },
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": null,
+                  "description": "Select a local file in Postman."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Organize PDF",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/pdfimagetool/pdf-organize",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "source_pages",
+                  "value": "2,6",
+                  "type": "text"
+                },
+                {
+                  "key": "destination_pages",
+                  "value": "4,12",
+                  "type": "text"
+                },
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": null,
+                  "description": "Select a local file in Postman."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "PDF Watermark",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/pdfimagetool/pdf-watermark",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "watermark_type",
+                  "value": "text",
+                  "type": "text"
+                },
+                {
+                  "key": "text",
+                  "value": "DRAFT",
+                  "type": "text"
+                },
+                {
+                  "key": "opacity",
+                  "value": "35",
+                  "type": "text"
+                },
+                {
+                  "key": "color",
+                  "value": "#777777",
+                  "type": "text"
+                },
+                {
+                  "key": "position",
+                  "value": "center",
+                  "type": "text"
+                },
+                {
+                  "key": "font_size",
+                  "value": "40",
+                  "type": "text"
+                },
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": null,
+                  "description": "Select a local file in Postman."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Add Page Numbers",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/pdfimagetool/pdf-page-numbers",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "start_number",
+                  "value": "1",
+                  "type": "text"
+                },
+                {
+                  "key": "number_style",
+                  "value": "roman_lower",
+                  "type": "text"
+                },
+                {
+                  "key": "number_format",
+                  "value": "page",
+                  "type": "text"
+                },
+                {
+                  "key": "number_position",
+                  "value": "bottom-center",
+                  "type": "text"
+                },
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": null,
+                  "description": "Select a local file in Postman."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "PDF Editor",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/pdfimagetool/pdf-editor",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "edits",
+                  "value": "[{\"type\": \"add\", \"page\": 1, \"rect\": [72, 650, 300, 700], \"text\": \"Hello from Postman\", \"font_size\": 12, \"color\": \"#000000\"}]",
+                  "type": "text"
+                },
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": null,
+                  "description": "Select a local file in Postman."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "PDF Metadata Viewer",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/pdfimagetool/pdf-metadata",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": null,
+                  "description": "Select a local file in Postman."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "PDF Text Extractor",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/pdfimagetool/pdf-text-extract",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": null,
+                  "description": "Select a local file in Postman."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "PDF Editor Inspect",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/pdfimagetool/pdf-editor/inspect",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": null,
+                  "description": "Select a local file in Postman."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "PDF Editor Preview",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/pdfimagetool/pdf-editor/preview",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "edits",
+                  "value": "[{\"type\": \"add\", \"page\": 1, \"rect\": [72, 650, 300, 700], \"text\": \"Hello from Postman\", \"font_size\": 12}]",
+                  "type": "text"
+                },
+                {
+                  "key": "page",
+                  "value": "1",
+                  "type": "text"
+                },
+                {
+                  "key": "scale",
+                  "value": "1",
+                  "type": "text"
+                },
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": null,
+                  "description": "Select a local file in Postman."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "PDF Merge",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/pdfimagetool/pdf-merge",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "filename",
+                  "value": "merged.pdf",
+                  "type": "text"
+                },
+                {
+                  "key": "files",
+                  "type": "file",
+                  "src": null,
+                  "description": "Select first PDF in Postman."
+                },
+                {
+                  "key": "files",
+                  "type": "file",
+                  "src": null,
+                  "description": "Select second PDF in Postman."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Content Utilities",
+      "item": [
+        {
+          "name": "JSON Formatter",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/developertool/json-formatter",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"json_text\": \"{\\\"hello\\\":\\\"world\\\"}\",\n  \"action\": \"format\",\n  \"indent\": 2,\n  \"sort_keys\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "XML to JSON",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/developertool/xml-to-json",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"xml_text\": \"<root><name>Example</name></root>\",\n  \"indent\": 2,\n  \"minify\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Base64 Converter",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/developertool/base64-converter",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"text\": \"Hello world\",\n  \"action\": \"encode\",\n  \"variant\": \"standard\",\n  \"padding\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "QR Code Generator",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/developertool/qr-code-generator",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"data\": \"https://example.com\",\n  \"size\": 512,\n  \"margin\": 4,\n  \"foreground\": \"#000000\",\n  \"background\": \"#ffffff\",\n  \"error_correction\": \"M\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "SEO Content",
+      "item": [
+        {
+          "name": "Meta Tag",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/seotool/meta-tag",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"url\": \"https://example.com\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Heading Checker",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/seotool/heading-checker",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"url\": \"https://example.com\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Image Alt Checker",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/seotool/image-alt-checker",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"url\": \"https://example.com\",\n  \"target_keyword\": \"example\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Open Graph Checker",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/seotool/open-graph-checker",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"url\": \"https://example.com\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Robots.txt Checker",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/seotool/robots-checker",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"url\": \"https://example.com\",\n  \"test_path\": \"/\",\n  \"user_agent\": \"Googlebot\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Advanced SEO Audit",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/seotool/seo-audit",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"url\": \"https://example.com\",\n  \"target_keyword\": \"example\",\n  \"check_links\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -10,7 +10,8 @@ window.addEventListener('load', function(){
 
 // iTyped 
 
-window.ityped.init(document.querySelector('.iTyped'), {
+const typedElement = document.querySelector('.iTyped');
+if (typedElement && window.ityped) window.ityped.init(typedElement, {
     strings: ["I'm a Web Developer", 'I Love Html5', 'I Love CSS3', 'I Love Jquery', 'I Love Laravel'],
     loop: true
 });
@@ -18,7 +19,7 @@ window.ityped.init(document.querySelector('.iTyped'), {
 // Portfolio Item Filter
 
 const filterContainer = document.querySelector('.portfolio-filter'),
-    filterBtns = filterContainer.children,
+    filterBtns = filterContainer ? filterContainer.children : [],
     totalFilterBtn = filterBtns.length,
     portfolioItems = document.querySelectorAll('.portfolio-item'),
     totalPortfolioItem = portfolioItems.length;
@@ -110,6 +111,8 @@ const nav = document.querySelector('.nav'),
 
 for (let i = 0; i < totalNavList; i++) {
     const a = navList[i].querySelector('a');
+    // Separate pages use normal links. Only handle in-page section links here.
+    if (!a || !a.getAttribute('href')?.startsWith('#')) continue;
     a.addEventListener('click', function(){
         // remove back section class
         removeBackSectionClass();
@@ -156,7 +159,7 @@ function updateNav(element)
     }
 }
 
-document.querySelector('.hire-me').addEventListener('click', function(){
+document.querySelector('.hire-me')?.addEventListener('click', function(){
     const sectionIndex = this.getAttribute('data-section-index');
     addBackSectionClass(sectionIndex);
     showSection(this);
@@ -182,9 +185,10 @@ navTogglerBtn.addEventListener('click', asideSectionTogglerBtn);
 
 function asideSectionTogglerBtn() 
 {
-    aside.classList.toggle('open');
-    navTogglerBtn.classList.toggle('open');
+    const isOpen = aside.classList.toggle('open');
+    navTogglerBtn.classList.toggle('open', isOpen);
+    navTogglerBtn.setAttribute('aria-expanded', String(isOpen));
     for (let i = 0; i < totalSection; i++) {
-        allSection[i].classList.toggle('open');
+        allSection[i].classList.toggle('open', isOpen);
     }
 }

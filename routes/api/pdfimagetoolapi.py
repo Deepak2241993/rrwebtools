@@ -58,6 +58,24 @@ def preview_pdf_editor():
 def process_tool(tool):
     from services.pdfimage.utility_tools import process
     try:
+        if tool == 'pdfcompress':
+            import io
+            from services.pdfimage.pdf_compression import compress_pdf
+            upload = request.files.get('file')
+            if not upload or not upload.filename:
+                return jsonify(status=False, message='Choose a PDF file.'), 400
+            data = upload.read(100 * 1024 * 1024 + 1)
+            if len(data) > 100 * 1024 * 1024:
+                return jsonify(status=False, message='File exceeds 100 MB.'), 413
+            compressed, applied = compress_pdf(data, request.form.get('compression_mode', 'lossless'))
+            response = send_file(io.BytesIO(compressed), mimetype='application/pdf',
+                                 as_attachment=True, download_name='compressed.pdf', max_age=0)
+            response.headers['Cache-Control'] = 'no-store'
+            response.headers['X-Content-Type-Options'] = 'nosniff'
+            response.headers['X-Original-Size'] = str(len(data))
+            response.headers['X-Output-Size'] = str(len(compressed))
+            response.headers['X-Compression-Mode'] = applied
+            return response
         result, filename, mimetype = process(tool, request.files.get('file'), request.form,
                                              request.files)
         result.seek(0)
@@ -65,11 +83,6 @@ def process_tool(tool):
                              download_name=filename, max_age=0)
         response.headers['Cache-Control'] = 'no-store'
         response.headers['X-Content-Type-Options'] = 'nosniff'
-        if tool == 'pdfcompress':
-            upload = request.files.get('file')
-            upload.stream.seek(0, 2)
-            response.headers['X-Original-Size'] = str(upload.stream.tell())
-            response.headers['X-Output-Size'] = str(result.getbuffer().nbytes)
         return response
     except ValueError as exc:
         return jsonify(status=False, message=str(exc)), 400

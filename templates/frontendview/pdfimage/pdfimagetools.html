@@ -2,131 +2,96 @@
 
 {% block content %}
 
-<link rel="stylesheet"
-      href="{{ url_for('static', filename='frontend/css/pdfimage/pdfimagetools.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='frontend/css/pdfimage/pdfimagetools.css') }}?v=2">
 
 {% set pdf_tools = [
 
-    ('Merge PDF', 'fa-object-group',
-    'Combine multiple PDF files into a single PDF.',
-    'pdfmerge'),
+('Merge PDF', 'fa-object-group',
+'Combine multiple PDF files into a single PDF.',
+'pdfmerge'),
 
-    ('Split PDF', 'fa-cut',
-    'Split PDF files into individual pages or page ranges.',
-    'pdfsplit'),
+('Split PDF', 'fa-cut',
+'Split PDF files into individual pages or page ranges.',
+'pdfsplit'),
 
-    ('Compress PDF', 'fa-compress-arrows-alt',
-    'Reduce PDF file size while maintaining quality.',
-    'pdfcompress'),
+('Compress PDF', 'fa-arrows-alt',
+'Reduce PDF file size while maintaining quality.',
+'pdfcompress'),
 
-    ('PDF to Image', 'fa-file-image',
-    'Convert PDF pages into JPG or PNG images.',
-    'pdftoimage'),
+('PDF to Image', 'fa fa-picture-o',
+'Convert PDF pages into JPG or PNG images.',
+'pdftoimage'),
 
-    ('Image to PDF', 'fa-file-pdf',
-    'Convert multiple images into a single PDF file.',
-    'imagetopdf'),
+('Image to PDF', 'fa-file-pdf-o',
+'Convert multiple images into a single PDF file.',
+'imagetopdf'),
 
-    ('PDF to Word', 'fa-file-word',
-    'Convert PDF documents into editable Word files.',
-    'pdftoword'),
+('PDF to Word', 'fa-file-word-o',
+'Convert PDF documents into editable Word files.',
+'pdftoword'),
 
-    ('Word to PDF', 'fa-file-pdf',
-    'Convert Word documents into PDF files.',
-    'wordtopdf'),
+('Word to PDF', 'fa-file-pdf-o',
+'Convert Word documents into PDF files.',
+'wordtopdf'),
 
-    ('Rotate PDF', 'fa-sync-alt',
-    'Rotate individual or all PDF pages.',
-    'pdfrotate'),
+('Rotate PDF', 'fa fa-refresh',
+'Rotate individual or all PDF pages.',
+'pdfrotate'),
 
-    ('Remove PDF Pages', 'fa-trash-alt',
-    'Remove unwanted pages from PDF documents.',
-    'pdfremovepages'),
+('Remove PDF Pages', 'fa-trash-o',
+'Remove unwanted pages from PDF documents.',
+'pdfremovepages'),
 
-    ('Organize PDF', 'fa-sort',
-    'Reorder and organize PDF pages.',
-    'pdforganize'),
+('Organize PDF', 'fa-sort',
+'Reorder and organize PDF pages.',
+'pdforganize'),
 
-    ('Protect PDF', 'fa-lock',
-    'Secure PDF documents with password protection.',
-    'pdfprotect'),
+('Protect PDF', 'fa-lock',
+'Secure PDF documents with password protection.',
+'pdfprotect'),
 
-    ('PDF Watermark', 'fa-stamp',
-    'Add text or image watermarks to PDF pages.',
-    'pdfwatermark'),
+('PDF Watermark', 'fa-tint',
+'Add text or image watermarks to PDF pages.',
+'pdfwatermark'),
 
-    ('Add Page Numbers', 'fa-list-ol',
-    'Insert custom page numbers into PDF documents.',
-    'pdfpagenumber'),
+('Add Page Numbers', 'fa-list-ol',
+'Insert custom page numbers into PDF documents.',
+'pdfpagenumber'),
 
-    ('PDF OCR', 'fa-eye',
-    'Extract text from scanned PDF documents.',
-    'pdfocr'),
+('PDF OCR', 'fa-eye',
+'Extract text from scanned PDF documents.',
+'pdfocr'),
 
-    ('PDF Text Extractor', 'fa-align-left',
-    'Extract existing text from PDF documents.',
-    'pdftextextractor'),
+('PDF Text Extractor', 'fa-align-left',
+'Extract existing text from PDF documents.',
+'pdftextextractor'),
 
-    ('PDF Editor', 'fa-edit',
-    'Add text and annotations to PDF documents.',
-    'pdfeditor'),
+('PDF Editor', 'fa-edit',
+'Add text and annotations to PDF documents.',
+'pdfeditor'),
 
-    ('PDF Metadata Viewer', 'fa-info-circle',
-    'View PDF properties and document metadata.',
-    'pdfmetadata')
+('PDF Metadata Viewer', 'fa-info-circle',
+'View PDF properties and document metadata.',
+'pdfmetadata')
 
 ] %}
 
 
 {% set image_tools = [
 
-    ('Image Compressor', 'fa-compress',
-    'Compress images and reduce image file size.',
-    'imagecompress'),
+('Image Compressor', 'fa-compress',
+'Compress images and reduce image file size.',
+'imagecompress'),
 
-    ('Image Resizer', 'fa-expand-arrows-alt',
-    'Resize images by dimensions or percentage.',
-    'imageresize'),
+('Image Resizer', 'fa-arrows-alt',
+'Resize images by dimensions or percentage.',
+'imageresize'),
 
-    ('Image Converter', 'fa-exchange-alt',
-    'Convert images between JPG, PNG, WebP and other formats.',
-    'imageconverter'),
 
-    ('Background Remover', 'fa-eraser',
-    'Automatically remove backgrounds from images.',
-    'imagebackgroundremove'),
 
-    ('Image Watermark', 'fa-stamp',
-    'Add custom text or logo watermarks to images.',
-    'imagewatermark'),
-
-    ('Image to Base64', 'fa-code',
-    'Convert images into Base64 encoded strings.',
-    'imagetobase64'),
-
-    ('Base64 to Image', 'fa-image',
-    'Decode Base64 strings into image files.',
-    'base64toimage'),
-
-    ('Image Editor', 'fa-sliders-h',
-    'Adjust image brightness, contrast and saturation.',
-    'imageeditor'),
-
-    ('Image Collage Maker', 'fa-th-large',
-    'Combine multiple images into a single collage.',
-    'imagecollage'),
-
-    ('Favicon Generator', 'fa-icons',
-    'Generate favicon images for your website.',
-    'favicongenerator'),
-
-    ('Image Upscaler', 'fa-expand',
-    'Increase image dimensions and resolution.',
-    'imageupscaler'),
-
-    ('Image Comparison Tool', 'fa-columns',
-    'Compare original and processed images side by side.',
-    'imagecomparison')
+('Background Remover', 'fa-eraser',
+'Automatically remove backgrounds from images.',
+'imagebackgroundremove'),
 
 ] %}
 
@@ -135,32 +100,30 @@
 
 {% macro tool_card(tool, category) %}
 
-    {% set endpoint = 'web.' ~ tool[3] %}
+{% set endpoint = 'web.' ~ tool[3] %}
 
-    {% set available = endpoint in available_endpoints %}
+{% set available = endpoint in available_endpoints %}
 
-    <div class="service-item padd-15 pdfimage-tool-item"
-         data-category="{{ category }}"
-         data-search="{{ (tool[0] ~ ' ' ~ tool[2]) | lower }}">
+<div class="service-item padd-15 pdfimage-tool-item" data-category="{{ category }}"
+    data-search="{{ (tool[0] ~ ' ' ~ tool[2]) | lower }}">
 
-        {% if available %}
+    {% if available %}
 
-        <a href="{{ url_for(endpoint) }}"
-           class="pdfimage-tool-link">
+    <a href="{{ url_for(endpoint) }}" class="pdfimage-tool-link">
 
         {% else %}
 
         <div class="pdfimage-tool-link tool-unavailable">
 
-        {% endif %}
+            {% endif %}
 
             <div class="service-item-inner">
 
                 {% if not available %}
 
-                    <span class="coming-soon">
-                        Coming Soon
-                    </span>
+                <span class="coming-soon">
+                    Coming Soon
+                </span>
 
                 {% endif %}
 
@@ -176,29 +139,29 @@
 
                 {% if available %}
 
-                    <span class="tool-open">
+                <span class="tool-open">
 
-                        Open Tool
+                    Open Tool
 
-                        <i class="fa fa-arrow-right"></i>
+                    <i class="fa fa-arrow-right"></i>
 
-                    </span>
+                </span>
 
                 {% endif %}
 
             </div>
 
-        {% if available %}
+            {% if available %}
 
-        </a>
+    </a>
 
-        {% else %}
+    {% else %}
 
-        </div>
+</div>
 
-        {% endif %}
+{% endif %}
 
-    </div>
+</div>
 
 {% endmacro %}
 
@@ -215,13 +178,14 @@
 
                 <h2>PDF & Image Utility Tools</h2>
 
-                <p>
-                    Merge, split, compress, convert and edit
-                    PDF documents and images using our
-                    online utility tools.
-                </p>
-
+              
+                    <p>
+                        Merge, split, compress, convert and edit
+                        PDF documents and images using our
+                        online utility tools.
+                    </p>
             </div>
+              
 
         </div>
 
@@ -281,10 +245,8 @@
 
             <i class="fa fa-search"></i>
 
-            <input type="search"
-                   id="toolSearch"
-                   placeholder="Search PDF or Image tools..."
-                   aria-label="Search PDF or Image tools">
+            <input type="search" id="toolSearch" placeholder="Search PDF or Image tools..."
+                aria-label="Search PDF or Image tools">
 
         </div>
 
@@ -293,9 +255,7 @@
 
         <div class="pdfimage-tabs">
 
-            <button type="button"
-                    class="pdfimage-tab active"
-                    data-filter="all">
+            <button type="button" class="pdfimage-tab active" data-filter="all">
 
                 <i class="fa fa-th-large"></i>
 
@@ -303,9 +263,7 @@
 
             </button>
 
-            <button type="button"
-                    class="pdfimage-tab"
-                    data-filter="pdf">
+            <button type="button" class="pdfimage-tab" data-filter="pdf">
 
                 <i class="fa fa-file-pdf"></i>
 
@@ -313,9 +271,7 @@
 
             </button>
 
-            <button type="button"
-                    class="pdfimage-tab"
-                    data-filter="image">
+            <button type="button" class="pdfimage-tab" data-filter="image">
 
                 <i class="fa fa-image"></i>
 
@@ -323,9 +279,7 @@
 
             </button>
 
-            <button type="button"
-                    class="pdfimage-tab"
-                    data-filter="available">
+            <button type="button" class="pdfimage-tab" data-filter="available">
 
                 <i class="fa fa-check-circle"></i>
 
@@ -354,7 +308,7 @@
 
                 {% for tool in pdf_tools %}
 
-                    {{ tool_card(tool, 'pdf') }}
+                {{ tool_card(tool, 'pdf') }}
 
                 {% endfor %}
 
@@ -381,7 +335,7 @@
 
                 {% for tool in image_tools %}
 
-                    {{ tool_card(tool, 'image') }}
+                {{ tool_card(tool, 'image') }}
 
                 {% endfor %}
 

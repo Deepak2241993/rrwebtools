@@ -1,18 +1,45 @@
 {% extends 'master.html' %}
 {% block content %}
-<link rel="stylesheet" href="{{ url_for('static', filename='frontend/css/pdfimage/pdfimagetools.css', v=3) }}">
-<section class="contact section">
+<link rel="stylesheet" href="{{ url_for('static', filename='frontend/css/pdfimage/pdfimagetools.css', v=4) }}">
+<section class="service section" id="pdfImageTools">
   <div class="container">
-    <div class="section-title padd-15">
+     <div class="row">
+
+      <div class="section-title padd-15">
       <h2>{{ tool_title }}</h2>
+
+      
       <p>Choose a file, set your options, then download the processed result. Files are processed by this site and are
         not retained.</p>
+    </div>
     </div>
     <form id="toolForm" class="pdfimage-single-tool" data-tool="{{ tool_slug }}"
       data-api="{{ url_for('pdfimagetool.' ~ tool_slug) }}"
       data-pdfjs="{{ url_for('static', filename='frontend/js/vendor/pdf.min.mjs') }}"
       data-worker="{{ url_for('static', filename='frontend/js/vendor/pdf.worker.min.mjs') }}">
       <p><label for="toolFile">Select file</label><br><input id="toolFile" name="file" type="file" required></p>
+      {% if tool_slug == 'pdfcompress' %}
+      <p><label>Compression mode <select name="compression_mode" id="compressionMode">
+        <option value="lossless">Lossless — preserve image quality</option>
+        <option value="balanced">Balanced — reduce image quality moderately</option>
+        <option value="small">Smaller file — reduce image quality more</option>
+      </select></label></p>
+      <p>Lossless mode preserves image quality. Balanced and smaller modes can reduce image quality. Rewriting a PDF can invalidate digital signatures.</p>
+      <div id="compressComparison" class="compress-comparison" hidden>
+        <div class="compress-toolbar">
+          <button type="button" id="compressPrev">Previous</button>
+          <span id="compressPage"></span>
+          <button type="button" id="compressNext">Next</button>
+          <label>Zoom <select id="compressZoom"><option value="1">Fit</option><option value="2">2×</option><option value="3">3×</option></select></label>
+        </div>
+        <p id="compressSizes"></p>
+        <div class="compress-pages">
+          <div><strong>Original</strong><div class="compress-canvas-scroll"><canvas id="compressOriginal"></canvas></div></div>
+          <div><strong>Compressed</strong><div class="compress-canvas-scroll"><canvas id="compressResult"></canvas></div></div>
+        </div>
+        <button type="button" id="compressDownload">Download compared PDF</button>
+      </div>
+      {% endif %}
       {% if tool_slug == 'pdfsplit' %}<p><label for="pages">Pages or ranges (example: 1-3,5)</label><br><input
           id="pages" name="pages" value="1" required></p>{% endif %}
       {% if tool_slug == 'pdfremovepages' %}<p><label>Pages to remove (example: 2,4-6)</label><br><input name="pages"
@@ -144,15 +171,15 @@
           </select></label></p>{% endif %}
       {% if tool_slug == 'imagebackgroundremove' %}<p><label>Background tolerance <input name="tolerance" type="range"
             min="5" max="120" value="38"></label></p>{% endif %}
-      <button type="submit" class="btn">{% if tool_slug == 'pdfeditor' %}Download edited PDF{% else %}Process and Download{% endif %}</button>
+      <button type="submit" class="btn">{% if tool_slug == 'pdfeditor' %}Download edited PDF{% elif tool_slug == 'pdfcompress' %}Prepare comparison{% else %}Process and Download{% endif %}</button>
       <p id="toolStatus" role="status" aria-live="polite"></p>
       {% if tool_slug == 'pdfmetadata' %}
       <pre id="toolResult" class="pdfimage-tool-result" hidden></pre>{% endif %}
     </form>
     {% if tool_slug == 'imagebackgroundremove' %}<p>Removes a solid background connected to the image edges. Best
-      results come from a clear subject against a fairly even background.</p>{% elif tool_slug == 'pdfcompress' %}<p>PDF
-      compression re-encodes embedded images and removes redundant objects when it can safely reduce the file. If the
-      PDF is already optimized, the original is kept so the result does not grow.</p>{% elif tool_slug == 'pdftoword' %}
+      results come from a clear subject against a fairly even background.</p>{% elif tool_slug == 'pdfcompress' %}<p>Compare
+      the original and compressed pages before downloading. If compression cannot make the file smaller, the original
+      is retained.</p>{% elif tool_slug == 'pdftoword' %}
     <p>Extracted text and embedded images are included in the DOCX. Complex layouts and image placement may differ from
       the source.</p>{% elif tool_slug == 'wordtopdf' %}<p>Readable DOCX text is converted. Complex layouts, fonts,
       tables, and images may not match the source.</p>{% elif tool_slug == 'pdforganize' %}<p>Swap only the page
@@ -168,6 +195,7 @@
 </section>
 {% if tool_slug == 'imagetopdf' %}
 <script src="{{ url_for('static', filename='frontend/js/vendor/pdf-lib.min.js') }}"></script>{% endif %}
-<script type="module" src="{{ url_for('static', filename='frontend/js/api/pdfimage/pdfimage-tool.js') }}"></script>
+<script type="module" src="{{ url_for('static', filename='frontend/js/api/pdfimage/pdfimage-tool.js', v=5) }}"></script>
 {% if tool_slug == 'pdfeditor' %}<script type="module" src="{{ url_for('static', filename='frontend/js/api/pdfimage/pdfeditor.js', v=4) }}"></script>{% endif %}
+{% if tool_slug == 'pdfcompress' %}<script type="module" src="{{ url_for('static', filename='frontend/js/api/pdfimage/pdfcompress.js') }}"></script>{% endif %}
 {% endblock %}

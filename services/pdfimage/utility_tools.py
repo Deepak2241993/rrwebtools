@@ -131,6 +131,10 @@ def process(tool, upload, form, extra_files=None):
     data = upload.read(100 * 1024 * 1024 + 1)
     if len(data) > 100 * 1024 * 1024:
         raise ValueError('File exceeds 100 MB.')
+    if tool == 'pdfcompress':
+        from services.pdfimage.pdf_compression import compress_pdf
+        compressed, _ = compress_pdf(data, form.get('compression_mode', 'lossless'))
+        return io.BytesIO(compressed), 'compressed.pdf', 'application/pdf'
     if tool == 'pdfeditor' and 'edits' in form:
         from services.pdfimage.pdf_editor import edit_pdf
         return io.BytesIO(edit_pdf(data, form['edits'], extra_files)), 'edited.pdf', 'application/pdf'
@@ -331,57 +335,27 @@ def process(tool, upload, form, extra_files=None):
             'pdfpagenumber': 'numbered.pdf', 'pdfeditor': 'edited.pdf'
         }.get(tool, 'processed.pdf')
         return out, output_name, 'application/pdf'
-    if tool in ('pdfsplit', 'pdfcompress'):
+    if tool == 'pdfsplit':
         if not data.startswith(b'%PDF-'):
             raise ValueError('Choose a valid PDF file.')
         reader = PdfReader(io.BytesIO(data), strict=False)
         if reader.is_encrypted:
             raise ValueError('Password-protected PDFs are not supported.')
         writer = PdfWriter()
-        if tool == 'pdfsplit':
-            ranges = form.get('pages', '1').split(',')
-            selected = set()
-            for part in ranges:
-                match = re.fullmatch(r'\s*(\d+)\s*(?:-\s*(\d+)\s*)?', part)
-                if not match:
-                    raise ValueError('Enter pages like 1-3,5.')
-                start, end = int(match[1]), int(match[2] or match[1])
-                if start < 1 or end < start or end > len(reader.pages):
-                    raise ValueError(f'Page range must be between 1 and {len(reader.pages)}.')
-                selected.update(range(start - 1, end))
-            for index in sorted(selected):
-                writer.add_page(reader.pages[index])
-        else:
-            # Clone first so image XObjects can be safely replaced in the writer.
-            writer = PdfWriter(clone_from=reader)
-            for page in writer.pages:
-                for image_file in page.images:
-                    try:
-                        image = image_file.image
-                        if image is None or image_file.is_inline:
-                            continue
-                        image = image.copy()
-                        image.thumbnail((1800, 1800), Image.Resampling.LANCZOS)
-                        if image.mode in ('RGB', 'L'):
-                            image_file.replace(image, quality=65, optimize=True)
-                        elif image.mode in ('RGBA', 'LA'):
-                            image_file.replace(image, optimize=True)
-                    except Exception:
-                        # Unsupported images are retained as-is.
-                        continue
-                try:
-                    page.compress_content_streams()
-                except Exception:
-                    pass
-            try:
-                writer.compress_identical_objects(remove_identicals=True, remove_orphans=True)
-            except Exception:
-                pass
+        ranges = form.get('pages', '1').split(',')
+        selected = set()
+        for part in ranges:
+            match = re.fullmatch(r'\s*(\d+)\s*(?:-\s*(\d+)\s*)?', part)
+            if not match:
+                raise ValueError('Enter pages like 1-3,5.')
+            start, end = int(match[1]), int(match[2] or match[1])
+            if start < 1 or end < start or end > len(reader.pages):
+                raise ValueError(f'Page range must be between 1 and {len(reader.pages)}.')
+            selected.update(range(start - 1, end))
+        for index in sorted(selected):
+            writer.add_page(reader.pages[index])
         writer.write(out)
-        if tool == 'pdfcompress' and out.tell() >= len(data):
-            # Rewriting PDFs can add structural overhead; never return a larger file.
-            out = io.BytesIO(data)
-        return out, 'split.pdf' if tool == 'pdfsplit' else 'compressed.pdf', 'application/pdf'
+        return out, 'split.pdf', 'application/pdf'
     if tool in ('imagecompress', 'imageresize', 'imagebackgroundremove'):
         image = ImageOps.exif_transpose(Image.open(io.BytesIO(data)))
         fmt = (form.get('format') or ('PNG' if tool == 'imagebackgroundremove' else image.format or 'JPEG')).upper()

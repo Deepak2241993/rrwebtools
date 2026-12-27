@@ -5,6 +5,10 @@ let sid = sessionStorage.getItem('rrinfoBrokenScan'), rows = [], offset = 0, bus
 const url = suffix => `${base}/${encodeURIComponent(sid)}${suffix || ''}`;
 async function api(endpoint, body) {
     const response = await fetch(endpoint, {credentials:'same-origin', cache:'no-store', ...(body === undefined ? {} : {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})});
+    const contentType = response.headers.get('content-type') || '';
+    if (!contentType.includes('application/json')) {
+        throw new Error('Server returned an unexpected response (HTTP ' + response.status + '). Check the Flask server logs and service availability.');
+    }
     const result = await response.json();
     if (!response.ok || !result.status) throw new Error(result.message || 'Request failed');
     return result.data;

@@ -21,13 +21,15 @@ const bodySkin = document.querySelectorAll('.body-skin'),
 for (let i = 0; i < totalBodySkin; i++) {
     bodySkin[i].addEventListener('change', function(){
         if(this.value === 'dark'){
-            document.body.className = 'dark';
+            document.body.classList.add('dark');
         } else {
-            document.body.className = '';
+            document.body.classList.remove('dark');
         }
     });
 }
 
-document.querySelector('.toggle-style-switcher').addEventListener('click', () => {
-    document.querySelector('.style-switcher').classList.toggle('open');
+const styleToggle = document.querySelector('.toggle-style-switcher');
+styleToggle?.addEventListener('click', () => {
+    const isOpen = document.querySelector('.style-switcher').classList.toggle('open');
+    styleToggle.setAttribute('aria-expanded', String(isOpen));
 });

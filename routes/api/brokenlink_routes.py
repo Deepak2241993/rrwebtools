@@ -4,7 +4,8 @@ import io
 import uuid
 import json
 
-from flask import jsonify, request, session, Response
+from flask import jsonify, request, session, Response, current_app
+from redis.exceptions import RedisError
 
 from routes.api.seotoolapi import seotool
 
@@ -45,7 +46,11 @@ def broken_scan_start():
     url=data.get('url'); mode=data.get('mode','next')
     if not isinstance(url,str) or not url.strip() or len(url)>2048 or mode not in ('all','next'): return error('Invalid URL or mode')
     url=url.strip(); url=url if '://' in url else 'https://'+url
-    sid,gen=create(owner(),url,mode)
+    try:
+        sid,gen=create(owner(),url,mode)
+    except RedisError:
+        current_app.logger.warning('Broken link state storage unavailable')
+        return error('Redis is unavailable. Check the configured Redis service and try again.',503)
     try: enqueue(sid,gen)
     except Exception: return error('Queue unavailable',503)
     return reply({'scan_id':sid}),202

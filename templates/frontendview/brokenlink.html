@@ -1,16 +1,23 @@
 {% extends "master.html" %}
 {% block content %}
 <link rel="stylesheet"
-    href="{{ url_for('static', filename='frontend/css/brokenlink.css') }}">
-<section class="contact section"><div class="container" id="brokenScanner"
+    href="{{ url_for('static', filename='frontend/css/brokenlink.css') }}?v=2">
+<section class="contact section">
+    <div class="container" id="brokenScanner"
         data-start="{{ url_for('seotool.broken_scan_start') }}">
-        <h2>Advanced Broken Link Checker</h2><p>Check links on a submitted page
+        <div class="section-title padd-15">
+
+            <h2>Advanced Broken Link Checker</h2>
+        </div>
+        <p class="broken-description">Check links on a submitted page
             in background batches.</p>
         <form id="brokenLinkForm" class="contact-form padd-15"
             action="{{ url_for('seotool.broken_scan_start') }}" method="post">
-            <label for="websiteUrl">Website URL</label><input id="websiteUrl"
-                name="url" class="form-control" required
-                placeholder="https://example.com">
+            <div class="row form-item col-md-8">
+                <label for="websiteUrl">Enter Website URL</label>
+                <input id="websiteUrl" name="url" class="form-control" required
+                    placeholder="https://example.com">
+            </div>
             <div class="scan-actions"><button class="btn" type="submit"
                     value="all">Check All Links</button><button class="btn"
                     type="submit" value="next">Check Next 50
@@ -33,5 +40,5 @@
         <p>Only links in the submitted page are checked. Redirect destinations
             are not followed. Results expire after 24 hours of inactivity.</p>
     </div></section><script
-    src="{{ url_for('static', filename='frontend/js/api/brokenlink.js') }}"></script>
+    src="{{ url_for('static', filename='frontend/js/api/brokenlink.js') }}?v=2"></script>
 {% endblock %}
